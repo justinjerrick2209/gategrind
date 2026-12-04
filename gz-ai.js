@@ -2,7 +2,7 @@
    Keep ONE line in practice.html (already there):  <script src="gz-ai.js"></script>   (load it after the main script)
 
    How it works
-   - Profile > "AI tutor" card: paste one API key per line (Google Gemini "AIza...", Groq "gsk_...", OpenRouter "sk-or-...").
+   - Profile > "AI tutor" card: paste one API key per line (Google Gemini "AQ." or "AIza", Groq "gsk_...", OpenRouter "sk-or-...").
      Keys are stored ONLY on this device (localStorage). They are never put in your account or database,
      and are sent only to the provider they belong to.
    - For every key the site asks the provider which models it can use (so new model names are picked up automatically).
@@ -27,9 +27,10 @@
 
   /* ---------------------------------------------------------------- keys */
   function detect(k) {
-    if (/^AIza[0-9A-Za-z_\-]{20,}$/.test(k)) return 'gemini';
     if (/^gsk_[0-9A-Za-z]{20,}$/.test(k)) return 'groq';
     if (/^sk-or-[0-9A-Za-z_\-]{10,}$/.test(k)) return 'openrouter';
+    /* Google: old keys start AIza, the new AI Studio keys start AQ. ; any other long key is tried as Google and checked online */
+    if (/^(AIza[0-9A-Za-z_\-]{20,}|AQ\.[0-9A-Za-z_.\-]{20,}|[0-9A-Za-z_.\-]{30,})$/.test(k)) return 'gemini';
     return '';
   }
   var getKeys = function () { return (jget(LS.keys, []) || []).filter(function (k) { return typeof k === 'string' && detect(k); }); };
@@ -270,11 +271,11 @@
       c.innerHTML = '<h3>AI tutor \u00b7 API keys</h3>' +
         '<p>Hints, full explanations and the chat use your own key. Paste one key per line. Add several for more daily capacity: requests are spread round robin over every key and model, and a route that hits its limit rests while the next one answers.</p>' +
         '<div class="gzai-stat" id="gzai-stat"></div>' +
-        '<textarea id="gzai-keys" spellcheck="false" autocomplete="off" placeholder="One API key per line (AIza\u2026  gsk_\u2026  sk-or-\u2026)"></textarea>' +
+        '<textarea id="gzai-keys" spellcheck="false" autocomplete="off" placeholder="One API key per line (AQ.\u2026  AIza\u2026  gsk_\u2026  sk-or-\u2026)"></textarea>' +
         '<div class="gzai-row"><button type="button" class="gzai-go" id="gzai-save">Save &amp; check keys</button><button type="button" id="gzai-show">Show</button><button type="button" id="gzai-clear">Remove all keys</button></div>' +
         '<ul class="gzai-res" id="gzai-res"></ul>' +
         '<details><summary>Which key should I use?</summary>' +
-        '<p style="margin-top:8px">Free keys: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (best: reads pictures, several Flash-Lite models), <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> (very fast, big daily request allowance, text-heavy), <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (small free quota).</p>' +
+        '<p style="margin-top:8px">Free keys: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (best: reads pictures, several Flash-Lite models; new keys start with AQ.), <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> (very fast, big daily request allowance, text-heavy), <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (small free quota).</p>' +
         '<p>Google counts free limits per <b>project</b> and per <b>model</b>, so two keys from the same project add nothing. Create each extra key in a <b>new project</b> (AI Studio \u2192 Create API key \u2192 new project). Free limits change without notice and are sometimes small; for 2,000+ requests a day the dependable way is a Google key with billing switched on (Flash-Lite models cost very little) plus a Groq key as backup.</p>' +
         '<p>Answers are saved per question on this device, so asking for the same hint or explanation again costs nothing. Keys stay on this device only.</p></details>';
       var ta = c.querySelector('#gzai-keys');
@@ -296,7 +297,7 @@
         var keep = [], res = [], cache = jget(LS.models, {});
         for (var i = 0; i < raw.length; i++) {
           var k = raw[i], p = detect(k);
-          if (!p) { res.push({ k: k, bad: 'Not recognised. Keys start with AIza (Google), gsk_ (Groq) or sk-or- (OpenRouter).' }); continue; }
+          if (!p) { res.push({ k: k, bad: 'This does not look like an API key. Google keys start with AQ. or AIza, Groq keys with gsk_, OpenRouter keys with sk-or-. Paste only the key, nothing else.' }); continue; }
           var d = await discover(p, k);
           if (d.bad) { res.push({ k: k, p: p, bad: d.msg || 'The provider rejected this key.' }); continue; }
           keep.push(k); cache[kid(k)] = { t: Date.now(), m: d.models };
