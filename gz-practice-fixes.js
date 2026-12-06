@@ -339,7 +339,7 @@
       h4 + 'How many of them should be PYQs?</h4><p class="gzw-sub" style="margin:0 0 4px">Choose 0 to ' + mx + ' (' + pa + ' PYQ' + (pa === 1 ? '' : 's') + ' available for these topics). The rest are other practice questions.</p>' +
       '<div class="gzw-bigrow"><span class="gzw-big" id="gzp-big">' + c.pyq + '</span><input class="gzw-range" id="gzp-range" type="range" min="0" max="' + mx + '" value="' + c.pyq + '" aria-label="Number of PYQs">' +
       '<input class="gzw-num" id="gzp-num" type="number" min="0" max="' + mx + '" value="' + c.pyq + '" aria-label="Number of PYQs"></div>' +
-      '<div class="gzw-presets">' + pre.map(function (n) { return '<button type="button" class="gzw-chip ' + (n === c.pyq ? 'on' : '') + '" data-gzpyq="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
+      '<div class="gzw-presets">' + pre.map(function (n) { return '<button type="button" class="gzw-chip ' + (n === c.pyq ? 'on' : '') + '" data-gzpyq="' + n + '">' + n + '</button>'; }).join('') + '<button type="button" class="gzw-chip" data-gzpyq="rand" title="Pick a random number of PYQs from 0 to ' + mx + '">\ud83c\udfb2 Random</button>' + '</div>' +
       '<div class="gzw-nav"><button type="button" class="secondary" data-gz="c2t">\u2190 Back</button><button type="button" class="primary" data-gz="save">' + (W.editing > -1 ? 'Save changes' : 'Add ' + nm) + '</button></div>';
   }
   function vSummary() {
@@ -386,6 +386,7 @@
       return render();
     }
     if (d.gztot && c) { c.n = +d.gztot; fixCur(c); return render(); }
+    if (d.gzpyq === 'rand' && c) return setP(Math.floor(Math.random() * (Math.min(c.n, pyqAvail(c)) + 1)));
     if (d.gzpyq !== undefined && c) return setP(d.gzpyq);
     switch (d.gz) {
       case 'cancel': W.step = 'summary'; break;
