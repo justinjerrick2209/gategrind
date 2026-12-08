@@ -274,6 +274,11 @@
   var flags = {}, seen = {};
   function fresh() { if (window.__gxeQs !== questions) { window.__gxeQs = questions; flags = {}; seen = {}; } }
   function has(q) { return String(answers[q.id] == null ? '' : answers[q.id]).trim() !== ''; }
+  /* used by gz-pause.js to save and restore the "Flag for review" marks of a paused practice set */
+  window.__gxeFlags = {
+    get: function () { fresh(); return flags; },
+    set: function (f) { fresh(); flags = f && typeof f === 'object' ? f : {}; try { drawStrip(); arrange(); } catch (e) {} }
+  };
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function drawHead() {
