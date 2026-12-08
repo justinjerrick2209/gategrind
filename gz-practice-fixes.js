@@ -187,27 +187,31 @@
 
     function canReset() { try { return !!(typeof user !== 'undefined' && user) || (typeof cloudOn === 'function' && !cloudOn()); } catch (e) { return false; } }
 
-    function wipeLocal(alsoSaved) {
+    /* removes everything this site stored on this device, except sign-in / account entries and your AI keys */
+    async function wipeLocal() {
       try { resetLiveSession(); } catch (e) {}
-      var drop = ['gategrind-outbox-v1', 'gategrind-active-session', 'gz-name', 'gz-goal'];
-      if (alsoSaved) drop.push('gategrind-saved', 'gategrind-tutor-cache-v1', 'gategrind-chat-v1');
+      try { gcache = {}; } catch (e) {} try { chatMsgs = []; } catch (e) {}
       try {
-        for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf('gz-fresh-v1:') === 0) drop.push(k); }
-        drop.forEach(function (k) { localStorage.removeItem(k); });
+        Object.keys(localStorage).forEach(function (k) {
+          if (/^(gz-|gategrind-)/.test(k) && !/user[^:]*(:|$)|account|auth|ai-keys|^gz-reset-/i.test(k.split(':')[0])) localStorage.removeItem(k);
+        });
+        localStorage.setItem('gategrind-session-cleared-at', String(Date.now()));
+        sessionStorage.clear();
       } catch (e) {}
-      try { if (window.gzFreshReset) window.gzFreshReset(); } catch (e) {}
-      if (alsoSaved) { try { gcache = {}; } catch (e) {} try { chatMsgs = []; } catch (e) {} }
+      await new Promise(function (done) {   /* Revision PDFs */
+        try { var r = indexedDB.deleteDatabase('gz-revision'); r.onsuccess = r.onerror = r.onblocked = done; } catch (e) { done(); }
+      });
     }
 
-    async function doReset(alsoSaved, msg, btn) {
+    async function doReset(msg, btn) {
       btn.disabled = true; btn.textContent = 'Resetting\u2026'; msg.textContent = '';
       if (user && sb) {
         var uid = user.id, steps = [
           function () { return sb.from('attempts').delete().eq('user_id', uid); },
           function () { return sb.from('sessions').delete().eq('user_id', uid); },
-          function () { return alsoSaved ? sb.from('user_state').delete().eq('user_id', uid) : sb.from('user_state').delete().eq('user_id', uid).eq('key', 'active-session'); }
+          function () { return sb.from('user_state').delete().eq('user_id', uid); },
+          function () { return sb.from('saved_questions').delete().eq('user_id', uid); }
         ];
-        if (alsoSaved) steps.push(function () { return sb.from('saved_questions').delete().eq('user_id', uid); });
         for (var i = 0; i < steps.length; i++) {
           var r = await cloud(steps[i]);
           if (!r) {
@@ -216,14 +220,8 @@
           }
         }
       }
-      wipeLocal(alsoSaved);
-      var w = g('gzr-wrap'); if (w) w.remove();
-      try { await window.renderProgress(); } catch (e) {}
-      try { if (typeof renderSubjects === 'function') renderSubjects(); } catch (e) {}
-      var t = document.createElement('div');
-      t.textContent = 'All your profile data has been reset.';
-      t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100000;padding:12px 20px;border-radius:12px;background:#0b1a33;color:#fff;border:1px solid rgba(96,165,250,.5);box-shadow:0 12px 40px rgba(0,0,0,.5);font:500 14px \"IBM Plex Sans\",sans-serif';
-      document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
+      await wipeLocal();
+      location.reload();
     }
 
     function confirmReset() {
@@ -232,8 +230,7 @@
       var w = document.createElement('div'); w.id = 'gzr-wrap'; w.className = 'gzx-wrap';
       w.innerHTML = '<div class="gzx gzr-box" role="dialog" aria-modal="true" aria-labelledby="gzr-t"><h3 id="gzr-t">Reset all profile data?</h3>' +
         '<p>This permanently deletes' + (online ? ' (from your account and this device)' : ' (from this device)') + ' and <b>cannot be undone</b>:</p>' +
-        '<ul><li>all saved sessions and every answer, so your whole analysis, accuracy, topic and subject stats</li><li>any paused test</li><li>your display name and daily goal</li><li>the history of which questions you have already seen</li></ul>' +
-        '<label class="gzr-opt"><input type="checkbox" id="gzr-saved"><span>Also delete my saved questions and tutor chats</span></label>' +
+        '<ul><li>all sessions, answers and analysis</li><li>paused tests, saved questions and tutor chats</li><li>mistake tags, revision schedule, Grind sets and seen-question history</li><li>Revision PDFs, display name, daily goal and preferences</li></ul><p>Your account and sign-in stay.</p>' +
         '<label for="gzr-in" style="font-size:13.5px;color:var(--muted)">Type <b>RESET</b> to confirm</label>' +
         '<input id="gzr-in" class="gzr-type" type="text" autocomplete="off" spellcheck="false" placeholder="RESET">' +
         '<p class="gzr-msg" id="gzr-msg"></p>' +
@@ -242,7 +239,7 @@
       var esc = function (e) { if (e.key === 'Escape') close(); };
       w.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('[data-gzr]');
-        if (a && a.dataset.gzr === 'go') { if (!a.disabled) doReset(g('gzr-saved').checked, g('gzr-msg'), a).then(function () { document.removeEventListener('keydown', esc); }); }
+        if (a && a.dataset.gzr === 'go') { if (!a.disabled) doReset(g('gzr-msg'), a).then(function () { document.removeEventListener('keydown', esc); }); }
         else if ((a && a.dataset.gzr === 'cancel') || e.target === w) close();
       });
       w.addEventListener('input', function (e) { if (e.target.id === 'gzr-in') g('gzr-go').disabled = e.target.value.trim().toUpperCase() !== 'RESET'; });
@@ -254,7 +251,7 @@
       var body = g('progress-body');
       if (!body || !body.children.length || body.querySelector('.gz-reset') || body.querySelector('.gem-load') || !canReset()) return;
       var c = document.createElement('div'); c.className = 'pg-card gz-reset';
-      c.innerHTML = '<h3>Reset all data</h3><p>Start again from zero. This clears your whole analysis, saved sessions, display name, daily goal and question history' + ((typeof user !== 'undefined' && user) ? ', on your account and on this device' : ' on this device') + '. It cannot be undone.</p>' +
+      c.innerHTML = '<h3>Reset all data</h3><p>Start again from zero. This clears everything except your account: analysis, saved questions, chats, revision data and preferences' + ((typeof user !== 'undefined' && user) ? ', on your account and on this device' : ' on this device') + '. It cannot be undone.</p>' +
         '<button type="button" class="gz-reset-btn">Reset all data\u2026</button>';
       c.querySelector('button').onclick = confirmReset;
       body.appendChild(c);

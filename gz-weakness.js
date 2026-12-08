@@ -12,6 +12,7 @@
       and starts it like any other session. Finish it and the scores update.
 
    Needs: Config.js loaded on the page (window.GATEGRIND_CONFIG) and the user signed in.
+   "Clear all" (two taps) empties the list: answers saved before that moment stop counting, new ones count again. "Undo clear" brings it back until you reload.
    Console helpers:  gzWeakStatus()  prints the current weak list.   gzWeakRefresh()  reloads it now. */
 (function () {
   if (window.__gzWeak) return; window.__gzWeak = 1;
@@ -99,9 +100,10 @@
 
   /* ---------- 2. find the weak topics ---------- */
   function analyse() {
-    var now = Date.now(), T = {}, Q = {};
+    var now = Date.now(), T = {}, Q = {}, cut = cutoff();
     (S.rows || []).forEach(function (r) {       /* rows come newest first */
       var c = cls(r.result); if (!c || !r.topic) return;
+      if (cut && new Date(r.created_at).getTime() <= cut) return;   /* cleared by the user: older answers no longer count */
       if (r.question_id && !Q[r.question_id]) Q[r.question_id] = c;
       var k = (r.subject || '') + '|' + r.topic;
       var t = T[k] || (T[k] = { subject: r.subject || '', topic: r.topic, n: 0, w: 0, e: 0, right: 0, wrong: 0, skip: 0 });
@@ -127,14 +129,26 @@
     });
   }
 
+  /* ---------- clear the weak list (hides it on this device only; your saved results are not touched) ---------- */
+  function cutStore() { try { if (window.GZ && GZ.store) return GZ.store('weak-cleared'); } catch (e) {} return null; }
+  function cutoff() { try { var st = cutStore(); return st ? (+st.get(0) || 0) : (+localStorage.getItem('gz-weak-cleared') || 0); } catch (e) { return 0; } }
+  function setCut(v) { try { var st = cutStore(); if (st) st.set(v); else localStorage.setItem('gz-weak-cleared', String(v)); } catch (e) {} try { document.dispatchEvent(new Event('gz-weak-cleared')); } catch (e) {} }
+  var armT = 0;
+  function clearWeak() {
+    if (!S.armed) { S.armed = true; clearTimeout(armT); armT = setTimeout(function () { S.armed = false; render(); }, 4000); render(); return; }
+    clearTimeout(armT); S.armed = false; S.undo = cutoff(); setCut(Date.now()); analyse(); render();
+  }
+  function undoClear() { if (S.undo === undefined) return; setCut(S.undo); S.undo = undefined; analyse(); render(); }
+  document.addEventListener('gz-weak-cleared', function () { try { analyse(); render(); } catch (e) {} });
+
   /* ---------- 3. the panel ---------- */
   function panelHTML() {
     var h = '<div class="gzw-h"><h3>Your weak topics</h3>' + (S.weak.length ? '<span class="gzw-tag">needs work</span>' : '') +
-      '<span class="gzw-sp"></span><button type="button" class="gzw-ghost" data-gzw="refresh">Refresh</button></div>';
+      '<span class="gzw-sp"></span>' + (S.weak.length ? '<button type="button" class="gzw-ghost" data-gzw="clear">' + (S.armed ? 'Tap again to clear all' : 'Clear all') + '</button>' : (S.undo !== undefined ? '<button type="button" class="gzw-ghost" data-gzw="undo">Undo clear</button>' : '')) + '<button type="button" class="gzw-ghost" data-gzw="refresh">Refresh</button></div>';
     if (S.loading && !S.rows) return h + '<p class="gzw-sub">Checking your answers…</p>';
     if (S.error) return h + '<p class="gzw-sub">' + esc(S.error) + '</p>';
     if (!S.rows || !S.rows.length) return h + '<p class="gzw-sub">Finish a practice set and the topics you struggle with will show up here, with a short test to fix them.</p>';
-    if (!S.weak.length) return h + '<p class="gzw-sub gzw-good">No weak topics right now. Keep practising and this list will update after every completed set.</p>';
+    if (!S.weak.length) return h + '<p class="gzw-sub gzw-good">' + (cutoff() ? 'Weak list cleared. New mistakes from now on will build it again.' : 'No weak topics right now. Keep practising and this list will update after every completed set.') + '</p>';
     return h + '<p class="gzw-sub">Based on your mistakes, recent ones counting most. Fix these first:</p><div class="gzw-list">' +
       S.weak.map(function (t) {
         return '<div class="gzw-row"><div><div class="gzw-t">' + esc(t.topic) + '</div><div class="gzw-s">' + esc(t.subject) + '</div></div>' +
@@ -221,7 +235,7 @@
     var a = t.closest('[data-gzw]'), c;
     if (a) {
       var v = a.dataset.gzw;
-      if (v === 'open') openModal(); else if (v === 'close') closeModal(); else if (v === 'start') start(); else if (v === 'refresh') load(true);
+      if (v === 'open') openModal(); else if (v === 'close') closeModal(); else if (v === 'start') start(); else if (v === 'refresh') load(true); else if (v === 'clear') clearWeak(); else if (v === 'undo') undoClear();
       return;
     }
     var m = $('gzw-modal'); if (!m || !m.contains(t)) return;
