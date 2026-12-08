@@ -26,6 +26,10 @@
   /* ---------- styles ---------- */
   var st = document.createElement('style');
   st.textContent =
+    'html body button.gzm-chip.on{background:#2563eb !important;border-color:#93c5fd !important;color:#fff !important}button.gzm-chip.on::before{content:"\\2713  "}' +
+    '.gzm-tags{max-width:100%;min-width:0}.gzm-l{flex:1 0 100%}' +
+    '.gzm-sum{margin:0 0 18px;padding:16px 18px;border:1px solid rgba(96,165,250,.35);border-radius:16px;color:var(--ink,#fff)}.gzm-sum h3{margin:0 0 8px}.gzm-sum p{margin:0 0 6px}' +
+    'html body .gxe-right{overflow-y:auto !important;box-sizing:border-box}' +
     '.gzm-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}' +
     '.gzm-l{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9fb4e0);margin-right:4px}' +
     '.gzm-chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(96,165,250,.4);background:rgba(127,127,127,.08);color:var(--ink,#fff);cursor:pointer;font:500 12.5px "IBM Plex Sans",system-ui,sans-serif;transition:background .15s,border-color .15s}' +
@@ -46,7 +50,7 @@
     return '<div class="gzm-tags" data-qid="' + esc(id) + '"><span class="gzm-l">Why did it go wrong? (optional)</span>' +
       TAGS.map(function (t) { return '<button type="button" class="gzm-chip' + (cur === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
   }
-  document.addEventListener('click', function (e) {
+  window.addEventListener('click', function (e) {
     try {
       var b = e.target.closest && e.target.closest('.gzm-chip'); if (!b) return;
       var r = b.parentNode, id = r.getAttribute('data-qid'); if (!id) return;
@@ -54,6 +58,7 @@
       setTag(id, b.getAttribute('data-t'));
       var cur = tagOf(id);
       [].forEach.call(r.querySelectorAll('.gzm-chip'), function (c) { c.classList.toggle('on', c.getAttribute('data-t') === cur); });
+      summary();
     } catch (x) {}
   }, true);
 
@@ -77,9 +82,26 @@
   }
 
   /* ---------- on the Review screen ---------- */
+  var last = [];
+  function summary() {
+    var list = document.getElementById('review-list'); if (!list) return;
+    var old = list.querySelector('.gzm-sum'); if (old) old.remove();
+    var groups = {};
+    last.forEach(function (r, i) {
+      if (r.result !== 'bad' && r.result !== 'skip') return;
+      var k = NAME[tagOf(r.qid)] || 'Not tagged';
+      (groups[k] = groups[k] || []).push('Q' + (i + 1) + (r.result === 'skip' ? ' (skipped)' : ' (wrong)'));
+    });
+    var keys = Object.keys(groups); if (!keys.length) return;
+    var c = document.createElement('section'); c.className = 'gzm-sum';
+    c.innerHTML = '<h3>Wrong and skipped, by tag</h3>' + keys.map(function (k) { return '<p><b>' + esc(k) + ':</b> ' + groups[k].join(', ') + '</p>'; }).join('') +
+      '<button type="button" class="gzm-chip" onclick="document.getElementById(\'nav-grind\').click()">Practise these in Grind</button>';
+    list.insertBefore(c, list.firstChild);
+  }
   GZ.on('finished', function (d) {
     setTimeout(function () {
       try {
+        last = d.results; summary();
         var items = document.querySelectorAll('#review-list > article.item');
         d.results.forEach(function (r, i) {
           var a = items[i];

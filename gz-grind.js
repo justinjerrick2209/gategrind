@@ -51,7 +51,20 @@ addEventListener('load', function () {
     var subs = Object.keys(by);
     sets = w.length ? [make(subs.length > 1 ? 'Top mistakes, mixed' : 'Top mistakes', w, seen)] : [];
     if (subs.length > 1) subs.forEach(function (s) { sets.push(make(s, by[s], seen)); });
-    sets = sets.filter(function (s) { return s.list.length; });
+    /* the exact questions you missed or skipped, all together and by tag */
+    var latest = {}, cut = +GZ.store('weak-cleared').get(0) || 0, tags = GZ.mistakes ? GZ.mistakes.all() : {};
+    GZ.attempts().forEach(function (a) { if (a.ts > cut && a.result !== 'na') latest[a.qid] = a; });
+    var missed = Object.keys(latest).filter(function (id) { return latest[id].result !== 'ok' && GZ.q(id); }).sort(function (a, b) { return latest[b].ts - latest[a].ts; });
+    function exact(name, ids) {
+      var list = ids.slice(0, 20).map(GZ.q), m = {};
+      list.forEach(function (q) { var k = q.subject + '|' + q.topic; m[k] = m[k] || { t: { subject: q.subject, topic: q.topic, err: 0 }, n: 0 }; m[k].n++; m[k].t.err++; });
+      return { name: name, list: list, rows: Object.keys(m).map(function (k) { return m[k]; }) };
+    }
+    var first = [exact('Wrong and skipped', missed)];
+    if (GZ.mistakes) Object.keys(GZ.mistakes.names).forEach(function (t) {
+      first.push(exact('Tag: ' + GZ.mistakes.names[t], missed.filter(function (id) { return tags[id] && tags[id].t === t; })));
+    });
+    sets = first.concat(sets).filter(function (s) { return s.list.length; });
     cur = 0;
   }
 
