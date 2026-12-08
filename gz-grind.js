@@ -29,13 +29,36 @@ addEventListener('load', function () {
     items.forEach(function (x) { var k = x.q.subject + '|' + x.q.topic; m[k] = m[k] || { t: { subject: x.q.subject, topic: x.q.topic }, n: 0 }; m[k].n++; });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.n - a.n; });
   }
+  /* Practice set: for every topic you tagged, take ALL your tagged questions there, then fill up with other
+     questions from the same topic (not-yet-solved first) until the topic has MIN..MAX questions. */
+  var MIN = 5;
+  function perTopic(nTopics) { return nTopics <= 3 ? 10 : nTopics <= 6 ? 8 : MIN; }
+  function planOf(items, random) {
+    var bank = window.QUESTION_BANK || [], rows = rowsOf(items), target = perTopic(rows.length), done = {}, seen = {}, out = [], info = {}, tagN = 0;
+    GZ.attempts().forEach(function (a) { if (a.result === 'ok') done[a.qid] = 1; });
+    function rank(q) { return (done[q.id] ? 2 : 0) + (random ? Math.random() : 0); }
+    items.forEach(function (x) { seen[x.q.id] = 1; });
+    rows.forEach(function (r) {
+      var key = r.t.subject + '|' + r.t.topic, mine = items.filter(function (x) { return x.q.subject + '|' + x.q.topic === key; }).map(function (x) { return x.q; });
+      var need = Math.max(0, Math.max(target, mine.length) - mine.length);
+      function pick(pool) {
+        pool.filter(function (q) { return !seen[q.id]; }).sort(function (a, b) { return rank(a) - rank(b); }).slice(0, need).forEach(function (q) { seen[q.id] = 1; mine.push(q); need--; });
+      }
+      pick(bank.filter(function (q) { return q.subject === r.t.subject && q.topic === r.t.topic; }));
+      if (mine.length < MIN) { need = MIN - mine.length; pick(bank.filter(function (q) { return q.subject === r.t.subject; })); }   /* tiny topic: borrow from the same subject */
+      info[key] = { total: mine.length, tagged: r.n };
+      tagN += r.n; out = out.concat(mine);
+    });
+    return { list: out, info: info, tagged: tagN };
+  }
+
   function build() {
     var all = tagged(), byTag = {}, bySub = {}, tagN = {}, subN = {};
     all.forEach(function (x) {
       (byTag[x.tag] = byTag[x.tag] || []).push(x); (bySub[x.q.subject] = bySub[x.q.subject] || []).push(x);
       tagN[NAMES()[x.tag]] = (tagN[NAMES()[x.tag]] || 0) + 1; subN[x.q.subject] = (subN[x.q.subject] || 0) + 1;
     });
-    function set(name, items) { return { name: name, items: items, list: items.map(function (x) { return x.q; }), rows: rowsOf(items) }; }
+    function set(name, items) { return { name: name, items: items, list: items.map(function (x) { return x.q; }), rows: rowsOf(items), plan: planOf(items, false) }; }
     sets = [];
     if (all.length) {
       sets.push(set('All tagged', all));
@@ -65,11 +88,11 @@ addEventListener('load', function () {
     }).join('');
     box.innerHTML = '<div class="gr-stats">' + stat(info.n, 'tagged questions') + stat(Object.keys(info.subs).length, 'subjects') + stat(info.topics, 'topics') + stat(Object.keys(info.tags).length, 'tags in use') + '</div>' +
       '<div class="gr-list">' + sets.map(function (x, i) {
-        return '<button type="button" data-gr="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + esc(x.name) + '</b><span>' + x.list.length + ' question' + (x.list.length > 1 ? 's' : '') + ', ' + x.rows.length + ' topic' + (x.rows.length > 1 ? 's' : '') + '</span></button>';
-      }).join('') + '</div><div class="gr-grid"><div class="gr-detail"><h3>' + esc(s.name) + '</h3><table><thead><tr><th>Syllabus topic</th><th>Tagged questions</th></tr></thead><tbody>' +
-      s.rows.slice(pg * 10, pg * 10 + 10).map(function (r) { return '<tr><td>' + esc(r.t.topic) + '<small>' + esc(r.t.subject) + '</small></td><td>' + r.n + '</td></tr>'; }).join('') + '</tbody></table>' +
+        return '<button type="button" data-gr="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + esc(x.name) + '</b><span>' + x.list.length + ' tagged, ' + x.plan.list.length + ' to practise, ' + x.rows.length + ' topic' + (x.rows.length > 1 ? 's' : '') + '</span></button>';
+      }).join('') + '</div><div class="gr-grid"><div class="gr-detail"><h3>' + esc(s.name) + '</h3><table><thead><tr><th>Syllabus topic</th><th>Tagged</th><th>Practice set</th></tr></thead><tbody>' +
+      s.rows.slice(pg * 10, pg * 10 + 10).map(function (r) { return '<tr><td>' + esc(r.t.topic) + '<small>' + esc(r.t.subject) + '</small></td><td>' + r.n + '</td><td>' + ((s.plan.info[r.t.subject + '|' + r.t.topic] || {}).total || r.n) + '</td></tr>'; }).join('') + '</tbody></table>' +
       (pages > 1 ? '<div class="gr-go"><button type="button" class="gz-chip" data-grp="-1"' + (pg ? '' : ' disabled') + '>Previous</button><span>Page ' + (pg + 1) + ' of ' + pages + '</span><button type="button" class="gz-chip" data-grp="1"' + (pg + 1 < pages ? '' : ' disabled') + '>Next</button></div>' : '') +
-      '</div><div class="gr-side"><div class="gr-detail"><h4>Ready to start</h4><p>' + s.list.length + ' tagged question' + (s.list.length > 1 ? 's' : '') + '. Pure practice: no marks, no report.</p><div class="gr-go">' +
+      '</div><div class="gr-side"><div class="gr-detail"><h4>Ready to start</h4><p>' + s.plan.list.length + ' questions: your ' + s.list.length + ' tagged + ' + (s.plan.list.length - s.list.length) + ' more from the same topic' + (s.rows.length > 1 ? 's' : '') + '. Pure practice: no marks, no report.</p><div class="gr-go">' +
       '<button type="button" class="gz-btn" data-grstart>Start practice</button></div></div>' + bars('By tag', info.tags) + bars('By subject', info.subs) + '</div></div>' +
       '<div class="gr-detail gr-qs"><h3>Tagged questions in this set</h3>' + rows + (s.items.length > shown ? '<div class="gr-go"><button type="button" class="gz-chip" data-grmore>Show more (' + (s.items.length - shown) + ' left)</button></div>' : '') + '</div>';
   }
@@ -90,7 +113,7 @@ addEventListener('load', function () {
     else if (t.hasAttribute('data-grp')) { pg += +t.getAttribute('data-grp'); draw(); }
     else if (t.hasAttribute('data-grmore')) { shown += 15; draw(); }
     else if (t.hasAttribute('data-gru')) { if (GZ.mistakes && GZ.mistakes.untag) GZ.mistakes.untag(t.getAttribute('data-gru')); build(); draw(); }
-    else if (t.hasAttribute('data-grstart') && sets[cur]) { var l = mix(sets[cur].list); leave(); if (GZ.startSet(l, 'Grind: ' + sets[cur].name, 'Practice')) { try { questions.__origin = 'grind'; } catch (x) {} } }
+    else if (t.hasAttribute('data-grstart') && sets[cur]) { var l = mix(planOf(sets[cur].items, true).list); leave(); if (GZ.startSet(l, 'Grind: ' + sets[cur].name, 'Practice')) { try { questions.__origin = 'grind'; } catch (x) {} } }
   });
   document.addEventListener('gz-weak-cleared', function () { build(); draw(); });
 
