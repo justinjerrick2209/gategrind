@@ -278,19 +278,21 @@
   function pad(n) { return String(n).padStart(2, '0'); }
   function drawHead() {
     var timed = typeof mode !== 'undefined' && mode === 'Timed', isMock = typeof mock !== 'undefined' && mock;
-    $('gxe-t').textContent = isMock ? 'GATE DA \u00b7 Full Mock Test' : timed ? 'GATE DA \u00b7 Timed Test' : 'GATE DA \u00b7 Practice';
+    var meta = (questions && questions.__test) || null;
+    $('gxe-t').textContent = isMock ? 'GATE DA \u00b7 Full Mock Test' : timed ? (meta && meta.title ? meta.title : 'GATE DA \u00b7 Timed Test') : 'GATE DA \u00b7 Practice';
     var d = (typeof sessionDescription !== 'undefined' && sessionDescription) ? sessionDescription : (questions.length + ' questions');
     $('gxe-s').textContent = d;
     var t = $('gxe-timer'), sec = typeof seconds !== 'undefined' ? seconds : 0;
-    if (isMock && typeof MOCK_SECONDS !== 'undefined') {
-      var left = Math.max(0, MOCK_SECONDS - sec);
-      t.className = 'gxe-timer' + (left < 600 ? ' low' : '');
+    var lim = isMock && typeof MOCK_SECONDS !== 'undefined' ? MOCK_SECONDS : (timed && meta && meta.limit ? meta.limit : 0);
+    if (lim) {
+      var left = Math.max(0, lim - sec);
+      t.className = 'gxe-timer' + (left < Math.min(600, lim * 0.1) ? ' low' : '');
       t.innerHTML = 'Time left <b>' + pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60) + '</b>';
     } else if (timed) {
       t.className = 'gxe-timer';
       t.innerHTML = 'Time <b>' + pad(Math.floor(sec / 60)) + ':' + pad(sec % 60) + '</b>';
     } else { t.className = 'gxe-timer'; t.innerHTML = 'Untimed practice'; }
-    $('gxe-submit').textContent = timed || isMock ? 'Submit Assessment' : 'Finish';
+    $('gxe-submit').textContent = timed || isMock ? 'Submit Test' : 'End practice';
     $('gxe-submit').disabled = !questions.length;
   }
   function drawStrip() {
@@ -361,10 +363,12 @@
     remember(); arrange();
     var s = summary(), isMock = typeof mock !== 'undefined' && mock;
     var w = document.createElement('div'); w.className = 'gxe-modal';
-    w.innerHTML = '<div class="gxe-box" role="dialog" aria-modal="true"><h3>Submit ' + (isMock ? 'assessment' : 'test') + '?</h3><p>' +
-      (isMock ? 'After you submit you cannot return to the paper.' : 'Your answers will be marked and shown in the review.') + '</p><div class="gxe-sum">' +
-      '<span>Total questions</span><b>' + s.total + '</b><span>Answered</span><b>' + s.answered + '</b><span>Not answered</span><b>' + s.left + '</b><span>Flagged for review</span><b>' + s.flagged + '</b></div>' +
-      '<div class="gxe-acts"><button type="button" class="gxe-btn" data-a="no">Go back</button><button type="button" class="gxe-submit" data-a="yes">Submit</button></div></div>';
+    var prac = typeof mode !== 'undefined' && mode !== 'Timed' && !isMock;
+    w.innerHTML = '<div class="gxe-box" role="dialog" aria-modal="true"><h3>' + (prac ? 'End practice?' : 'Submit test?') + '</h3><p>' +
+      (prac ? 'Practice is not marked and no report is made. Questions you tagged stay in Grind.' : isMock ? 'After you submit you cannot return to the paper.' : 'Your answers will be marked and shown in the review.') + '</p><div class="gxe-sum">' +
+      (prac ? '<span>Total questions</span><b>' + s.total + '</b><span>Attempted</span><b>' + s.answered + '</b><span>Flagged for review</span><b>' + s.flagged + '</b>'
+            : '<span>Total questions</span><b>' + s.total + '</b><span>Answered</span><b>' + s.answered + '</b><span>Not answered</span><b>' + s.left + '</b><span>Flagged for review</span><b>' + s.flagged + '</b>') + '</div>' +
+      '<div class="gxe-acts"><button type="button" class="gxe-btn" data-a="no">Go back</button><button type="button" class="gxe-submit" data-a="yes">' + (prac ? 'End practice' : 'Submit') + '</button></div></div>';
     var close = function () { w.remove(); document.removeEventListener('keydown', esc, true); };
     var esc = function (e) { if (e.key === 'Escape') close(); };
     w.addEventListener('click', function (e) {

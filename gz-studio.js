@@ -117,15 +117,20 @@
   }
 
   /* ------------------------------------------------------------------ build the page pieces */
+  /* The strip, the full mock card, the 7-day chart and the marking scheme are TEST things: they are built here but live in the Test studio
+     (gz-tests.js picks them up from window.GZStudioParts). Practice studio keeps only the builder and the question bank card. */
   var strip = document.createElement('div'); strip.id = 'gz-stats';
-  var anchor = home.querySelector('.intro'); if (anchor) anchor.insertAdjacentElement('afterend', strip); else home.insertBefore(strip, home.firstChild);
 
-  var rail = document.createElement('aside'); rail.id = 'gz-rail'; rail.setAttribute('aria-label', 'Mock paper and activity');
+  var rail = document.createElement('aside'); rail.id = 'gz-rail'; rail.setAttribute('aria-label', 'Question bank');
   var builder = home.querySelector('.builder'), qm = home.querySelector('.quick-mix'), lower = home.querySelector('.lower');
   var wk = document.createElement('section'); wk.className = 'gz-wk';
+  var tip = lower ? lower.querySelector('.tip') : null;
+  if (tip) tip.parentNode.removeChild(tip);
+  if (qm && qm.parentNode) qm.parentNode.removeChild(qm);
   if (builder) builder.insertAdjacentElement('afterend', rail); else home.appendChild(rail);
-  [qm, wk, lower].forEach(function (el) { if (el) rail.appendChild(el); });
+  if (lower) rail.appendChild(lower);
   [qm, lower].forEach(function (el) { if (el && el.classList) el.classList.add('in'); });
+  window.GZStudioParts = { strip: strip, wk: wk, qm: qm, tip: tip };
 
   function refresh() {
     try { var s = stats(); strip.innerHTML = stripHTML(s); wk.innerHTML = weekHTML(s); } catch (e) { if (GZ && GZ.log) GZ.log('studio refresh failed', e); }

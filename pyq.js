@@ -82,8 +82,7 @@
       '<span class="lz-sp"></span>' +
       '<div class="lz-dd ' + (pr ? 'open' : '') + '"><button type="button" class="lz-btn" data-dd="go" style="background:rgba(59,130,246,.2)"><em>Practise</em><b>' + n + ' questions</b><i>▾</i></button>' +
       (pr ? '<div class="lz-pop" style="left:auto;right:0"><div class="lz-h">Number of questions</div><div class="lz-chips">' +
-        COUNTS.map(function (c) { return '<button type="button" class="lz-chip ' + (S.count === c ? 'on' : '') + '" data-count="' + c + '">' + c + '</button>'; }).join('') + '</div><div class="lz-h">Mode</div><div class="lz-chips">' +
-        ['Practice', 'Timed'].map(function (c) { return '<button type="button" class="lz-chip ' + (S.mode === c ? 'on' : '') + '" data-mode2="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+        COUNTS.map(function (c) { return '<button type="button" class="lz-chip ' + (S.count === c ? 'on' : '') + '" data-count="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
         '<button type="button" class="lz-go" id="lz-go"' + (m ? '' : ' disabled') + '>Start ' + n + '-question set</button></div>' : '') + '</div>';
     var o = bar.querySelector('.lz-opts'); if (o) o.scrollTop = st;
   }
@@ -118,7 +117,7 @@
     var p = filt(); if (!p.length) return;
     var n = S.count === 'All' ? p.length : Math.min(S.count, p.length), sh = shuffleQuestions(p), picked;
     try { picked = shuffleQuestions(rrPick(Array.from(groupBy(sh, subjectOf).values()), n)); } catch (e) { picked = sh.slice(0, n); }
-    mock = false; startedAt = Date.now(); mode = S.mode;
+    mock = false; startedAt = Date.now(); mode = 'Practice';
     document.querySelectorAll('[data-mode]').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
     questions = picked; limitedMessage = ''; answers = {}; checked = {}; index = 0; seconds = 0;
     sessionDescription = questions.length + ' questions · ' + (S.pyq ? 'PYQ' + (S.years.length ? ' ' + S.years.join(', ') : ' 2024–2026') : 'Library') +

@@ -15,7 +15,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var all = function () { return store.get({}) || {}; };
   var tagOf = function (id) { var m = all()[id]; return m && m.t; };
-  GZ.mistakes = { all: all, tagOf: tagOf, names: NAME };
+  GZ.mistakes = { all: all, tagOf: tagOf, names: NAME, tags: TAGS, set: null, row: null, untag: null };
 
   function setTag(id, t) {
     var m = all();
@@ -47,9 +47,11 @@
   /* ---------- tag row ---------- */
   function row(id) {
     var cur = tagOf(id);
-    return '<div class="gzm-tags" data-qid="' + esc(id) + '"><span class="gzm-l">Why did it go wrong? (optional)</span>' +
+    return '<div class="gzm-tags" data-qid="' + esc(id) + '"><span class="gzm-l">Tag this question \u2192 it goes to Grind</span>' +
       TAGS.map(function (t) { return '<button type="button" class="gzm-chip' + (cur === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
   }
+  GZ.mistakes.row = row;
+  GZ.mistakes.untag = function (id) { var m = all(); if (m[id]) { delete m[id]; store.set(m); } };
   window.addEventListener('click', function (e) {
     try {
       var b = e.target.closest && e.target.closest('.gzm-chip'); if (!b) return;
@@ -105,7 +107,7 @@
         var items = document.querySelectorAll('#review-list > article.item');
         d.results.forEach(function (r, i) {
           var a = items[i];
-          if (!a || (r.result !== 'bad' && r.result !== 'skip') || a.querySelector('.gzm-tags')) return;
+          if (!a || a.querySelector('.gzm-tags')) return;
           var det = a.querySelector('details'), h = row(r.qid);
           if (det) det.insertAdjacentHTML('beforebegin', h); else a.insertAdjacentHTML('beforeend', h);
         });

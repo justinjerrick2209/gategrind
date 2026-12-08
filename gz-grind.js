@@ -1,84 +1,56 @@
-/* Gate Zone Grind: sidebar page with practice sets built from your mistakes. Undo: empty this file. */
+/* Gate Zone Grind: sidebar page holding ONLY the questions you tagged (Concept gap, Silly mistake, ...). Practice them as a pure practice set. Undo: empty this file. */
 addEventListener('load', function () {
   var GZ = window.GZ, $ = function (i) { return document.getElementById(i); };
   var home = $('home'), lib = $('nav-library'), app = document.querySelector('.app');
   if (!GZ || !home || !lib || $('grind')) return;
-  var esc = GZ.esc, cur = 0, pg = 0, info = null, mode = 'Practice', sets = [];
+  var esc = GZ.esc, cur = 0, pg = 0, shown = 15, info = null, sets = [];
 
   var page = document.createElement('section'); page.id = 'grind'; page.className = 'page hide';
-  page.innerHTML = '<h1>Grind</h1><p class="gr-sub">Sets built from the questions you got wrong or skipped. Attempt them whenever you want.</p><div id="gr-main"></div>';
+  page.innerHTML = '<h1>Grind</h1><p class="gr-sub">Only the questions you tagged. Tag a question while practising and it lands here; untag it and it leaves.</p><div id="gr-main"></div>';
   home.parentNode.appendChild(page);
   var slot = $('gz-home-slot') || document.createElement('div'); slot.id = 'gz-home-slot'; page.appendChild(slot);
   var nav = document.createElement('button'); nav.id = 'nav-grind'; nav.textContent = 'Grind';
   lib.parentNode.insertBefore(nav, lib);
 
   function mix(a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (p, q) { return p[0] - q[0]; }).map(function (p) { return p[1]; }); }
+  var NAMES = function () { return (GZ.mistakes && GZ.mistakes.names) || {}; };
 
-  /* mistakes per topic */
-  function weak() {
-    var cut = +GZ.store('weak-cleared').get(0) || 0, last = {}, m = {};
-    GZ.attempts().forEach(function (a) { if (a.ts > cut && a.result !== 'na') last[a.qid] = a; });   /* latest result of each question */
-    Object.keys(last).forEach(function (id) {
-      var a = last[id]; if (a.result === 'ok' || !a.topic) return;
-      var k = a.subject + '|' + a.topic, t = m[k] = m[k] || { subject: a.subject, topic: a.topic, err: 0, ids: {} };
-      t.err++; t.ids[id] = 1;
+  /* Grind holds ONLY the questions you tagged. No tag, no Grind. Untag a question and it leaves. */
+  function tagged() {
+    var tags = GZ.mistakes ? GZ.mistakes.all() : {}, out = [];
+    Object.keys(tags).forEach(function (id) {
+      var q = GZ.q(id); if (!q || !NAMES()[tags[id].t]) return;
+      out.push({ q: q, tag: tags[id].t, ts: tags[id].ts || 0 });
     });
-    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.err - a.err; });
+    return out.sort(function (a, b) { return b.ts - a.ts; });
   }
-  /* 1 weak topic: 2-3 questions. 2: 10, 3: 15, 4 or more: 20. More mistakes = bigger share. */
-  function make(name, topics, seen) {
-    topics = topics.slice(0, 5);
-    var total = topics.length === 1 ? (topics[0].err > 1 ? 3 : 2) : Math.min(20, topics.length * 5);
-    var pools = topics.map(function (t) {
-      var all = mix((window.QUESTION_BANK || []).filter(function (q) { return q.subject === t.subject && q.topic === t.topic; }));
-      var rank = function (q) { return t.ids[q.id] ? 1 : seen[q.id] ? 2 : 0; };   /* new, then missed, then the rest */
-      return all.sort(function (a, b) { return rank(a) - rank(b); });
-    });
-    var got = topics.map(function () { return 0; }), n = 0;
-    while (n < total) {
-      var best = -1, score = -1;
-      topics.forEach(function (t, i) { var s = t.err / (got[i] + 1) + (got[i] < 2 ? 1000 : 0); if (got[i] < pools[i].length && s > score) { score = s; best = i; } });
-      if (best < 0) break; got[best]++; n++;
-    }
-    var list = [], rows = [];
-    topics.forEach(function (t, i) { if (got[i]) { list = list.concat(pools[i].slice(0, got[i])); rows.push({ t: t, n: got[i] }); } });
-    return { name: name, list: mix(list), rows: rows };
+  function rowsOf(items) {
+    var m = {};
+    items.forEach(function (x) { var k = x.q.subject + '|' + x.q.topic; m[k] = m[k] || { t: { subject: x.q.subject, topic: x.q.topic }, n: 0 }; m[k].n++; });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.n - a.n; });
   }
   function build() {
-    var w = weak(), seen = {}, by = {};
-    GZ.attempts().forEach(function (a) { seen[a.qid] = 1; });
-    w.forEach(function (t) { (by[t.subject] = by[t.subject] || []).push(t); });
-    var subs = Object.keys(by);
-    sets = w.length ? [make(subs.length > 1 ? 'Top mistakes, mixed' : 'Top mistakes', w, seen)] : [];
-    /* the exact questions you missed or skipped, all together and by tag */
-    var latest = {}, cut = +GZ.store('weak-cleared').get(0) || 0, tags = GZ.mistakes ? GZ.mistakes.all() : {};
-    GZ.attempts().forEach(function (a) { if (a.ts > cut && a.result !== 'na') latest[a.qid] = a; });
-    var missed = Object.keys(latest).filter(function (id) { return latest[id].result !== 'ok' && GZ.q(id); }).sort(function (a, b) { return latest[b].ts - latest[a].ts; });
-    function exact(name, ids) {
-      var list = ids.slice(0, 20).map(GZ.q), m = {};
-      list.forEach(function (q) { var k = q.subject + '|' + q.topic; m[k] = m[k] || { t: { subject: q.subject, topic: q.topic, err: 0 }, n: 0 }; m[k].n++; m[k].t.err++; });
-      return { name: name, list: list, rows: Object.keys(m).map(function (k) { return m[k]; }) };
+    var all = tagged(), byTag = {}, bySub = {}, tagN = {}, subN = {};
+    all.forEach(function (x) {
+      (byTag[x.tag] = byTag[x.tag] || []).push(x); (bySub[x.q.subject] = bySub[x.q.subject] || []).push(x);
+      tagN[NAMES()[x.tag]] = (tagN[NAMES()[x.tag]] || 0) + 1; subN[x.q.subject] = (subN[x.q.subject] || 0) + 1;
+    });
+    function set(name, items) { return { name: name, items: items, list: items.map(function (x) { return x.q; }), rows: rowsOf(items) }; }
+    sets = [];
+    if (all.length) {
+      sets.push(set('All tagged', all));
+      Object.keys(NAMES()).forEach(function (t) { if (byTag[t]) sets.push(set('Tag: ' + NAMES()[t], byTag[t])); });
+      Object.keys(bySub).sort().forEach(function (sb) { sets.push(set('Subject: ' + sb, bySub[sb])); });
     }
-    var tagN = {}, subN = {};
-    missed.forEach(function (id) {
-      var t = (tags[id] && GZ.mistakes.names[tags[id].t]) || 'Not tagged', sub = GZ.q(id).subject;
-      tagN[t] = (tagN[t] || 0) + 1; subN[sub] = (subN[sub] || 0) + 1;
-    });
-    info = { n: missed.length, skip: missed.filter(function (id) { return latest[id].result === 'skip'; }).length, tags: tagN, subs: subN };
-    var first = [exact('Wrong and skipped', missed)];
-    if (GZ.mistakes) Object.keys(GZ.mistakes.names).forEach(function (t) {
-      first.push(exact('Tag: ' + GZ.mistakes.names[t], missed.filter(function (id) { return tags[id] && tags[id].t === t; })));
-    });
-    first.push(exact('Not tagged', missed.filter(function (id) { return !tags[id]; })));
-    sets = first.concat(sets).filter(function (s) { return s.list.length; });
-    cur = 0; pg = 0;
+    info = { n: all.length, tags: tagN, subs: subN, topics: rowsOf(all).length };
+    if (cur >= sets.length) cur = 0;
+    pg = 0; shown = 15;
   }
 
   function draw() {
     var box = $('gr-main'), s = sets[cur];
-    if (!s) { box.innerHTML = '<div class="gr-detail"><h3>No sets yet</h3><p>Finish a practice or timed set. Wrong and skipped questions create your Grind sets.</p></div>'; return; }
-    var marks = s.list.reduce(function (a, q) { return a + (+q.marks || 0); }, 0);
-    var pages = Math.ceil(s.rows.length / 10), tagged = info.n - (info.tags['Not tagged'] || 0);
+    if (!s) { box.innerHTML = '<div class="gr-detail"><h3>Nothing tagged yet</h3><p>Grind only holds the questions you tag. While you practise, tap a tag under a question (Concept gap, Silly mistake, Calculation error, Too slow, Guessed) and it appears here. Untag it and it leaves.</p></div>'; return; }
+    var pages = Math.ceil(s.rows.length / 10);
     function stat(v, l) { return '<div><b>' + v + '</b><span>' + l + '</span></div>'; }
     function bars(title, m) {
       var k = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
@@ -86,15 +58,20 @@ addEventListener('load', function () {
         return '<div class="gr-bar"><p>' + esc(x) + '<em>' + m[x] + '</em></p><i style="width:' + Math.round(100 * m[x] / m[k[0]]) + '%"></i></div>';
       }).join('') + '</div>';
     }
-    box.innerHTML = '<div class="gr-stats">' + stat(info.n, 'questions to revise') + stat(info.n - info.skip, 'wrong') + stat(info.skip, 'skipped') + stat(tagged, 'tagged') + '</div>' +
+    var NM = NAMES(), rows = s.items.slice(0, shown).map(function (x) {
+      var line = String(x.q.text || '').replace(/\s+/g, ' ').trim(); if (line.length > 150) line = line.slice(0, 150) + '…';
+      return '<div class="gr-q"><div class="gr-qm"><span>' + esc(x.q.subject) + ' · ' + esc(x.q.topic) + '</span><em>' + esc(NM[x.tag]) + '</em></div>' +
+        (line ? '<p>' + esc(line) + '</p>' : '') + '<button type="button" class="gz-chip" data-gru="' + esc(x.q.id) + '">Remove tag</button></div>';
+    }).join('');
+    box.innerHTML = '<div class="gr-stats">' + stat(info.n, 'tagged questions') + stat(Object.keys(info.subs).length, 'subjects') + stat(info.topics, 'topics') + stat(Object.keys(info.tags).length, 'tags in use') + '</div>' +
       '<div class="gr-list">' + sets.map(function (x, i) {
-        return '<button type="button" data-gr="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + esc(x.name) + '</b><span>' + x.list.length + ' questions, ' + x.rows.length + ' topic' + (x.rows.length > 1 ? 's' : '') + '</span></button>';
-      }).join('') + '</div><div class="gr-grid"><div class="gr-detail"><h3>' + esc(s.name) + '</h3><table><thead><tr><th>Syllabus topic</th><th>Mistakes</th><th>Questions</th></tr></thead><tbody>' +
-      s.rows.slice(pg * 10, pg * 10 + 10).map(function (r) { return '<tr><td>' + esc(r.t.topic) + '<small>' + esc(r.t.subject) + '</small></td><td>' + r.t.err + '</td><td>' + r.n + '</td></tr>'; }).join('') + '</tbody></table>' +
+        return '<button type="button" data-gr="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + esc(x.name) + '</b><span>' + x.list.length + ' question' + (x.list.length > 1 ? 's' : '') + ', ' + x.rows.length + ' topic' + (x.rows.length > 1 ? 's' : '') + '</span></button>';
+      }).join('') + '</div><div class="gr-grid"><div class="gr-detail"><h3>' + esc(s.name) + '</h3><table><thead><tr><th>Syllabus topic</th><th>Tagged questions</th></tr></thead><tbody>' +
+      s.rows.slice(pg * 10, pg * 10 + 10).map(function (r) { return '<tr><td>' + esc(r.t.topic) + '<small>' + esc(r.t.subject) + '</small></td><td>' + r.n + '</td></tr>'; }).join('') + '</tbody></table>' +
       (pages > 1 ? '<div class="gr-go"><button type="button" class="gz-chip" data-grp="-1"' + (pg ? '' : ' disabled') + '>Previous</button><span>Page ' + (pg + 1) + ' of ' + pages + '</span><button type="button" class="gz-chip" data-grp="1"' + (pg + 1 < pages ? '' : ' disabled') + '>Next</button></div>' : '') +
-      '</div><div class="gr-side"><div class="gr-detail"><h4>Ready to start</h4><p>' + s.list.length + ' questions, ' + marks + ' marks, about ' + Math.round(marks * 1.8) + ' minutes</p><div class="gr-go">' +
-      ['Practice', 'Timed'].map(function (m) { return '<button type="button" class="gz-chip' + (m === mode ? ' on' : '') + '" data-grm="' + m + '">' + m + '</button>'; }).join('') +
-      '<button type="button" class="gz-btn" data-grstart>Start practice</button></div></div>' + bars('Mistakes by tag', info.tags) + bars('Mistakes by subject', info.subs) + '</div></div>';
+      '</div><div class="gr-side"><div class="gr-detail"><h4>Ready to start</h4><p>' + s.list.length + ' tagged question' + (s.list.length > 1 ? 's' : '') + '. Pure practice: no marks, no report.</p><div class="gr-go">' +
+      '<button type="button" class="gz-btn" data-grstart>Start practice</button></div></div>' + bars('By tag', info.tags) + bars('By subject', info.subs) + '</div></div>' +
+      '<div class="gr-detail gr-qs"><h3>Tagged questions in this set</h3>' + rows + (s.items.length > shown ? '<div class="gr-go"><button type="button" class="gz-chip" data-grmore>Show more (' + (s.items.length - shown) + ' left)</button></div>' : '') + '</div>';
   }
 
   function leave() { page.classList.add('hide'); nav.classList.remove('active'); }
@@ -109,10 +86,11 @@ addEventListener('load', function () {
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('button'); if (!t) return;
     if (t !== nav && t.closest('.nav')) leave();
-    if (t.hasAttribute('data-gr')) { cur = +t.getAttribute('data-gr'); pg = 0; draw(); }
+    if (t.hasAttribute('data-gr')) { cur = +t.getAttribute('data-gr'); pg = 0; shown = 15; draw(); }
     else if (t.hasAttribute('data-grp')) { pg += +t.getAttribute('data-grp'); draw(); }
-    else if (t.hasAttribute('data-grm')) { mode = t.getAttribute('data-grm'); draw(); }
-    else if (t.hasAttribute('data-grstart') && sets[cur]) { leave(); GZ.startSet(sets[cur].list, 'Grind: ' + sets[cur].name, mode); }
+    else if (t.hasAttribute('data-grmore')) { shown += 15; draw(); }
+    else if (t.hasAttribute('data-gru')) { if (GZ.mistakes && GZ.mistakes.untag) GZ.mistakes.untag(t.getAttribute('data-gru')); build(); draw(); }
+    else if (t.hasAttribute('data-grstart') && sets[cur]) { var l = mix(sets[cur].list); leave(); if (GZ.startSet(l, 'Grind: ' + sets[cur].name, 'Practice')) { try { questions.__origin = 'grind'; } catch (x) {} } }
   });
   document.addEventListener('gz-weak-cleared', function () { build(); draw(); });
 
@@ -132,6 +110,9 @@ addEventListener('load', function () {
     '.gr-detail table{width:100%;border-collapse:collapse}.gr-detail th,.gr-detail td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}.gr-detail th:first-child,.gr-detail td:first-child{text-align:left}',
     '.gr-bar{margin-bottom:10px}.gr-bar p{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;color:var(--ink);font-size:13.5px}.gr-bar em{font-style:normal}.gr-bar i{display:block;height:6px;border-radius:4px;background:#60a5fa}',
     '.gr-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}.gr-go .gz-btn{flex:1 0 100%}',
+    '.gr-qs{margin-top:14px}.gr-q{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start}.gr-q:first-of-type{border-top:0}',
+    '.gr-qm{grid-column:1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;font-size:13px;color:var(--muted)}.gr-qm em{font-style:normal;padding:2px 10px;border-radius:99px;border:1px solid rgba(96,165,250,.45);color:var(--ink);font-size:12px}',
+    '.gr-q p{grid-column:1;margin:0;color:var(--ink);font-size:14px;line-height:1.5}.gr-q button{grid-column:2;grid-row:1/span 2;align-self:center}',
     '@media(max-width:900px){.gr-grid{grid-template-columns:1fr}}',
     /* studio: full-width builder, side cards in a row below it, tidy set rows */
     'html:root body #home:not(.hide){display:block}',

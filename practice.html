@@ -4946,6 +4946,10 @@
             --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")
         }
 
+        #nav-tests {
+            --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l2.5 2.5M9 2h6'/%3E%3C/svg%3E")
+        }
+
         #nav-library {
             --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/%3E%3Cpath d='M8 7h8M8 11h6'/%3E%3C/svg%3E")
         }
@@ -6399,7 +6403,7 @@
         <aside class="sidebar">
             <div class="brand"><span class="brand-mark">g</span>gate<span>zone</span></div>
             <div class="side-title">STUDY</div>
-            <div class="nav"><button id="nav-home" class="active">Practice studio</button><button
+            <div class="nav"><button id="nav-home" class="active">Practice studio</button><button id="nav-tests">Test studio</button><button
                     id="nav-library">Question library</button><button id="nav-saved">Saved questions</button><button
                     id="nav-resume" class="resume-nav" hidden>Resume practice <small
                         id="nav-resume-label"></small></button></div>
@@ -6471,11 +6475,8 @@
                         <hr class="rule">
                         <div class="launch">
                             <div>
-                                <div class="field-head"><strong>Mode</strong></div>
-                                <div class="mode"><button class="active" data-mode="Practice">Practice</button><button
-                                        data-mode="Timed">Timed</button></div>
-                                <p class="hint">Practice checks each answer as you go. Timed is exam mode: results come
-                                    when you finish.</p>
+                                <div class="field-head"><strong>Pure practice</strong></div>
+                                <p class="hint">No marks, no score and no report. Attempt at your own pace, reveal the answer when you want it, and tag any question you want to come back to. Tagged questions appear in Grind.</p>
                             </div><button class="primary" id="start">Start practice set</button>
                         </div>
                     </div>
@@ -7226,7 +7227,7 @@
 
         function pgActions() {
             const n = (typeof saved === 'function' ? saved().length : 0);
-            return `<div class="pg-qa"><button onclick="$('nav-home').click()"><i>▶</i><b>Build a practice set</b><small>Pick subjects and topics</small></button><button onclick="$('nav-home').click();setTimeout(()=>{const q=$('quick-start');q&&q.click()},60)"><i>◷</i><b>Full mock paper</b><small>Sit a complete GATE DA paper</small></button><button onclick="$('nav-library').click()"><i>▤</i><b>Question library</b><small>Browse all questions and past papers</small></button><button onclick="$('nav-saved').click()"><i>☆</i><b>Saved questions</b><small>${n} saved</small></button></div>`
+            return `<div class="pg-qa"><button onclick="$('nav-home').click()"><i>▶</i><b>Build a practice set</b><small>Pick subjects and topics</small></button><button onclick="window.gzTests?gzTests.tab('full'):$('nav-tests').click()"><i>◷</i><b>Full-length test</b><small>Sit a complete GATE DA paper</small></button><button onclick="$('nav-library').click()"><i>▤</i><b>Question library</b><small>Browse all questions and past papers</small></button><button onclick="$('nav-saved').click()"><i>☆</i><b>Saved questions</b><small>${n} saved</small></button></div>`
         }
 
         function pgPlan(todayN) {
@@ -10177,6 +10178,8 @@ Rules:
     <script src="gz-mastery.js"></script>
     <script src="gz-report.js"></script>
     <script src="gz-plan.js"></script>
+    <script src="gz-practice-only.js"></script>
+    <script src="gz-tests.js"></script>
 </body>
 
 </html>

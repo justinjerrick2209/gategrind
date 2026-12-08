@@ -133,14 +133,15 @@
     questions = []; answers = {}; checked = {}; index = 0; seconds = 0; mock = false; limitedMessage = ''; sessionDescription = ''; activeSession = false;
     try { if (typeof updateResumeUI === 'function') updateResumeUI(); } catch (e) {}
   }
-  function exitTest() { resetLiveSession(); show('home'); }
+  function exitTest() { var o = questions && questions.__origin; resetLiveSession(); if (o && window.gzGo) window.gzGo(o); else show('home'); }
   function confirmExit() {
     if (g('gzx-wrap')) return;
     var w = document.createElement('div'); w.id = 'gzx-wrap'; w.className = 'gzx-wrap';
-    w.innerHTML = '<div class="gzx" role="dialog" aria-modal="true" aria-labelledby="gzx-t"><h3 id="gzx-t">Exit this test?</h3>' +
-      '<p>Your answers in this set will <b>not be saved</b> and will <b>not appear in your analysis</b>.</p>' +
-      '<p>Analysis is only created for sets you complete. To pause instead, use \u201cBack to studio\u201d and resume later.</p>' +
-      '<div class="gzx-row"><button type="button" class="secondary" data-gzx="stay">Keep going</button><button type="button" class="gzx-go" data-gzx="exit">Exit test</button></div></div>';
+    var prac = typeof mode !== 'undefined' && mode !== 'Timed';
+    w.innerHTML = '<div class="gzx" role="dialog" aria-modal="true" aria-labelledby="gzx-t"><h3 id="gzx-t">' + (prac ? 'Exit this practice set?' : 'Exit this test?') + '</h3>' +
+      (prac ? '<p>This practice set will be closed. Nothing is marked or recorded. Tags you added are kept and stay in Grind.</p>'
+            : '<p>Your answers in this set will <b>not be saved</b> and will <b>not appear in your analysis</b>.</p><p>Analysis is only created for tests you complete.</p>') +
+      '<div class="gzx-row"><button type="button" class="secondary" data-gzx="stay">Keep going</button><button type="button" class="gzx-go" data-gzx="exit">' + (prac ? 'Exit practice' : 'Exit test') + '</button></div></div>';
     var close = function () { w.remove(); document.removeEventListener('keydown', esc); };
     var esc = function (e) { if (e.key === 'Escape') close(); };
     w.addEventListener('click', function (e) {
@@ -264,9 +265,6 @@
   var builder = document.querySelector('.builder');
   if (!builder || typeof subjects === 'undefined' || typeof bank === 'undefined') return;
 
-  var TOTALS = [10, 15, 20, 25, 30, 35, 40, 45, 50];
-  var W = { plan: [], step: 'subject', cur: null, editing: -1 }, lastSig = '';
-  var sig = function () { return JSON.stringify([selected, selectedTopics]); };
   var S = function (id) { return subjects.filter(function (s) { return s[0] === id; })[0]; };
   var short = function (id) { var s = S(id); return s ? s[2] : id; };
   function topicsOf(id) {
@@ -274,24 +272,53 @@
     return Object.keys(m).sort().map(function (t) { return { t: t, n: m[t] }; });
   }
   function poolOf(id, tops) { return bank.filter(function (q) { return subjectOf(q) === id && (!tops.length || tops.indexOf(q.topic) > -1); }); }
+  /* every subject contributes exactly the number you chose (its PYQs first, the rest other questions), spread evenly over its topics */
+  function byTopic(list, n) {
+    if (n <= 0 || !list.length) return [];
+    try { return rrPick(Array.from(groupBy(shuffleQuestions(list), function (q) { return q.topic; }).values()), n); }
+    catch (err) { return shuffleQuestions(list).slice(0, n); }
+  }
+  function pickPlan(plan) {
+    var out = [], parts = [];
+    plan.forEach(function (p) {
+      var pool = poolOf(p.sub, p.topics), n = Math.min(p.n, pool.length);
+      var py = pool.filter(function (q) { return q.year; }), rs = pool.filter(function (q) { return !q.year; });
+      var P = Math.min(p.pyq || 0, n, py.length), R = n - P;
+      if (R > rs.length) { P = Math.min(py.length, P + (R - rs.length)); R = rs.length; }
+      var pick = byTopic(py, P).concat(byTopic(rs, R));
+      out = out.concat(shuffleQuestions(pick)); parts.push(short(p.sub) + ' ' + pick.length);
+    });
+    return { list: shuffleQuestions(out), parts: parts };   /* mix all subjects together instead of one subject after another */
+  }
+
+function makeWizard(cfg) {
+  var TOTALS = [10, 15, 20, 25, 30, 35, 40, 45, 50];
+  var W = { plan: [], step: 'subject', cur: null, editing: -1 }, lastSig = '';
+  var sig = function () { return cfg.practice ? JSON.stringify([selected, selectedTopics]) : ''; };
   function planIdx(id) { for (var i = 0; i < W.plan.length; i++) if (W.plan[i].sub === id) return i; return -1; }
   function total() { return W.plan.reduce(function (a, p) { return a + p.n; }, 0); }
   function toGlobals() {
+    if (!cfg.practice) return;
     selected = W.plan.map(function (p) { return p.sub; });
     selectedTopics = [].concat.apply([], W.plan.map(function (p) { return p.topics; }));
     lastSig = sig();
   }
 
-  /* hide the old subject cards / topic drop-down / count buttons (they stay in the page, untouched, just not shown) */
-  ['.field-head', '#subjects', '#selection-note', '.filters'].forEach(function (sel) {
-    var e = builder.querySelector(':scope > ' + sel); if (e) e.classList.add('gz-hide');
-  });
-  var rules = builder.querySelectorAll(':scope > hr.rule');
-  if (rules[1]) rules[1].classList.add('gz-hide');
-  var wiz = document.createElement('div'); wiz.id = 'gz-wiz'; wiz.className = 'gzw';
-  if (rules[0]) rules[0].insertAdjacentElement('afterend', wiz); else builder.insertBefore(wiz, builder.children[1] || null);
-  var hp = builder.querySelector('.builder-head p'); if (hp) hp.textContent = 'Pick a subject, choose its topics, then set the number of questions and how many of them should be PYQs. Repeat for every subject you want, then generate your set.';
-  var htag = builder.querySelector('.builder-head .tag'); if (htag) htag.remove();
+  var wiz;
+  if (cfg.practice) {
+    /* hide the old subject cards / topic drop-down / count buttons (they stay in the page, untouched, just not shown) */
+    ['.field-head', '#subjects', '#selection-note', '.filters'].forEach(function (sel) {
+      var e = builder.querySelector(':scope > ' + sel); if (e) e.classList.add('gz-hide');
+    });
+    var rules = builder.querySelectorAll(':scope > hr.rule');
+    if (rules[1]) rules[1].classList.add('gz-hide');
+    wiz = document.createElement('div'); wiz.id = 'gz-wiz'; wiz.className = 'gzw';
+    if (rules[0]) rules[0].insertAdjacentElement('afterend', wiz); else builder.insertBefore(wiz, builder.children[1] || null);
+    var hp = builder.querySelector('.builder-head p'); if (hp) hp.textContent = 'Pick a subject, choose its topics, then set the number of questions and how many of them should be PYQs. Repeat for every subject you want, then generate your set.';
+    var htag = builder.querySelector('.builder-head .tag'); if (htag) htag.remove();
+  } else {
+    wiz = document.createElement('div'); wiz.className = 'gzw'; cfg.host.appendChild(wiz);
+  }
 
   function stepper(s) {
     var order = ['subject', 'topics', 'count'], names = ['Subject', 'Topics', 'Questions'], at = order.indexOf(s);
@@ -346,15 +373,16 @@
         '<span class="q">' + p.n + ' question' + (p.n === 1 ? '' : 's') + '</span>' +
         '<button type="button" class="secondary gzw-mini" data-gz="edit" data-i="' + i + '">Edit</button><button type="button" class="secondary gzw-mini" data-gz="rm" data-i="' + i + '">Remove</button></div>';
     }).join('');
-    return '<h3>Your practice set</h3><p class="gzw-sub">Add as many subjects as you like. Each subject has its own topics and number of questions. When you are happy with the list, generate your set.</p>' + rows +
+    return '<h3>' + (cfg.practice ? 'Your practice set' : 'Your test') + '</h3><p class="gzw-sub">Add as many subjects as you like. Each subject has its own topics and number of questions. When you are happy with the list, generate your set.</p>' + rows +
       '<div class="gzw-total"><b>' + total() + '</b> question' + (total() === 1 ? '' : 's') + ' across ' + W.plan.length + ' subject' + (W.plan.length === 1 ? '' : 's') + '</div>' +
       '<div class="gzw-nav">' + (W.plan.length < subjects.length ? '<button type="button" class="secondary" data-gz="add">+ Add another subject</button>' : '') + '<button type="button" class="secondary" data-gz="reset">Clear all</button></div>';
   }
   function upStart() {
-    var b = g('start'); if (!b) return;
+    var b = cfg.practice ? g('start') : cfg.btn; if (!b) return;
     b.disabled = !W.plan.length;
     b.style.display = (W.step === 'summary' && W.plan.length) ? '' : 'none';
-    b.textContent = W.plan.length ? 'Generate practice set \u00b7 ' + total() + ' questions' : 'Generate practice set';
+    var word = cfg.practice ? 'Generate practice set' : 'Generate GATE DA test';
+    b.textContent = W.plan.length ? word + ' \u00b7 ' + total() + ' questions' : word;
     b.title = W.plan.length ? '' : 'Add at least one subject first';
   }
   function render() {
@@ -364,7 +392,7 @@
   function setP(v) {
     var mx = Math.min(W.cur.n, pyqAvail(W.cur));
     v = Math.max(0, Math.min(mx, Math.round(+v) || 0)); W.cur.pyq = v;
-    var a = g('gzp-big'), r = g('gzp-range'), n = g('gzp-num');
+    var a = wiz.querySelector('.gzw-big'), r = wiz.querySelector('.gzw-range'), n = wiz.querySelector('.gzw-num');
     if (a) a.textContent = v; if (r) r.value = v; if (n && document.activeElement !== n) n.value = v;
     wiz.querySelectorAll('[data-gzpyq]').forEach(function (b) { b.classList.toggle('on', +b.dataset.gzpyq === v); });
   }
@@ -407,47 +435,34 @@
   });
   wiz.addEventListener('input', function (e) {
     if (!W.cur) return;
-    if (e.target.id === 'gzp-range') setP(e.target.value);
-    else if (e.target.id === 'gzp-num' && e.target.value !== '') setP(e.target.value);
+    if (e.target.classList.contains('gzw-range')) setP(e.target.value);
+    else if (e.target.classList.contains('gzw-num') && e.target.value !== '') setP(e.target.value);
   });
   wiz.addEventListener('change', function (e) {
-    if (e.target.id === 'gzp-num' && W.cur) { setP(e.target.value); e.target.value = W.cur.pyq; }
+    if (e.target.classList.contains('gzw-num') && W.cur) { setP(e.target.value); e.target.value = W.cur.pyq; }
   });
 
-  /* generate: every subject contributes exactly the number you chose (its PYQs first, the rest other questions), spread evenly over its topics */
-  function byTopic(list, n) {
-    if (n <= 0 || !list.length) return [];
-    try { return rrPick(Array.from(groupBy(shuffleQuestions(list), function (q) { return q.topic; }).values()), n); }
-    catch (err) { return shuffleQuestions(list).slice(0, n); }
-  }
   function generate() {
     if (!W.plan.length) return;
-    var out = [], parts = [];
-    W.plan.forEach(function (p) {
-      var pool = poolOf(p.sub, p.topics), n = Math.min(p.n, pool.length);
-      var py = pool.filter(function (q) { return q.year; }), rs = pool.filter(function (q) { return !q.year; });
-      var P = Math.min(p.pyq || 0, n, py.length), R = n - P;
-      if (R > rs.length) { P = Math.min(py.length, P + (R - rs.length)); R = rs.length; }
-      var pick = byTopic(py, P).concat(byTopic(rs, R));
-      out = out.concat(shuffleQuestions(pick)); parts.push(short(p.sub) + ' ' + pick.length);
-    });
-    out = shuffleQuestions(out);   /* mix all subjects together instead of one subject after another */
+    var r = pickPlan(W.plan);
+    if (!cfg.practice) { if (cfg.onGenerate) cfg.onGenerate(r.list, r.parts); return; }
     toGlobals();
-    mock = false; startedAt = Date.now(); questions = out; limitedMessage = '';
+    mode = 'Practice'; mock = false; startedAt = Date.now(); questions = r.list; limitedMessage = '';
     answers = {}; checked = {}; index = 0; seconds = 0;
-    sessionDescription = questions.length + ' questions \u00b7 ' + parts.join(', ');
+    sessionDescription = questions.length + ' questions \u00b7 ' + r.parts.join(', ');
     activeSession = questions.length > 0;
-    g('session-mode').textContent = mode === 'Timed' ? '\u25f7 Timed mode \u00b7 00:00' : 'Practice mode';
+    g('session-mode').textContent = 'Practice mode';
     clearInterval(timer);
     show('session'); renderQuestion();
-    if (activeSession) { persistSession(); if (mode === 'Timed') timer = setInterval(tick, 1000); }
+    if (activeSession) { persistSession(); }
     else { clearSession(); g('next').disabled = true; }
   }
-  var startBtn = g("start"); if (startBtn) startBtn.onclick = generate;
+  if (cfg.practice) { var startBtn = g("start"); if (startBtn) startBtn.onclick = generate; }
+  else if (cfg.btn) cfg.btn.onclick = generate;
 
   /* when other parts of the site pre-select things ("Practise this topic", weak topics, resume), mirror that in the flow */
   function fromGlobals() {
-    if (sig() === lastSig) return;
+    if (!cfg.practice || sig() === lastSig) return;
     var cnt = (typeof count === 'number' && count) || 20, subs = selected.slice();
     W.plan = subs.map(function (id) {
       var tl = topicsOf(id).map(function (x) { return x.t; }), chosen = selectedTopics.filter(function (t) { return tl.indexOf(t) > -1; });
@@ -457,10 +472,15 @@
     });
     W.cur = null; W.editing = -1; W.step = W.plan.length ? 'summary' : 'subject'; lastSig = sig(); render();
   }
-  if (typeof renderSubjects === 'function') {
+  if (cfg.practice && typeof renderSubjects === 'function') {
     var rs = renderSubjects;
     window.renderSubjects = function () { var r = rs.apply(this, arguments); try { fromGlobals(); } catch (err) {} return r; };
   }
 
   fromGlobals(); lastSig = sig(); render();
+  return { render: render, reset: function () { W.plan = []; W.cur = null; W.editing = -1; W.step = 'subject'; render(); }, plan: W.plan };
+}
+
+makeWizard({ practice: true });
+window.GZ_makeWizard = function (cfg) { return makeWizard(cfg); };
 })();
