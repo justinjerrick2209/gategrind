@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gate Zone · GATE DA Practice Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate Zone · GATE DA Practice Studio</title>
+<meta name="description" content="Gate Zone is a focused practice studio for GATE Data Science &amp; AI: 1,400+ questions, GATE 2024–26 past papers, full mock tests, hints and explanations.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Gate Zone · GATE DA Practice Studio">
+<meta property="og:description" content="Equal-split practice sets, past papers, mock tests and explanations for GATE Data Science &amp; AI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%230b1220%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218.8%22 fill=%22none%22 stroke=%22%233b82f6%22 stroke-width=%222.4%22/%3E%3Cg stroke=%22%2360a5fa%22 stroke-opacity=%22.8%22 stroke-width=%221.8%22%3E%3Cpath d=%22M10 13L20 20M10 27L20 20M10 13L20 28M10 27L20 12M20 12L30 20M20 28L30 20%22/%3E%3C/g%3E%3Cg fill=%22%2360a5fa%22%3E%3Ccircle cx=%2210%22 cy=%2213%22 r=%223.4%22/%3E%3Ccircle cx=%2210%22 cy=%2227%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2228%22 r=%223.4%22/%3E%3C/g%3E%3Ccircle cx=%2230%22 cy=%2220%22 r=%224.2%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
 :root{--pen:#60a5fa;--bg:#0b0b0b;--pn:#121212;--ink:#f1ece1;--mut:#a09f9a;--line:rgba(241,236,225,.14);--grid:rgba(241,236,225,.045);--ac:#60a5fa;--mint:#93c5fd;--bad:#ff9a85;
 --serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
@@ -45,7 +50,6 @@ section{padding-top:112px}
 .hero{padding-top:150px}
 .auth{position:sticky;top:92px;align-self:start;padding:0 0 24px;z-index:2}
 .auth .card{max-height:calc(100vh - 116px);overflow-y:auto;scrollbar-width:none}.auth .card::-webkit-scrollbar{display:none}
-@media(max-height:760px){.auth .card{padding:22px 24px}.auth .card h2{font-size:30px}.auth .card .s{margin:6px 0 14px;font-size:14px}.auth .tabs{margin-bottom:10px}.auth label{margin:10px 0 5px}.auth input{padding:11px 16px}.auth .msg{margin-top:8px}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -291,617 +295,403 @@ body.gated #ml-bg{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#ml-bg .it{animation:none;transform:rotate(var(--r))}}
 .fig figcaption{grid-column:1/-1;text-align:right}
 
+
+/* ===== round 3: working nav, live demo, set builder ===== */
+html{scroll-padding-top:96px}
+.lk{display:flex;gap:2px}.lk a{font:500 14px var(--sans);color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:99px;transition:color .2s,background .2s}
+.lk a:hover{color:var(--ink)}.lk a.on{color:var(--ink);background:rgba(96,165,250,.16)}
+.rt{display:flex;align-items:center;gap:10px}.mb{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.mb span{width:16px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s}.top.open .mb span:first-child{transform:translateY(3.5px) rotate(45deg)}.top.open .mb span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:1180px){.pill{display:none}}
+@media(max-width:1020px){.mb{display:flex}.lk{display:none}.top.open .lk{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:10px;border:1px solid var(--line);border-radius:28px;background:rgba(15,15,15,.96)}.top.open .lk a{padding:13px 18px}}
+.auth.ping{animation:ping 1.3s ease-out}
+@keyframes ping{0%{filter:none}30%{filter:drop-shadow(0 0 38px rgba(96,165,250,.9))}100%{filter:none}}
+/* live demo */
+.mk-q button.mk-opt{width:100%;text-align:left;background:none;color:var(--ink);font:400 15px var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+.mk-opt:hover{border-color:rgba(96,165,250,.6)}.mk-opt.ok{border-color:#86efac;background:rgba(134,239,172,.1)}.mk-opt.ok b{color:#86efac}.mk-opt.no{border-color:var(--bad);background:rgba(255,154,133,.1)}.mk-opt.no b{color:var(--bad)}
+.mk-q .nat{max-width:260px;margin-top:4px}.mk-q .ns{display:block;color:var(--mut);font-size:13px;margin:-8px 0 12px}
+.mk-act .sp{flex:1}.mk-act .btn:disabled{opacity:.4;cursor:not-allowed}
+.tip{margin-top:14px;padding:13px 20px;border-radius:22px;background:rgba(96,165,250,.09);border:1px solid rgba(96,165,250,.28);font-size:14.5px;line-height:1.55;animation:kw .4s both}
+.tip small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:3px}
+.tip.g{border-color:rgba(134,239,172,.45);background:rgba(134,239,172,.08)}.tip.b{border-color:rgba(255,154,133,.45);background:rgba(255,154,133,.08)}.tip .btn{margin-top:10px}
+.mk-grid button{display:grid;place-items:center;aspect-ratio:1;font:500 12px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;padding:0}
+.mk-grid button.d{background:rgba(147,197,253,.14);color:var(--mint);border-color:transparent}.mk-grid button.x{background:rgba(255,143,128,.14);color:var(--bad);border-color:transparent}.mk-grid button.c{border-color:var(--ac);color:var(--ac)}
+.mk-bar i{transition:width .5s}
+/* spotlight cards */
+.f:hover,.pp:hover,.step:hover,.ty:hover,.sub2:hover{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(96,165,250,.16),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+.pp{cursor:pointer}.pp::after{content:"Practise this paper";display:block;margin-top:14px;font:500 12px var(--mono);color:var(--ac);opacity:0;transform:translateY(6px);transition:.25s}.pp:hover::after,.pp:focus-visible::after{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.tip,.auth.ping{animation:none}}
+
+/* ===== round 4: calmer, more professional look + auth card that fits every screen ===== */
+:root{--r:22px}
+section{padding-top:104px}
+.glyphs{display:none}
+.hero::before{animation:none;opacity:.45}
+h1 em{text-decoration:none}
+#ml-bg{--k:.24}
+.card,.fig,.mock,.tbl,.cdband,.stat:nth-child(n),.f:nth-child(n),.sub2:nth-child(n),.ty:nth-child(n),.step:nth-child(n),.fq:nth-child(n),.pp,.bn{border-radius:var(--r)}
+.fin{border-radius:32px;padding:80px 40px}
+.step:nth-child(n){margin-top:0}
+.ic{border-radius:14px;width:46px;height:46px}
+.f:nth-child(even) .ic,.sub2:nth-child(even) .ic{clip-path:none;border-radius:14px}
+.step::before{clip-path:none;border-radius:14px;width:46px;height:46px;margin-bottom:22px}
+.fq summary::after{border-radius:12px;width:34px;height:34px}
+.bn{aspect-ratio:auto;display:block;text-align:left;padding:28px 24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015))}
+.pp{padding:28px 24px;text-align:left}
+.cdband{padding:30px 36px}
+.cd{border-radius:18px;padding:16px 26px}
+.eye{border-radius:10px;padding:6px 14px}
+.tape{margin-top:64px}
+.sub2{cursor:default}
+.sub2 .chips i{cursor:default}
+.syl-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px 22px;border:1px dashed rgba(96,165,250,.4);border-radius:var(--r);background:rgba(96,165,250,.06)}
+.syl-cta p{color:var(--mut);font-size:14.5px;margin:0}
+
+/* sign-in card: scales with the window height so nothing is cut off at 100% zoom */
+.auth{top:clamp(76px,11vh,92px)}
+.auth .card{max-height:calc(100vh - clamp(92px,13vh,112px));overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(96,165,250,.35) transparent;padding:clamp(16px,3.2vh,32px) clamp(20px,2.2vw,30px);border-radius:var(--r);animation:none;
+  background:linear-gradient(var(--pn),var(--pn)) padding-box,linear-gradient(160deg,#60a5fa,rgba(96,165,250,.14) 55%,#2563eb) border-box;box-shadow:0 40px 90px -45px rgba(59,130,246,.45)}
+.auth .card::-webkit-scrollbar{display:block;width:6px}.auth .card::-webkit-scrollbar-thumb{background:rgba(96,165,250,.35);border-radius:6px}
+.auth .card h2{font-size:clamp(25px,4.6vh,34px)}
+.auth .card .s{margin:clamp(2px,.8vh,8px) 0 clamp(10px,2.2vh,20px);font-size:clamp(13px,1.9vh,15px)}
+.auth .tabs{margin-bottom:clamp(2px,1vh,10px)}
+.auth .tabs button{padding:clamp(6px,1.2vh,9px)}
+.auth label{margin:clamp(8px,1.8vh,16px) 0 clamp(4px,.8vh,7px)}
+.auth input{padding:clamp(9px,1.7vh,14px) 18px;border-radius:14px}
+.auth .go{margin-top:clamp(10px,1.8vh,16px);padding:clamp(10px,1.7vh,13px) 22px}
+.auth .msg{min-height:0;margin-top:10px;font-size:13.5px}.auth .msg:empty{display:none}
+.lr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lnk{background:none;border:0;padding:0;cursor:pointer;color:var(--pen);font:500 12.5px var(--sans)}.lnk:hover{text-decoration:underline}
+@media(max-height:680px){.auth .card .s{display:none}.auth .card h2{margin-bottom:10px}}
+@media(max-width:1020px){.auth .card{max-height:none;overflow:visible}}
+@media(max-width:760px){.syl-cta{padding:14px 16px}.fin{padding:56px 22px;border-radius:26px}.bn{padding:22px 18px}}
+
+/* ===== round 5: use the full width, less scrolling, sign-in column with extras ===== */
+@media(min-width:1021px){
+ .wrap{max-width:1440px;grid-template-columns:minmax(0,1fr) 380px;gap:44px}
+ .auth{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - clamp(76px,11vh,92px) - 12px);overflow-y:auto;overflow-x:hidden;padding:2px 2px 4px;scrollbar-width:none}
+ .auth::-webkit-scrollbar{display:none}
+ .auth .card{max-height:none;overflow:visible;flex:none}
+ .faq{grid-template-columns:1fr 1fr;align-items:start}
+}
+.wd{flex:none;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));padding:14px 18px}
+.wd small{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cdw b{display:block;font:500 26px var(--mono);letter-spacing:-.03em;margin-top:4px}
+.cdw b u{text-decoration:none;font-size:.45em;color:var(--ac2);margin:0 .5em 0 .12em}
+.tl ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;color:var(--ink);line-height:1.35}
+.tl li{display:flex;gap:7px}.tl li::before{content:"✓";color:var(--mint);flex:none}
+.pq>div{display:flex;gap:8px;margin-top:10px}
+.pq button{flex:1;font:600 12.5px var(--sans);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px 6px;cursor:pointer;transition:.18s}
+.pq button:hover{border-color:var(--ac);color:var(--ac);background:rgba(96,165,250,.1)}
+@media(min-width:1021px) and (max-height:940px){.pq{display:none}}
+@media(min-width:1021px) and (max-height:780px){.tl{display:none}}
+@media(max-width:1020px){.auth{display:flex;flex-direction:column;gap:12px}}
+section{padding-top:76px}
+.hero{padding-top:124px}
+section#preview{padding-top:36px}
+.tape{margin-top:44px}
+h1{font-size:clamp(40px,5vw,70px);margin:20px 0 18px}
+h2{font-size:clamp(30px,3.3vw,46px);margin-top:14px}
+.lede{font-size:17px;margin-top:14px}
+.cta{margin-top:26px}
+.fig{margin-top:30px}
+.stats{margin-top:20px}.stat{padding:16px 20px}
+.grid3,.papers,.steps,.subs2,.tbl,.mock{margin-top:28px}
+.types{margin-top:14px}
+.faq{margin-top:26px}
+.f{padding:22px}.f h3{font-size:19px}.f p{font-size:14px;margin-top:6px}
+.ic{margin-bottom:14px}
+.sub2{padding:24px 24px 22px}.chips{margin-top:14px}
+.step{padding:22px 20px}.step::before{margin-bottom:16px}.step p{font-size:14px}
+.pp{padding:20px}.pp b{font-size:40px}
+.ty{padding:24px}.ty h3{font-size:30px}
+.tr{padding:14px 22px}
+.fq summary{font-size:18px;padding:16px 22px}.fq p{padding:0 22px 20px;font-size:14.5px}
+.fin{padding:60px 32px}
+footer{margin-top:56px;padding-top:96px}
+#features .f:nth-child(n){grid-column:auto}
+#features .f:nth-child(1)::after{font-size:110px;right:18px;bottom:-22px}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+
+/* ===== round 6: one scroll for the whole page, content in both columns ===== */
+.card.ping{animation:ping 1.3s ease-out}
+@media(min-width:1021px){
+ .wrap{grid-template-columns:minmax(0,1fr) 420px;gap:44px;align-items:start}
+ .auth{position:static;display:block;max-height:none;overflow:visible;padding:0}
+ .rcol{min-width:0}
+}
+.rcol{padding-top:98px}
+.rcol section{padding-top:56px}
+.rcol .wd.cov{margin-top:14px}
+.rcol h2{font-size:30px;line-height:1.08}
+.rcol .papers{grid-template-columns:1fr 1fr}
+.rcol .types,.rcol .steps,.rcol .faq{grid-template-columns:1fr}
+.rcol .step:nth-child(n){margin-top:0}
+.rcol .tr{grid-template-columns:1fr 84px 58px;padding:12px 16px;font-size:14px}
+.rcol .ty h3{font-size:26px}.rcol .ty{padding:20px 22px}
+.rcol .fin{padding:36px 22px;border-radius:26px}.rcol .fin h2{font-size:28px}
+.rcol .fq summary{font-size:16.5px;padding:14px 18px}.rcol .fq p{padding:0 18px 18px}
+.rcol .pp b{font-size:34px}
+.cov ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.cov li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;position:relative}
+.cov li span{color:var(--ink)}.cov li b{font:500 12px var(--mono);color:var(--mint)}
+.cov li i{grid-column:1/-1;display:block;height:4px;border-radius:99px;background:var(--gr);opacity:.85}
+.cov li::after{content:"";grid-column:1/-1;grid-row:3;height:0}
+.rcol .th{font-size:10px;letter-spacing:.05em}.rcol .tr.th span{white-space:nowrap}.rcol .eye::before{display:none}
+.ft{max-width:1360px;width:calc(100% - 80px);margin:56px auto 0}
+@media(max-width:1020px){.rcol{padding-top:0}.rcol .auth{padding-top:80px}.ft{width:calc(100% - 40px)}}
+@media(max-width:760px){.rcol .papers{grid-template-columns:1fr 1fr}}
+
+/* ===== round 7: polish, accessibility, footer, mobile bar ===== */
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ac);color:#06101f;padding:10px 16px;border-radius:12px;font-weight:600;transition:top .2s}.skip:focus{top:12px}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:150;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#60a5fa,#3b82f6);pointer-events:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#totop{position:fixed;right:22px;bottom:22px;z-index:120;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(18,18,18,.9);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;backdrop-filter:blur(8px)}
+#totop.on{opacity:1;pointer-events:auto;transform:none}#totop:hover{border-color:var(--ac);color:var(--ac)}
+#mcta{display:none}
+@media(max-width:1020px){#mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:130;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(14,14,14,.94);backdrop-filter:blur(12px);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}#mcta.on{transform:none}#mcta span{font-size:14px;color:var(--mut)}#totop{bottom:86px}}
+.mk-body{grid-template-columns:1fr 200px}
+.mk-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn:active{transform:translateY(1px) scale(.985)}
+.rcol .pp,.rcol .ty,.rcol .fq,.rcol .step,.f,.sub2{transition:border-color .2s,transform .2s,background .2s}
+.rcol .pp:hover,.rcol .ty:hover,.rcol .step:hover,.f:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.5)}
+.sub2:hover{border-color:rgba(96,165,250,.4)}
+.ft{border-top:1px solid var(--line);padding:56px 0 30px;background:none}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.fgrid p{color:var(--mut);font-size:14px;max-width:320px;margin-top:10px;line-height:1.55}
+.fgrid b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.fgrid a{display:block;color:var(--ink);font-size:14.5px;padding:5px 0;text-decoration:none;opacity:.85}.fgrid a:hover{color:var(--ac);opacity:1}
+.fbrand{font:500 28px var(--serif)}.fbrand em{color:var(--ac)}
+.fbase{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+footer.ft{text-align:left;font:400 14px var(--sans);padding-top:56px;overflow:visible}footer.ft::before,footer.ft::after{display:none!important}.fbase{padding-right:60px}
+@media(prefers-reduced-motion:reduce){#prog,#totop,#mcta{transition:none}}
+
+/* ===== round 8: new logo ===== */
+.brand{gap:10px;font-size:23px}
+.brand .logo{flex:none;filter:drop-shadow(0 4px 14px rgba(59,130,246,.5));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.brand:hover .logo{transform:rotate(-7deg) scale(1.07)}
+.brand .wm{font-weight:500;letter-spacing:-.025em}
+.brand .wm b{font-weight:500;font-style:italic;background:linear-gradient(120deg,#93c5fd,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
+.logo .lp{transform-box:fill-box;transform-origin:center;animation:lpulse 3.2s ease-in-out infinite}
+@keyframes lpulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.22);opacity:1}}
+.fbrand{display:flex;align-items:center;gap:10px}.fbrand .logo{filter:drop-shadow(0 6px 14px rgba(59,130,246,.35))}
+@media(prefers-reduced-motion:reduce){.logo .lp{animation:none}}
 </style>
 </head>
-
 <body>
-    <canvas id="bg"></canvas>
-    <div class="warp"></div>
-    <div class="vig"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gzg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gzg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="gz-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0b1220"/><circle cx="20" cy="20" r="19.2" fill="none" stroke="#3b82f6" stroke-width="1.6"/><g stroke="#60a5fa" stroke-opacity=".6" stroke-width="1.2"><path d="M10 12L20 15M10 12L20 25M10 20L20 15M10 20L20 25M10 28L20 15M10 28L20 25M20 15L30 20M20 25L30 20"/></g><g fill="#60a5fa"><circle cx="10" cy="12" r="2.6"/><circle cx="10" cy="20" r="2.6"/><circle cx="10" cy="28" r="2.6"/><circle cx="20" cy="15" r="2.6"/><circle cx="20" cy="25" r="2.6"/></g><circle cx="30" cy="20" r="3.2" fill="#fff"/></symbol></defs></svg><a class="skip" href="#auth">Skip to sign in</a><div id="prog" aria-hidden="true"></div>
+<canvas id="bg"></canvas><div class="warp"></div><div class="vig"></div>
 
-    <header class="top">
-        <div class="brand"><i>g</i>gate <b>zone</b></div>
-        <span class="pill" id="pillCount">GATE DA 2027</span>
-        <a class="btn p jump" href="#auth" style="padding:9px 16px">Sign in</a>
-    </header>
+<header class="top" id="top">
+  <a class="brand" href="#top" style="text-decoration:none;color:inherit"><svg class="logo" width="36" height="36" aria-hidden="true"><use href="#gz-logo"/></svg><span class="wm">gate <b>zone</b></span></a>
+  <nav class="lk" aria-label="Sections"><a href="#preview">Try it</a><a href="#features">Features</a><a href="#subjects">Syllabus</a><a href="#papers">Papers</a><a href="#faq">FAQ</a></nav>
+  <div class="rt"><span class="pill" id="pillCount">GATE DA 2027</span><a class="btn p" id="navIn" href="#auth" style="padding:9px 18px">Sign in</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+</header>
 
-    <div class="wrap">
-        <main>
-            <section class="hero"><div class="glyphs" aria-hidden="true"><i>∑</i><i>∇</i><i>∫</i><i>λ</i></div>
-                <span class="eye">GATE DA · Practice studio</span>
-                <h1>Train on the <em>math</em> behind the machines.</h1>
-                <p class="lede">A focused practice studio for GATE Data Science &amp; AI. Build equal-split sets across
-                    subjects and topics, drill past papers, and track every question you save.</p>
-                <div class="cta"><a class="btn p" href="#auth" id="ctaReg">Create free account</a><a class="btn g"
-                        href="#preview">See it in action</a></div>
-                <figure class="fig rv" role="img" aria-label="Gradient descent walking down a loss surface"><svg viewBox="0 0 560 200" fill="none" aria-hidden="true"><g stroke="rgba(241,236,225,.18)"><ellipse cx="410" cy="105" rx="150" ry="92"/><ellipse cx="410" cy="105" rx="108" ry="66"/><ellipse cx="410" cy="105" rx="68" ry="40"/><ellipse cx="410" cy="105" rx="30" ry="17"/></g><path class="path" d="M60 22C150 30 230 150 330 128S392 110 410 105" stroke="#60a5fa" stroke-width="2.5"/><g fill="#121212" stroke="#60a5fa" stroke-width="2"><circle cx="60" cy="22" r="5"/><circle cx="184" cy="82" r="4"/><circle cx="330" cy="128" r="4"/></g><circle cx="410" cy="105" r="7" fill="#60a5fa"/><text x="60" y="48" fill="#a09f9a" font-family="IBM Plex Mono" font-size="11">θ₀</text><text x="424" y="92" fill="#60a5fa" font-family="IBM Plex Mono" font-size="11">θ*</text></svg><figcaption>θ ← θ − η∇L(θ)</figcaption></figure><div class="stats">
-                    <div class="glass stat"><b>1,415</b><span>Questions</span></div>
-                    <div class="glass stat"><b>8</b><span>Subjects</span></div>
-                    <div class="glass stat"><b>2024–26</b><span>Past papers</span></div>
-                    <div class="glass stat"><b>MCQ·MSQ·NAT</b><span>All types</span></div>
-                </div>
-                <div class="glass cd">
-                    <div><small>First paper · 6 Feb 2027</small><b id="cd">--</b></div>
-                </div>
-                <div class="trust"><span>✓ Free to use</span><span>✓ Official GATE 2024–26 papers</span><span>✓ Full
-                        mock paper mode</span><span>✓ Hints &amp; step-by-step explanations</span></div>
-            </section>
+<div class="wrap">
+  <main>
+    <section class="hero"><div class="glyphs" aria-hidden="true"><i>∑</i><i>∇</i><i>∫</i><i>λ</i></div>
+      <span class="eye">GATE DA · Practice studio</span>
+      <h1>Train on the <em>math</em> behind the machines.</h1>
+      <p class="lede">A focused practice studio for GATE Data Science &amp; AI. Build equal-split sets across subjects and topics, drill past papers, and track every question you save.</p>
+      <div class="cta"><a class="btn p" href="#auth" id="ctaReg">Create free account</a><a class="btn g" href="#preview">See it in action</a></div>
+      <figure class="fig rv" role="img" aria-label="Gradient descent walking down a loss surface"><svg viewBox="0 0 560 200" fill="none" aria-hidden="true"><g stroke="rgba(241,236,225,.18)"><ellipse cx="410" cy="105" rx="150" ry="92"/><ellipse cx="410" cy="105" rx="108" ry="66"/><ellipse cx="410" cy="105" rx="68" ry="40"/><ellipse cx="410" cy="105" rx="30" ry="17"/></g><path class="path" d="M60 22C150 30 230 150 330 128S392 110 410 105" stroke="#60a5fa" stroke-width="2.5"/><g fill="#121212" stroke="#60a5fa" stroke-width="2"><circle cx="60" cy="22" r="5"/><circle cx="184" cy="82" r="4"/><circle cx="330" cy="128" r="4"/></g><circle cx="410" cy="105" r="7" fill="#60a5fa"/><text x="60" y="48" fill="#a09f9a" font-family="IBM Plex Mono" font-size="11">θ₀</text><text x="424" y="92" fill="#60a5fa" font-family="IBM Plex Mono" font-size="11">θ*</text></svg><figcaption>θ ← θ − η∇L(θ)</figcaption></figure><div class="stats">
+        <div class="glass stat"><b>1,415</b><span>Questions</span></div>
+        <div class="glass stat"><b>8</b><span>Subjects</span></div>
+        <div class="glass stat"><b>2024–26</b><span>Past papers</span></div>
+        <div class="glass stat"><b>MCQ·MSQ·NAT</b><span>All types</span></div>
+      </div>
+    </section>
 
-            <div class="tape" aria-hidden="true"><div class="tk"><span>Backpropagation</span><span>Self-attention</span><span>Eigenvalues</span><span>Bayes' theorem</span><span>Gradient descent</span><span>Transformers</span><span>CNN</span><span>LSTM</span><span>SVD</span><span>Softmax</span><span>NLP</span><span>KL divergence</span><span>Backpropagation</span><span>Self-attention</span><span>Eigenvalues</span><span>Bayes' theorem</span><span>Gradient descent</span><span>Transformers</span><span>CNN</span><span>LSTM</span><span>SVD</span><span>Softmax</span><span>NLP</span><span>KL divergence</span></div></div><section id="preview">
-                <span class="eye rv">Inside the studio</span>
-                <h2 class="rv" style="margin-top:16px">Practise like it’s<br>exam day.</h2>
-                <p class="lede rv">A clean question view with a timer, a question map, instant checking and a tutor one
-                    click away.</p>
-                <div class="glass mock rv">
-                    <div class="mk-top"><span class="mk-dot"></span><span class="mk-dot"></span><span
-                            class="mk-dot"></span><b>Practice session</b><em>◷ 12:41</em></div>
-                    <div class="mk-body">
-                        <div class="mk-q">
-                            <div class="mk-meta"><i>Artificial Intelligence</i><i>Uninformed search</i><i>MCQ</i><i>1
-                                    mark</i></div>
-                            <p>Which data structure is the most suited for implementing Uniform Cost Search?</p>
-                            <div class="mk-opt"><b>A</b>Queue</div>
-                            <div class="mk-opt"><b>B</b>Skip lists</div>
-                            <div class="mk-opt on"><b>C</b>Min heap</div>
-                            <div class="mk-opt"><b>D</b>Max heap</div>
-                            <div class="mk-act"><span class="btn p sm">Check answer</span><span
-                                    class="btn g sm">Hint</span><span class="btn g sm">Explain</span><span
-                                    class="btn g sm">☆ Save</span></div>
-                        </div>
-                        <div class="mk-side">
-                            <small>Question map · 7 / 20</small>
-                            <div class="mk-grid"><u class="d">1</u><u class="d">2</u><u class="d">3</u><u
-                                    class="d">4</u><u class="x">5</u><u class="d">6</u><u
-                                    class="c">7</u><u>8</u><u>9</u><u>10</u><u>11</u><u>12</u><u>13</u><u>14</u><u>15</u><u>16</u><u>17</u><u>18</u><u>19</u><u>20</u>
-                            </div>
-                            <div class="mk-bar"><i style="width:35%"></i></div>
-                            <small>5 correct · 1 wrong · 1 in progress</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid3">
-                    <div class="glass f rv">
-                        <div class="ic">◷</div>
-                        <h3>Practice or timed</h3>
-                        <p>Learn at your pace, or race the clock the way the real paper does.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">✦</div>
-                        <h3>Hint ladder</h3>
-                        <p>Hints get more specific one step at a time, so you stay in charge of the answer.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">▤</div>
-                        <h3>Full explanations</h3>
-                        <p>Every option is explained, with the working and the trap it was built on.</p>
-                    </div>
-                </div>
-            </section>
+    <div class="tape" aria-hidden="true"><div class="tk"><span>Backpropagation</span><span>Self-attention</span><span>Eigenvalues</span><span>Bayes' theorem</span><span>Gradient descent</span><span>Transformers</span><span>CNN</span><span>LSTM</span><span>SVD</span><span>Softmax</span><span>NLP</span><span>KL divergence</span><span>Backpropagation</span><span>Self-attention</span><span>Eigenvalues</span><span>Bayes' theorem</span><span>Gradient descent</span><span>Transformers</span><span>CNN</span><span>LSTM</span><span>SVD</span><span>Softmax</span><span>NLP</span><span>KL divergence</span></div></div><section id="preview">
+      <span class="eye rv">Inside the studio</span>
+      <h2 class="rv" style="margin-top:16px">Practise like it’s<br>exam day.</h2>
+      <p class="lede rv">A clean question view with a timer, a question map, instant checking and a tutor one click away. This one is live, so try it.</p>
+      <div class="glass mock rv" id="demo">
+        <div class="mk-top"><span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span><b>Practice session · live demo</b><em id="dt">◷ 00:00</em></div>
+        <div class="mk-body">
+          <div class="mk-q" id="dq"></div>
+          <div class="mk-side"><small id="dsm">Question map</small><div class="mk-grid" id="dm"></div><div class="mk-bar"><i id="db" style="width:0"></i></div><small id="ds"></small></div>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="glass f rv"><div class="ic">◷</div><h3>Practice or timed</h3><p>Learn at your pace, or race the clock the way the real paper does.</p></div>
+        <div class="glass f rv"><div class="ic">✦</div><h3>Hint ladder</h3><p>Hints get more specific one step at a time, so you stay in charge of the answer.</p></div>
+        <div class="glass f rv"><div class="ic">▤</div><h3>Full explanations</h3><p>Every option is explained, with the working and the trap it was built on.</p></div>
+      </div>
+    </section>
 
-            <section class="band-s">
-                <div class="band">
-                    <div class="glass bn rv"><b>1,415</b><span>practice questions</span></div>
-                    <div class="glass bn rv"><b>195</b><span>previous-year questions</span></div>
-                    <div class="glass bn rv"><b>61</b><span>topics covered</span></div>
-                    <div class="glass bn rv"><b>3</b><span>real GATE papers</span></div>
-                </div>
-            </section>
+    <section id="features">
+      <span class="eye rv">Built for the exam</span>
+      <h2 class="rv" style="margin-top:16px">Everything a GATE DA<br>aspirant needs.</h2>
+      <div class="grid3">
+        <div class="glass f rv"><div class="ic">▦</div><h3>Custom practice sets</h3><p>Pick subjects and topics, set a length, and every set is split equally across what you chose.</p></div>
+        <div class="glass f rv"><div class="ic">▤</div><h3>Question library</h3><p>Browse the full bank, including GATE 2024–2026 past papers, filtered by year, subject, topic and type.</p></div>
+        <div class="glass f rv"><div class="ic">◷</div><h3>Full mock paper</h3><p>Sit a complete GATE DA style paper in one go and see how you really stand.</p></div>
+        <div class="glass f rv"><div class="ic">∑</div><h3>MCQ, MSQ &amp; NAT</h3><p>Practise exactly the formats the real paper uses, with marks and negative marking in mind.</p></div>
+        <div class="glass f rv"><div class="ic">✦</div><h3>Hints &amp; explanations</h3><p>Stuck? Ask for a nudge or a full walkthrough without leaving the question.</p></div>
+        <div class="glass f rv"><div class="ic">⌘</div><h3>Saved questions</h3><p>Bookmark the tricky ones and come back to them before the exam.</p></div>
+        <div class="glass f rv"><div class="ic">◈</div><h3>Review your mistakes</h3><p>Go back through what you got wrong and see the solution next to your answer.</p></div>
+        <div class="glass f rv"><div class="ic">▲</div><h3>Progress tracking</h3><p>Sessions, scores and topic-wise accuracy are stored in your account so you can see what to fix.</p></div>
+        <div class="glass f rv"><div class="ic">◉</div><h3>Your own account</h3><p>Sign in with your email and a password so your sets and saves are yours.</p></div>
+      </div>
+    </section>
 
-            <section id="features">
-                <span class="eye rv">Built for the exam</span>
-                <h2 class="rv" style="margin-top:16px">Everything a GATE DA<br>aspirant needs.</h2>
-                <div class="grid3">
-                    <div class="glass f rv">
-                        <div class="ic">▦</div>
-                        <h3>Custom practice sets</h3>
-                        <p>Pick subjects and topics, set a length, and every set is split equally across what you chose.
-                        </p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">▤</div>
-                        <h3>Question library</h3>
-                        <p>Browse the full bank, including GATE 2024–2026 past papers, filtered by year, subject, topic
-                            and type.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">◷</div>
-                        <h3>Full mock paper</h3>
-                        <p>Sit a complete GATE DA style paper in one go and see how you really stand.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">∑</div>
-                        <h3>MCQ, MSQ &amp; NAT</h3>
-                        <p>Practise exactly the formats the real paper uses, with marks and negative marking in mind.
-                        </p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">✦</div>
-                        <h3>Hints &amp; explanations</h3>
-                        <p>Stuck? Ask for a nudge or a full walkthrough without leaving the question.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">⌘</div>
-                        <h3>Saved questions</h3>
-                        <p>Bookmark the tricky ones and come back to them before the exam.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">◈</div>
-                        <h3>Review your mistakes</h3>
-                        <p>Go back through what you got wrong and see the solution next to your answer.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">▲</div>
-                        <h3>Progress tracking</h3>
-                        <p>Sessions, scores and topic-wise accuracy are stored in your account so you can see what to
-                            fix.</p>
-                    </div>
-                    <div class="glass f rv">
-                        <div class="ic">◉</div>
-                        <h3>Your own account</h3>
-                        <p>Sign in with your email and a password so your sets and saves are yours.</p>
-                    </div>
-                </div>
-            </section>
+    <section id="subjects">
+      <span class="eye rv">Syllabus</span>
+      <h2 class="rv" style="margin-top:16px">Eight subjects.<br>Sixty-one topics.</h2>
+      <p class="lede rv">The whole GATE DA syllabus, organised by subject and topic, with the number of questions available in each.</p>
+      <div class="subs2"><div class="glass sub2 rv"><div class="sh"><div class="ic">✦</div><div><h3>Artificial Intelligence</h3><span>191 questions · 6 topics</span></div></div><div class="chips"><i>Uninformed search</i><i>Informed search &amp; heuristics</i><i>Adversarial search</i><i>Propositional &amp; predicate logic</i><i>Reasoning under uncertainty</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">∫</div><div><h3>Calculus &amp; Optimization</h3><span>149 questions · 6 topics</span></div></div><div class="chips"><i>Limits &amp; continuity</i><i>Differentiability &amp; MVT</i><i>Taylor series</i><i>Maxima, minima &amp; convexity</i><i>Gradient methods</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">▤</div><div><h3>Database Management</h3><span>218 questions · 10 topics</span></div></div><div class="chips"><i>ER model</i><i>Relational model &amp; keys</i><i>Relational algebra</i><i>Tuple relational calculus</i><i>SQL</i><i>FDs &amp; normal forms</i><i>Indexing &amp; B-trees</i><i>Data transformation</i><i>Warehouse &amp; OLAP</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">⌘</div><div><h3>Programming, DS &amp; Algorithms</h3><span>207 questions · 9 topics</span></div></div><div class="chips"><i>Python objects &amp; mutability</i><i>Python functions &amp; scope</i><i>Complexity &amp; recurrences</i><i>Arrays, stacks &amp; lists</i><i>Trees, BSTs &amp; heaps</i><i>Hashing</i><i>Searching &amp; sorting</i><i>Graphs &amp; shortest paths</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">▦</div><div><h3>Linear Algebra</h3><span>201 questions · 8 topics</span></div></div><div class="chips"><i>Vector spaces</i><i>Matrices</i><i>Rank &amp; nullity</i><i>Determinants</i><i>Eigenvalues &amp; eigenvectors</i><i>Quadratic forms</i><i>Projections, LU &amp; SVD</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">◉</div><div><h3>Machine Learning</h3><span>185 questions · 9 topics</span></div></div><div class="chips"><i>Regression &amp; ridge</i><i>Logistic regression &amp; metrics</i><i>kNN, Naive Bayes, LDA</i><i>SVM</i><i>Trees &amp; ensembles</i><i>Bias–variance</i><i>Neural networks &amp; backprop</i><i>Clustering &amp; PCA</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">Σ</div><div><h3>Probability &amp; Statistics</h3><span>234 questions · 9 topics</span></div></div><div class="chips"><i>Counting</i><i>Conditional probability</i><i>Bayes theorem</i><i>Random variables</i><i>Discrete distributions</i><i>Continuous distributions</i><i>Joint distributions &amp; covariance</i><i>CLT &amp; inference</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">A</div><div><h3>General Aptitude</h3><span>30 questions · 4 topics</span></div></div><div class="chips"><i>Verbal ability</i><i>Numerical ability</i><i>Spatial reasoning</i><i>Analytical reasoning</i></div></div></div>
+      <div class="syl-cta rv"><p>Practice sets are built inside the studio. Pick any subjects and topics once you are signed in.</p><a class="btn g sm" href="#auth">Sign in to practise</a></div>
+      </section>  </main>
 
-            <section id="subjects">
-                <span class="eye rv">Syllabus</span>
-                <h2 class="rv" style="margin-top:16px">Eight subjects.<br>Sixty-one topics.</h2>
-                <p class="lede rv">The whole GATE DA syllabus, organised so you can drill one topic or mix them all.</p>
-                <div class="subs2">
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">✦</div>
-                            <div>
-                                <h3>Artificial Intelligence</h3><span>191 questions · 6 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Uninformed search</i><i>Informed search &amp; heuristics</i><i>Adversarial
-                                search</i><i>Propositional &amp; predicate logic</i><i>Reasoning under
-                                uncertainty</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">∫</div>
-                            <div>
-                                <h3>Calculus &amp; Optimization</h3><span>149 questions · 6 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Limits &amp; continuity</i><i>Differentiability &amp; MVT</i><i>Taylor
-                                series</i><i>Maxima, minima &amp; convexity</i><i>Gradient methods</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">▤</div>
-                            <div>
-                                <h3>Database Management</h3><span>218 questions · 10 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>ER model</i><i>Relational model &amp; keys</i><i>Relational
-                                algebra</i><i>Tuple relational calculus</i><i>SQL</i><i>FDs &amp; normal
-                                forms</i><i>Indexing &amp; B-trees</i><i>Data transformation</i><i>Warehouse &amp;
-                                OLAP</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">⌘</div>
-                            <div>
-                                <h3>Programming, DS &amp; Algorithms</h3><span>207 questions · 9 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Python objects &amp; mutability</i><i>Python functions &amp;
-                                scope</i><i>Complexity &amp; recurrences</i><i>Arrays, stacks &amp; lists</i><i>Trees,
-                                BSTs &amp; heaps</i><i>Hashing</i><i>Searching &amp; sorting</i><i>Graphs &amp; shortest
-                                paths</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">▦</div>
-                            <div>
-                                <h3>Linear Algebra</h3><span>201 questions · 8 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Vector spaces</i><i>Matrices</i><i>Rank &amp;
-                                nullity</i><i>Determinants</i><i>Eigenvalues &amp; eigenvectors</i><i>Quadratic
-                                forms</i><i>Projections, LU &amp; SVD</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">◉</div>
-                            <div>
-                                <h3>Machine Learning</h3><span>185 questions · 9 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Regression &amp; ridge</i><i>Logistic regression &amp; metrics</i><i>kNN,
-                                Naive Bayes, LDA</i><i>SVM</i><i>Trees &amp; ensembles</i><i>Bias–variance</i><i>Neural
-                                networks &amp; backprop</i><i>Clustering &amp; PCA</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">Σ</div>
-                            <div>
-                                <h3>Probability &amp; Statistics</h3><span>234 questions · 9 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Counting</i><i>Conditional probability</i><i>Bayes theorem</i><i>Random
-                                variables</i><i>Discrete distributions</i><i>Continuous distributions</i><i>Joint
-                                distributions &amp; covariance</i><i>CLT &amp; inference</i><i>Mixed</i></div>
-                    </div>
-                    <div class="glass sub2 rv">
-                        <div class="sh">
-                            <div class="ic">A</div>
-                            <div>
-                                <h3>General Aptitude</h3><span>30 questions · 4 topics</span>
-                            </div>
-                        </div>
-                        <div class="chips"><i>Verbal ability</i><i>Numerical ability</i><i>Spatial
-                                reasoning</i><i>Analytical reasoning</i></div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="papers">
-                <span class="eye rv">Past papers</span>
-                <h2 class="rv" style="margin-top:16px">The real papers,<br>ready to practise.</h2>
-                <div class="papers">
-                    <div class="glass pp rv"><small>GATE</small><b>2024</b><span>65 questions</span>
-                        <p>Official answers and source notes.</p>
-                    </div>
-                    <div class="glass pp rv"><small>GATE</small><b>2025</b><span>65 questions</span>
-                        <p>Official answers and source notes.</p>
-                    </div>
-                    <div class="glass pp rv"><small>GATE</small><b>2026</b><span>65 questions</span>
-                        <p>Official answers and source notes.</p>
-                    </div>
-                    <div class="glass pp bank rv"><small>PLUS</small><b>1,220</b><span>bank questions</span>
-                        <p>Extra practice built topic by topic.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="pattern">
-                <span class="eye rv">Know the paper</span>
-                <h2 class="rv" style="margin-top:16px">GATE DA<br>at a glance.</h2>
-                <div class="glass tbl rv">
-                    <div class="tr th"><span>Section</span><span>Questions</span><span>Marks</span></div>
-                    <div class="tr"><span>General Aptitude</span><span>10</span><span>15</span></div>
-                    <div class="tr"><span>Core subjects (DA)</span><span>55</span><span>85</span></div>
-                    <div class="tr tt"><span>Total · 3 hours</span><span>65</span><span>100</span></div>
-                </div>
-                <div class="types">
-                    <div class="glass ty rv">
-                        <h3>MCQ</h3>
-                        <div class="tb"><i style="width:49%"></i></div><span>693 questions</span>
-                        <p>One correct option. A wrong answer costs ⅓ mark on a 1-mark question and ⅔ on a 2-mark
-                            question.</p>
-                    </div>
-                    <div class="glass ty rv">
-                        <h3>MSQ</h3>
-                        <div class="tb"><i style="width:21%"></i></div><span>295 questions</span>
-                        <p>One or more correct options. No negative marking, and no partial credit.</p>
-                    </div>
-                    <div class="glass ty rv">
-                        <h3>NAT</h3>
-                        <div class="tb"><i style="width:30%"></i></div><span>427 questions</span>
-                        <p>Type the numerical answer yourself. No options and no negative marking.</p>
-                    </div>
-                </div>
-                <p class="note rv">Always confirm dates and rules on the official GATE website.</p>
-            </section>
-
-            <section>
-                <span class="eye rv">How it works</span>
-                <h2 class="rv" style="margin-top:16px">From sign-up to<br>solving in a minute.</h2>
-                <div class="steps">
-                    <div class="glass step rv">
-                        <h3>Create your account</h3>
-                        <p>Register with your email and a password.</p>
-                    </div>
-                    <div class="glass step rv">
-                        <h3>Build your set</h3>
-                        <p>Select subjects and topics, then choose how many questions, or start a full mock paper.</p>
-                    </div>
-                    <div class="glass step rv">
-                        <h3>Practise &amp; learn</h3>
-                        <p>Solve, ask for a hint, check the explanation and save the hard ones.</p>
-                    </div>
-                    <div class="glass step rv">
-                        <h3>Review &amp; improve</h3>
-                        <p>Look back at mistakes and your topic-wise progress, then go again on the weak spots.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="cdband-s">
-                <div class="glass cdband rv">
-                    <div><small>GATE DA 2027 · first paper 6 Feb 2027</small><b id="cd2">--</b></div><a class="btn p"
-                        href="#auth">Start practising today</a>
-                </div>
-            </section>
-
-            <section id="faq">
-                <span class="eye rv">Questions</span>
-                <h2 class="rv" style="margin-top:16px">Good to know.</h2>
-                <div class="faq">
-                    <details class="glass fq rv">
-                        <summary>Is Gate Zone really free?</summary>
-                        <p>Yes. Create an account with your email and a password and everything in the studio is open to
-                            you.</p>
-                    </details>
-                    <details class="glass fq rv">
-                        <summary>Which exam is it for?</summary>
-                        <p>GATE Data Science &amp; Artificial Intelligence (DA). Every subject and topic follows the DA
-                            syllabus.</p>
-                    </details>
-                    <details class="glass fq rv">
-                        <summary>Are the past papers included?</summary>
-                        <p>GATE 2024, 2025 and 2026 are in the library, 65 questions each, with the official answers and
-                            source notes.</p>
-                    </details>
-                    <details class="glass fq rv">
-                        <summary>Can I practise only what I am weak at?</summary>
-                        <p>Yes. Pick any subjects and topics, set the length, and the set is split equally across your
-                            choice. You can also filter the library by year, type, subject and topic.</p>
-                    </details>
-                    <details class="glass fq rv">
-                        <summary>Is there negative marking?</summary>
-                        <p>It follows the real paper: a wrong MCQ costs one third of the marks on a 1-mark question and
-                            two thirds on a 2-mark question. MSQ and NAT have no negative marking.</p>
-                    </details>
-                    <details class="glass fq rv">
-                        <summary>Do I need to install anything?</summary>
-                        <p>No. It runs in your browser. Your saved questions, sessions and progress sit in your account.
-                        </p>
-                    </details>
-                </div>
-            </section>
-
-            <section class="final">
-                <div class="glass fin rv">
-                    <h2>Your GATE DA prep,<br>in one place.</h2>
-                    <p>Create a free account and build your first set in under a minute.</p><a class="btn p"
-                        href="#auth" style="margin-top:6px">Create free account</a>
-                </div>
-            </section>
-            <footer>© Gate Zone · Built for GATE DA aspirants · Not affiliated with the organising institute of GATE
-            </footer>
-        </main>
-
-        <aside class="auth" id="auth">
-            <div class="glass card" id="card">
-                <div id="vOut">
-                    <h2>Welcome</h2>
-                    <p class="s">Sign in or register to open the practice studio.</p>
-                    <div class="tabs"><button id="tIn" class="on" type="button">Sign in</button><button id="tUp"
-                            type="button">Register</button></div>
-                    <form id="f" autocomplete="on" novalidate>
-                        <label for="uid">Email</label><input id="uid" type="email" autocomplete="email"
-                            placeholder="you@example.com">
-                        <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"
-                            placeholder="At least 6 characters">
-                        <div id="pw2w" hidden><label for="pw2">Confirm password</label><input id="pw2" type="password"
-                                autocomplete="new-password" placeholder="Repeat password"></div>
-                        <button class="btn p go" id="sub" type="submit">Sign in</button>
-                        <p class="msg" id="msg" role="status"></p>
-                    </form>
-                    <p class="note"><button type="button" id="forgot"
-                            style="background:none;border:0;color:var(--pen);cursor:pointer;font:inherit;padding:0">Forgot
-                            password?</button></p>
-                </div>
-                <div id="vIn" hidden>
-                    <div class="av" id="av">G</div>
-                    <h2>You’re signed in</h2>
-                    <p class="s">Signed in as</p>
-                    <div class="uid" id="who"></div>
-                    <div class="row"><a class="btn p" href="practice.html" style="text-align:center">Open practice
-                            studio →</a><button class="btn g" id="out" type="button">Sign out</button></div>
-                    <p class="msg ok" id="msgIn"></p>
-                </div>
-            </div>
-        </aside>
+  <aside class="rcol">
+  <div class="auth" id="auth">
+    <div class="glass card" id="card">
+      <div id="vOut">
+        <h2>Welcome</h2>
+        <p class="s">Sign in or register to open the practice studio.</p>
+        <div class="tabs"><button id="tIn" class="on" type="button">Sign in</button><button id="tUp" type="button">Register</button></div>
+        <form id="f" autocomplete="on" novalidate>
+          <label for="uid">Email</label><input id="uid" type="email" autocomplete="email" placeholder="you@example.com">
+          <div class="lr"><label for="pw">Password</label><button type="button" id="forgot" class="lnk">Forgot password?</button></div><input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+          <div id="pw2w" hidden><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat password"></div>
+          <button class="btn p go" id="sub" type="submit">Sign in</button>
+          <p class="msg" id="msg" role="status"></p>
+        </form>
+      </div>
+      <div id="vIn" hidden>
+        <div class="av" id="av">G</div>
+        <h2>You’re signed in</h2>
+        <p class="s">Signed in as</p><div class="uid" id="who"></div>
+        <div class="row"><a class="btn p" href="practice.html" style="text-align:center">Open practice studio →</a><button class="btn g" id="out" type="button">Sign out</button></div>
+        <p class="msg ok" id="msgIn"></p>
+      </div>
     </div>
+  </div>
+  <div class="wd cov rv"><small>Question bank · 1,415 questions</small><ul><li><span>Artificial Intelligence</span><b>191</b><i style="width:82%"></i></li><li><span>Calculus &amp; Optimization</span><b>149</b><i style="width:64%"></i></li><li><span>Database Management</span><b>218</b><i style="width:93%"></i></li><li><span>Programming, DS &amp; Algorithms</span><b>207</b><i style="width:88%"></i></li><li><span>Linear Algebra</span><b>201</b><i style="width:86%"></i></li><li><span>Machine Learning</span><b>185</b><i style="width:79%"></i></li><li><span>Probability &amp; Statistics</span><b>234</b><i style="width:100%"></i></li><li><span>General Aptitude</span><b>30</b><i style="width:13%"></i></li></ul></div>
+    <section id="papers">
+      <span class="eye rv">Past papers</span>
+      <h2 class="rv" style="margin-top:16px">The real papers,<br>ready to practise.</h2>
+      <div class="papers">
+        <div class="glass pp rv"><small>GATE</small><b>2024</b><span>65 questions</span><p>Official answers and source notes.</p></div>
+        <div class="glass pp rv"><small>GATE</small><b>2025</b><span>65 questions</span><p>Official answers and source notes.</p></div>
+        <div class="glass pp rv"><small>GATE</small><b>2026</b><span>65 questions</span><p>Official answers and source notes.</p></div>
+        <div class="glass pp bank rv"><small>PLUS</small><b>1,220</b><span>bank questions</span><p>Extra practice built topic by topic.</p></div>
+      </div>
+    </section>
 
-    <script src="Config.js"></script>
-    <script>
-        /* ===== Auth (same Supabase project as practice.html, keys come from Config.js) ===== */
-        const CFG = window.GATEGRIND_CONFIG || {},
-            SUPABASE_URL = CFG.SUPABASE_URL || '',
-            SUPABASE_ANON_KEY = CFG.SUPABASE_ANON_KEY || '',
-            SITE = 'practice.html';
-        const $ = id => document.getElementById(id);
-        let sb = null,
-            mode = 'in';
-        const ready = new Promise(r => {
-            if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return r();
-            const s = document.createElement('script');
-            s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-            s.onload = () => {
-                try {
-                    sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-                } catch (e) {}
-                r()
-            };
-            s.onerror = () => r();
-            document.head.appendChild(s)
-        });
-        const say = (t, ok) => {
-            $('msg').textContent = t || '';
-            $('msg').className = 'msg' + (ok ? ' ok' : '')
-        };
+    <section id="pattern">
+      <span class="eye rv">Know the paper</span>
+      <h2 class="rv" style="margin-top:16px">GATE DA<br>at a glance.</h2>
+      <div class="glass tbl rv">
+        <div class="tr th"><span>Section</span><span>Questions</span><span>Marks</span></div>
+        <div class="tr"><span>General Aptitude</span><span>10</span><span>15</span></div>
+        <div class="tr"><span>Core subjects (DA)</span><span>55</span><span>85</span></div>
+        <div class="tr tt"><span>Total · 3 hours</span><span>65</span><span>100</span></div>
+      </div>
+      <div class="types">
+        <div class="glass ty rv"><h3>MCQ</h3><div class="tb"><i style="width:49%"></i></div><span>693 questions</span><p>One correct option. A wrong answer costs ⅓ mark on a 1-mark question and ⅔ on a 2-mark question.</p></div>
+        <div class="glass ty rv"><h3>MSQ</h3><div class="tb"><i style="width:21%"></i></div><span>295 questions</span><p>One or more correct options. No negative marking, and no partial credit.</p></div>
+        <div class="glass ty rv"><h3>NAT</h3><div class="tb"><i style="width:30%"></i></div><span>427 questions</span><p>Type the numerical answer yourself. No options and no negative marking.</p></div>
+      </div>
+      <p class="note rv">Always confirm dates and rules on the official GATE website.</p>
+    </section>
 
-        function setMode(m) {
-            mode = m;
-            $('tIn').classList.toggle('on', m === 'in');
-            $('tUp').classList.toggle('on', m === 'up');
-            $('pw2w').hidden = m === 'in';
-            $('sub').textContent = m === 'in' ? 'Sign in' : 'Create account';
-            $('pw').autocomplete = m === 'in' ? 'current-password' : 'new-password';
-            say('')
-        }
-        $('tIn').onclick = () => setMode('in');
-        $('tUp').onclick = () => setMode('up');
-        $('ctaReg').addEventListener('click', () => {
-            setMode('up');
-            setTimeout(() => $('uid').focus(), 500)
-        });
+    <section>
+      <span class="eye rv">How it works</span>
+      <h2 class="rv" style="margin-top:16px">From sign-up to<br>solving in a minute.</h2>
+      <div class="steps">
+        <div class="glass step rv"><h3>Create your account</h3><p>Register with your email and a password.</p></div>
+        <div class="glass step rv"><h3>Build your set</h3><p>Select subjects and topics, then choose how many questions, or start a full mock paper.</p></div>
+        <div class="glass step rv"><h3>Practise &amp; learn</h3><p>Solve, ask for a hint, check the explanation and save the hard ones.</p></div>
+        <div class="glass step rv"><h3>Review &amp; improve</h3><p>Look back at mistakes and your topic-wise progress, then go again on the weak spots.</p></div>
+      </div>
+    </section>
 
-        function showIn(email, go) {
-            $('vOut').hidden = true;
-            $('vIn').hidden = false;
-            $('who').textContent = email;
-            $('av').textContent = email[0].toUpperCase();
-            if (go) {
-                $('msgIn').textContent = 'Taking you to the studio…';
-                document.body.classList.add('leave');
-                setTimeout(() => location.href = SITE, 950)
-            }
-        }
+    <section id="faq">
+      <span class="eye rv">Questions</span>
+      <h2 class="rv" style="margin-top:16px">Good to know.</h2>
+      <div class="faq"><details class="glass fq rv"><summary>Is Gate Zone really free?</summary><p>Yes. Create an account with your email and a password and everything in the studio is open to you.</p></details><details class="glass fq rv"><summary>Which exam is it for?</summary><p>GATE Data Science &amp; Artificial Intelligence (DA). Every subject and topic follows the DA syllabus.</p></details><details class="glass fq rv"><summary>Are the past papers included?</summary><p>GATE 2024, 2025 and 2026 are in the library, 65 questions each, with the official answers and source notes.</p></details><details class="glass fq rv"><summary>Can I practise only what I am weak at?</summary><p>Yes. Pick any subjects and topics, set the length, and the set is split equally across your choice. You can also filter the library by year, type, subject and topic.</p></details><details class="glass fq rv"><summary>Is there negative marking?</summary><p>It follows the real paper: a wrong MCQ costs one third of the marks on a 1-mark question and two thirds on a 2-mark question. MSQ and NAT have no negative marking.</p></details><details class="glass fq rv"><summary>Do I need to install anything?</summary><p>No. It runs in your browser. Your saved questions, sessions and progress sit in your account.</p></details></div>
+    </section>
 
-        function showOut() {
-            $('vIn').hidden = true;
-            $('vOut').hidden = false;
-            setMode('in')
-        }
-        $('f').addEventListener('submit', async e => {
-            e.preventDefault();
-            const email = $('uid').value.trim(),
-                pw = $('pw').value;
-            if (!/^\S+@\S+\.\S+$/.test(email)) return say('Enter a valid email address.');
-            if (pw.length < 6) return say('Password needs at least 6 characters.');
-            if (mode === 'up' && pw !== $('pw2').value) return say('Passwords do not match.');
-            $('sub').disabled = true;
-            say('Please wait…', true);
-            await ready;
-            if (!sb) {
-                $('sub').disabled = false;
-                return say('Sign-in is not set up. Config.js must be in the same folder as this page.')
-            }
-            try {
-                if (mode === 'up') {
-                    const {
-                        data,
-                        error
-                    } = await sb.auth.signUp({
-                        email,
-                        password: pw
-                    });
-                    if (error) throw error;
-                    if (!data.session) {
-                        setMode('in');
-                        say('Account created. Open the confirmation link sent to your email, then sign in here.',
-                            true);
-                        return
-                    }
-                    await sb.auth.signOut({
-                        scope: 'local'
-                    });
-                    setMode('in');
-                    say('Account created. Please sign in to continue.', true);
-                    return
-                }
-                const {
-                    error
-                } = await sb.auth.signInWithPassword({
-                    email,
-                    password: pw
-                });
-                if (error) throw error;
-                sessionStorage.setItem('gg-opened', '1');
-                say('');
-                showIn(email, true);
-            } catch (err) {
-                say(/invalid login/i.test(err.message) ? 'Wrong email or password.' : err.message)
-            } finally {
-                $('sub').disabled = false
-            }
-        });
-        $('forgot').onclick = async () => {
-            const email = $('uid').value.trim();
-            if (!email) return say('Type your email above first, then press Forgot password.');
-            await ready;
-            if (!sb) return;
-            const {
-                error
-            } = await sb.auth.resetPasswordForEmail(email, {
-                redirectTo: new URL(SITE, location.href).href
-            });
-            say(error ? error.message : 'Password reset link sent. Check your email.', !error)
-        };
-        $('out').onclick = async () => {
-            await ready;
-            try {
-                sb && await sb.auth.signOut()
-            } catch (e) {}
-            sessionStorage.removeItem('gg-opened');
-            showOut()
-        };
-        (async () => {
-            await ready;
-            if (!sb) return say(
-                'Sign-in is not set up. Config.js with your Supabase keys must be in the same folder as this page.'
-                );
-            /* same rule as the studio: a fresh visit always asks for sign-in again */
-            if (location.search.includes('logout') || !sessionStorage.getItem('gg-opened')) {
-                try {
-                    await sb.auth.signOut({
-                        scope: 'local'
-                    })
-                } catch (e) {}
-                return
-            }
-            try {
-                const {
-                    data
-                } = await sb.auth.getSession();
-                if (data.session) showIn(data.session.user.email, false)
-            } catch (e) {}
-        })();
+    <section class="final">
+      <div class="glass fin rv"><h2>Your GATE DA prep,<br>in one place.</h2><p>Create a free account and build your first set in under a minute.</p><a class="btn p" href="#auth" style="margin-top:6px">Create free account</a></div>
+    </section>
 
-        /* ===== Countdown ===== */
-        const T = new Date('2027-02-06T09:30:00+05:30').getTime();
+  </aside>
+</div>
+<button type="button" id="totop" aria-label="Back to top" title="Back to top">↑</button>
+<div id="mcta"><span>Ready to practise?</span><a class="btn p" href="#auth">Sign in / Register</a></div>
+<footer class="ft">
+  <div class="fgrid">
+    <div><div class="fbrand"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#gz-logo"/></svg><span>gate <em>zone</em></span></div><p>A focused practice studio for GATE Data Science &amp; AI. Built to make every study hour count.</p></div>
+    <div><b>Explore</b><a href="#preview">Live demo</a><a href="#features">Features</a><a href="#subjects">Syllabus</a></div>
+    <div><b>Prepare</b><a href="#papers">Past papers</a><a href="#pattern">Exam pattern</a><a href="#faq">FAQ</a></div>
+    <div><b>Account</b><a href="#auth" data-m="in">Sign in</a><a href="#auth" data-m="up">Create account</a></div>
+  </div>
+  <div class="fbase"><span>© Gate Zone · Made for GATE DA aspirants</span><span>Not affiliated with the organising institute of GATE.</span></div>
+</footer>
 
-        function tick() {
-            let s = Math.max(0, Math.floor((T - Date.now()) / 1000));
-            const d = Math.floor(s / 86400),
-                h = Math.floor(s % 86400 / 3600),
-                m = Math.floor(s % 3600 / 60);
-            s %= 60;
-            const p = n => String(n).padStart(2, '0');
-            $('cd').innerHTML = `${d}<u>d</u>${p(h)}<u>h</u>${p(m)}<u>m</u>${p(s)}<u>s</u>`;
-            if ($('cd2')) $('cd2').innerHTML = $('cd').innerHTML;
-            $('pillCount').textContent = d + ' days to GATE DA'
-        }
-        tick();
-        setInterval(tick, 1000);
+<script src="Config.js"></script>
+<script>
+/* ===== Auth (same Supabase project as index.html, keys come from Config.js) ===== */
+const CFG=window.GATEGRIND_CONFIG||{}, SUPABASE_URL=CFG.SUPABASE_URL||'', SUPABASE_ANON_KEY=CFG.SUPABASE_ANON_KEY||'', SITE='practice.html';
+const $=id=>document.getElementById(id);
+let sb=null, mode='in';
+const ready=new Promise(r=>{if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return r();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=()=>{try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}r()};s.onerror=()=>r();document.head.appendChild(s)});
+const say=(t,ok)=>{$('msg').textContent=t||'';$('msg').className='msg'+(ok?' ok':'')};
+function setMode(m){mode=m;$('tIn').classList.toggle('on',m==='in');$('tUp').classList.toggle('on',m==='up');$('pw2w').hidden=m==='in';$('forgot').hidden=m!=='in';$('sub').textContent=m==='in'?'Sign in':'Create account';$('pw').autocomplete=m==='in'?'current-password':'new-password';say('')}
+$('tIn').onclick=()=>setMode('in');$('tUp').onclick=()=>setMode('up');
+$('ctaReg').addEventListener('click',()=>{setMode('up');setTimeout(()=>$('uid').focus(),500)});
+function showIn(email,go){$('vOut').hidden=true;$('vIn').hidden=false;$('who').textContent=email;$('av').textContent=email[0].toUpperCase();
+  if(go){$('msgIn').textContent='Taking you to the studio…';document.body.classList.add('leave');setTimeout(()=>location.href=SITE,950)}}
+function showOut(){$('vIn').hidden=true;$('vOut').hidden=false;setMode('in')}
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+  const email=$('uid').value.trim(),pw=$('pw').value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return say('Enter a valid email address.');
+  if(pw.length<6)return say('Password needs at least 6 characters.');
+  if(mode==='up'&&pw!==$('pw2').value)return say('Passwords do not match.');
+  $('sub').disabled=true;say('Please wait…',true);await ready;
+  if(!sb){$('sub').disabled=false;return say('Sign-in is not set up. Config.js must be in the same folder as this page.')}
+  try{
+    if(mode==='up'){
+      const{data,error}=await sb.auth.signUp({email,password:pw});if(error)throw error;
+      if(!data.session){setMode('in');say('Account created. Open the confirmation link sent to your email, then sign in here.',true);return}
+      await sb.auth.signOut({scope:'local'});setMode('in');say('Account created. Please sign in to continue.',true);return}
+    const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error;
+    sessionStorage.setItem('gg-opened','1');say('');showIn(email,true);
+  }catch(err){say(/invalid login/i.test(err.message)?'Wrong email or password.':err.message)}
+  finally{$('sub').disabled=false}
+});
+$('forgot').onclick=async()=>{const email=$('uid').value.trim();if(!email)return say('Type your email above first, then press Forgot password.');
+  await ready;if(!sb)return;const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:new URL(SITE,location.href).href});
+  say(error?error.message:'Password reset link sent. Check your email.',!error)};
+$('out').onclick=async()=>{await ready;try{sb&&await sb.auth.signOut()}catch(e){}sessionStorage.removeItem('gg-opened');showOut()};
+(async()=>{await ready;
+  if(!sb)return say('Sign-in is not set up. Config.js with your Supabase keys must be in the same folder as this page.');
+  /* same rule as the studio: a fresh visit always asks for sign-in again */
+  if(location.search.includes('logout')||!sessionStorage.getItem('gg-opened')){try{await sb.auth.signOut({scope:'local'})}catch(e){}return}
+  try{const{data}=await sb.auth.getSession();if(data.session)showIn(data.session.user.email,false)}catch(e){}})();
 
-        /* ===== Scroll reveal ===== */
-        const io = new IntersectionObserver(es => es.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('in');
-                io.unobserve(e.target)
-            }
-        }), {
-            threshold: .15
-        });
-        document.querySelectorAll('.rv').forEach(el => io.observe(el));
-        /* 3D tilt on the auth card */
-        (() => {
-            const c = $('card');
-            addEventListener('pointermove', e => {
-                const x = e.clientX / innerWidth - .5,
-                    y = e.clientY / innerHeight - .5;
-                c.style.transform = `rotateY(${x*-6}deg) rotateX(${y*5}deg)`
-            }, {
-                passive: true
-            })
-        })();
-        /* flip the card when switching Sign in / Register */
-        ['tIn', 'tUp'].forEach(id => $(id).addEventListener('click', () => {
-            const c = $('card');
-            c.classList.remove('flip');
-            void c.offsetWidth;
-            c.classList.add('flip')
-        }));
-    </script>
+/* ===== Countdown ===== */
+const T=new Date('2027-02-06T09:30:00+05:30').getTime();
+function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;
+  const p=n=>String(n).padStart(2,'0');if($('cd'))$('cd').innerHTML=`${d}<u>d</u>${p(h)}<u>h</u>${p(m)}<u>m</u>${p(s)}<u>s</u>`;if($('cd')&&$('cd2'))$('cd2').innerHTML=$('cd').innerHTML;$('pillCount').textContent=d+' days to GATE DA'}
+tick();setInterval(tick,1000);
+
+/* ===== Scroll reveal ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* 3D tilt on the auth card */
+(()=>{const c=$('card');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform=`rotateY(${x*-6}deg) rotateX(${y*5}deg)`},{passive:true})})();
+
+
+
+/* flip the card when switching Sign in / Register */
+['tIn','tUp'].forEach(id=>$(id).addEventListener('click',()=>{const c=$('card');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')}));
+</script>
 
 
 <script>
@@ -963,6 +753,63 @@ L.innerHTML=h}
 build();let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(build,250)});
 })();
 </script>
+<script>
+/* ===== round 3 behaviour ===== */
+const go=m=>{setMode(m);const a=$('card');a.classList.remove('ping');void a.offsetWidth;a.classList.add('ping');a.scrollIntoView({behavior:'smooth',block:innerWidth>1020?'center':'start'});setTimeout(()=>$('uid').focus({preventScroll:true}),450)};
+document.querySelectorAll('a[href="#auth"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(/create|start/i.test(a.textContent)?'up':'in');$('top').classList.remove('open')}));
+/* nav: menu + scroll-spy */
+const tp=$('top'),mb=$('mb');mb.onclick=()=>mb.setAttribute('aria-expanded',tp.classList.toggle('open'));
+document.querySelectorAll('.lk a').forEach(a=>a.addEventListener('click',()=>tp.classList.remove('open')));
+const lks=[...document.querySelectorAll('.lk a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+lks.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&spy.observe(t)});
+/* spotlight */
+document.querySelectorAll('.f,.pp,.step,.ty,.sub2').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+/* count-up */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);const el=e.target,n=+el.textContent.replace(/,/g,''),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('.bn b,.stat b').forEach(b=>/^[\d,]+$/.test(b.textContent.trim())&&cu.observe(b))}
+/* past papers */
+document.querySelectorAll('.pp:not(.bank)').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');const y=p.querySelector('b').textContent,f=()=>{go('in');say('Sign in to practise GATE '+y+'.',true)};p.onclick=f;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+document.querySelectorAll('.pq button').forEach(b=>b.onclick=()=>{go('in');say('Sign in to practise GATE '+b.dataset.y+'.',true)});
+(()=>{const p=$('prog'),t=$('totop'),m=$('mcta'),c=$('card');
+ const f=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;p.style.transform='scaleX('+(mx>0?scrollY/mx:0)+')';t.classList.toggle('on',scrollY>900);
+  if(c){const r=c.getBoundingClientRect();m.classList.toggle('on',innerWidth<=1020&&(r.bottom<0||r.top>innerHeight)&&scrollY>300)}};
+ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+ t.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ document.querySelectorAll('.ft [data-m]').forEach(a=>a.addEventListener('click',()=>{try{go(a.dataset.m)}catch(e){}}));})();
+/* live demo */
+(()=>{const Q=[
+{t:'MCQ',mk:1,sub:'Artificial Intelligence',top:'Uninformed search',q:'Which data structure is the most suited for implementing Uniform Cost Search?',o:['Queue','Skip lists','Min heap','Max heap'],a:[2],h:['UCS always expands the cheapest frontier node next.','You need a structure that hands back the minimum cost quickly.'],e:'UCS repeatedly picks the frontier node with the lowest path cost. A min heap (priority queue) returns it in O(log n). A plain queue gives BFS order and a max heap returns the costliest node.'},
+{t:'MSQ',mk:2,sub:'Machine Learning',top:'Neural networks',q:'Which of these activation functions are bounded?',o:['Sigmoid','tanh','ReLU','Softplus'],a:[0,1],h:['Check what each function does as x → +∞.','Sigmoid and tanh flatten out. ReLU and softplus keep growing.'],e:'Sigmoid stays in (0, 1) and tanh in (−1, 1). ReLU and softplus are unbounded above. MSQ has no negative marking and no partial credit, so select every correct option.'},
+{t:'NAT',mk:2,sub:'Probability & Statistics',top:'Independence',q:'Events A and B are independent, with P(A) = 0.3 and P(B) = 0.5. Find P(A ∪ B).',a:0.65,h:['For independent events, P(A ∩ B) = P(A)·P(B).','Then use P(A ∪ B) = P(A) + P(B) − P(A ∩ B).'],e:'P(A ∩ B) = 0.3 × 0.5 = 0.15, so P(A ∪ B) = 0.3 + 0.5 − 0.15 = 0.65.'},
+{t:'MCQ',mk:2,sub:'Calculus & Optimization',top:'Gradient methods',q:'What is the gradient of f(x, y) = x²y at the point (1, 2)?',o:['(2, 1)','(4, 1)','(4, 2)','(1, 4)'],a:[1],h:['The gradient is the vector of partial derivatives.','∂f/∂x = 2xy and ∂f/∂y = x².'],e:'∇f = (2xy, x²). At (1, 2) that is (2·1·2, 1²) = (4, 1).'}];
+const S=Q.map(()=>({sel:[],v:'',r:null,h:0,x:0,s:0,w:0}));let i=0,t0=Date.now(),fin=false;const dq=$('dq');
+const tm=()=>{const t=Math.floor((Date.now()-t0)/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+function R(){const q=Q[i],s=S[i],lk=s.r!==null;
+ let b=`<div class="mk-meta"><i>${q.sub}</i><i>${q.top}</i><i>${q.t}</i><i>${q.mk} mark${q.mk>1?'s':''}</i></div><p>${q.q}</p>`;
+ if(q.t==='MSQ')b+='<small class="ns">Select all that apply.</small>';
+ b+=q.t==='NAT'?`<input class="nat" id="dv" inputmode="decimal" placeholder="Type your answer" value="${s.v}" ${lk?'disabled':''}>`:q.o.map((o,k)=>`<button type="button" class="mk-opt${s.sel.includes(k)?' on':''}${lk&&q.a.includes(k)?' ok':lk&&s.sel.includes(k)?' no':''}" data-o="${k}"><b>${'ABCD'[k]}</b>${o}</button>`).join('');
+ b+=`<div class="mk-act"><button class="btn p sm" data-a="chk" ${lk?'disabled':''}>Check answer</button><button class="btn g sm" data-a="hint" ${s.h>1?'disabled':''}>Hint ${s.h}/2</button><button class="btn g sm" data-a="exp">Explain</button><button class="btn g sm" data-a="sv">${s.s?'★ Saved':'☆ Save'}</button><span class="sp"></span><button class="btn g sm" data-a="prev" aria-label="Previous question" ${i?'':'disabled'}>‹</button><button class="btn g sm" data-a="next" aria-label="Next question" ${i<Q.length-1?'':'disabled'}>›</button></div>`;
+ if(s.w)b+=`<div class="tip b">${q.t==='NAT'?'Type a number first.':'Pick an answer first.'}</div>`;
+ if(lk)b+=`<div class="tip ${s.r?'g':'b'}"><small>${s.r?'Correct':'Not quite'}</small>${s.r?'Nice. +'+q.mk+' in the real paper.':q.t==='NAT'?'The answer is '+q.a+'. No negative marking on NAT.':q.t==='MSQ'?'Check the correct options above. MSQ has no negative marking.':'Real paper: −'+(q.mk>1?'⅔':'⅓')+' for this one. The right option is marked above.'}</div>`;
+ for(let k=0;k<s.h;k++)b+=`<div class="tip"><small>Hint ${k+1}</small>${q.h[k]}</div>`;
+ if(s.x)b+=`<div class="tip"><small>Explanation</small>${q.e}</div>`;
+ if(fin){const c=S.filter(x=>x.r).length;b+=`<div class="tip g"><small>Session complete</small>You solved ${c} of ${Q.length} in ${tm()}. The bank has 1,415 questions and a full mock paper. <br><button class="btn p sm" data-a="join">Create free account</button></div>`}
+ dq.innerHTML=b;
+ $('dm').innerHTML=S.map((x,k)=>`<button type="button" class="${x.r===1?'d':x.r===0?'x':''}${k===i?' c':''}" data-k="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join('');
+ const n=S.filter(x=>x.r!==null).length,c=S.filter(x=>x.r===1).length;$('dsm').textContent=`Question map · ${i+1} / ${Q.length}`;$('db').style.width=n/Q.length*100+'%';
+ $('ds').textContent=`${c} correct · ${n-c} wrong · ${Q.length-n} to go`}
+function chk(){const q=Q[i],s=S[i];let ok;if(q.t==='NAT'){const v=parseFloat(s.v);if(isNaN(v))return s.w=1;ok=Math.abs(v-q.a)<.005}else{if(!s.sel.length)return s.w=1;ok=s.sel.length===q.a.length&&q.a.every(k=>s.sel.includes(k))}
+ s.r=ok?1:0;s.w=0;fin=S.every(x=>x.r!==null)}
+dq.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const q=Q[i],s=S[i],a=el.dataset.a;
+ if(el.dataset.o!==undefined){if(s.r!==null)return;const k=+el.dataset.o;s.sel=q.t==='MSQ'?(s.sel.includes(k)?s.sel.filter(x=>x!==k):[...s.sel,k]):[k];s.w=0}
+ else if(a==='chk')chk();else if(a==='hint')s.h=Math.min(2,s.h+1);else if(a==='exp')s.x=s.x?0:1;else if(a==='sv')s.s=s.s?0:1;
+ else if(a==='prev')i--;else if(a==='next')i++;else if(a==='join')return go('up');
+ R()});
+dq.addEventListener('input',e=>{if(e.target.id==='dv'){S[i].v=e.target.value;S[i].w=0}});
+dq.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dv'){chk();R()}});
+$('dm').addEventListener('click',e=>{const k=e.target.closest('button');if(k){i=+k.dataset.k;R()}});
+setInterval(()=>{if(!fin)$('dt').textContent='◷ '+tm()},1000);R()})();
+</script>
 </body>
-
 </html>
