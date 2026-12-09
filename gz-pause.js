@@ -55,7 +55,7 @@
   }
 
   /* ---------------- PAUSE ---------------- */
-  function pause(auto) {
+  function pause() {
     if (!isPractice() || !questions || !questions.length) return;
     var item = snapshot();
     var list = load(); list.unshift(item);
@@ -64,7 +64,7 @@
     endLiveSession();
     if (o && window.gzGo) window.gzGo(o); else show('home');
     render();
-    toast((auto === true ? 'Practice paused because you left the tab. ' : 'Practice paused. ') + 'Continue it any time from \u201CPaused\u201D in the sidebar.');
+    toast('Practice paused. Continue it any time from \u201CPaused\u201D in the sidebar.');
     flash(item.id);
   }
 
@@ -163,11 +163,6 @@
   var origRender = window.renderQuestion;
   window.renderQuestion = function () { var r = origRender.apply(this, arguments); try { sync(); } catch (e) {} return r; };
   setInterval(sync, 400);
-  /* leaving this browser tab (or minimising the window) pauses a running practice set automatically */
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && inSession() && isPractice() && questions && questions.length) pause(true);
-  });
-
   /* ---------------- styles ---------------- */
   var css = document.createElement('style');
   css.textContent =
