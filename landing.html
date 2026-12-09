@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gate Zone · GATE DA Practice Studio</title>
+<meta name="description" content="Gate Zone is a focused practice studio for GATE Data Science &amp; AI: 1,400+ questions, GATE 2024–26 past papers, full mock tests, hints and explanations.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Gate Zone · GATE DA Practice Studio">
+<meta property="og:description" content="Equal-split practice sets, past papers, mock tests and explanations for GATE Data Science &amp; AI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%230b1220%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218.8%22 fill=%22none%22 stroke=%22%233b82f6%22 stroke-width=%222.4%22/%3E%3Cg stroke=%22%2360a5fa%22 stroke-opacity=%22.8%22 stroke-width=%221.8%22%3E%3Cpath d=%22M10 13L20 20M10 27L20 20M10 13L20 28M10 27L20 12M20 12L30 20M20 28L30 20%22/%3E%3C/g%3E%3Cg fill=%22%2360a5fa%22%3E%3Ccircle cx=%2210%22 cy=%2213%22 r=%223.4%22/%3E%3Ccircle cx=%2210%22 cy=%2227%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2228%22 r=%223.4%22/%3E%3C/g%3E%3Ccircle cx=%2230%22 cy=%2220%22 r=%224.2%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -435,13 +441,50 @@ footer{margin-top:56px;padding-top:96px}
 .ft{max-width:1360px;width:calc(100% - 80px);margin:56px auto 0}
 @media(max-width:1020px){.rcol{padding-top:0}.rcol .auth{padding-top:80px}.ft{width:calc(100% - 40px)}}
 @media(max-width:760px){.rcol .papers{grid-template-columns:1fr 1fr}}
+
+/* ===== round 7: polish, accessibility, footer, mobile bar ===== */
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ac);color:#06101f;padding:10px 16px;border-radius:12px;font-weight:600;transition:top .2s}.skip:focus{top:12px}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:150;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#60a5fa,#3b82f6);pointer-events:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#totop{position:fixed;right:22px;bottom:22px;z-index:120;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(18,18,18,.9);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;backdrop-filter:blur(8px)}
+#totop.on{opacity:1;pointer-events:auto;transform:none}#totop:hover{border-color:var(--ac);color:var(--ac)}
+#mcta{display:none}
+@media(max-width:1020px){#mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:130;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(14,14,14,.94);backdrop-filter:blur(12px);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}#mcta.on{transform:none}#mcta span{font-size:14px;color:var(--mut)}#totop{bottom:86px}}
+.mk-body{grid-template-columns:1fr 200px}
+.mk-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn:active{transform:translateY(1px) scale(.985)}
+.rcol .pp,.rcol .ty,.rcol .fq,.rcol .step,.f,.sub2{transition:border-color .2s,transform .2s,background .2s}
+.rcol .pp:hover,.rcol .ty:hover,.rcol .step:hover,.f:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.5)}
+.sub2:hover{border-color:rgba(96,165,250,.4)}
+.ft{border-top:1px solid var(--line);padding:56px 0 30px;background:none}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.fgrid p{color:var(--mut);font-size:14px;max-width:320px;margin-top:10px;line-height:1.55}
+.fgrid b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.fgrid a{display:block;color:var(--ink);font-size:14.5px;padding:5px 0;text-decoration:none;opacity:.85}.fgrid a:hover{color:var(--ac);opacity:1}
+.fbrand{font:500 28px var(--serif)}.fbrand em{color:var(--ac)}
+.fbase{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+footer.ft{text-align:left;font:400 14px var(--sans);padding-top:56px;overflow:visible}footer.ft::before,footer.ft::after{display:none!important}.fbase{padding-right:60px}
+@media(prefers-reduced-motion:reduce){#prog,#totop,#mcta{transition:none}}
+
+/* ===== round 8: new logo ===== */
+.brand{gap:10px;font-size:23px}
+.brand .logo{flex:none;filter:drop-shadow(0 4px 14px rgba(59,130,246,.5));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.brand:hover .logo{transform:rotate(-7deg) scale(1.07)}
+.brand .wm{font-weight:500;letter-spacing:-.025em}
+.brand .wm b{font-weight:500;font-style:italic;background:linear-gradient(120deg,#93c5fd,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
+.logo .lp{transform-box:fill-box;transform-origin:center;animation:lpulse 3.2s ease-in-out infinite}
+@keyframes lpulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.22);opacity:1}}
+.fbrand{display:flex;align-items:center;gap:10px}.fbrand .logo{filter:drop-shadow(0 6px 14px rgba(59,130,246,.35))}
+@media(prefers-reduced-motion:reduce){.logo .lp{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gzg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gzg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="gz-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0b1220"/><circle cx="20" cy="20" r="19.2" fill="none" stroke="#3b82f6" stroke-width="1.6"/><g stroke="#60a5fa" stroke-opacity=".6" stroke-width="1.2"><path d="M10 12L20 15M10 12L20 25M10 20L20 15M10 20L20 25M10 28L20 15M10 28L20 25M20 15L30 20M20 25L30 20"/></g><g fill="#60a5fa"><circle cx="10" cy="12" r="2.6"/><circle cx="10" cy="20" r="2.6"/><circle cx="10" cy="28" r="2.6"/><circle cx="20" cy="15" r="2.6"/><circle cx="20" cy="25" r="2.6"/></g><circle cx="30" cy="20" r="3.2" fill="#fff"/></symbol></defs></svg><a class="skip" href="#auth">Skip to sign in</a><div id="prog" aria-hidden="true"></div>
 <canvas id="bg"></canvas><div class="warp"></div><div class="vig"></div>
 
 <header class="top" id="top">
-  <a class="brand" href="#top" style="text-decoration:none;color:inherit"><i>g</i>gate <b>zone</b></a>
+  <a class="brand" href="#top" style="text-decoration:none;color:inherit"><svg class="logo" width="36" height="36" aria-hidden="true"><use href="#gz-logo"/></svg><span class="wm">gate <b>zone</b></span></a>
   <nav class="lk" aria-label="Sections"><a href="#preview">Try it</a><a href="#features">Features</a><a href="#subjects">Syllabus</a><a href="#papers">Papers</a><a href="#faq">FAQ</a></nav>
   <div class="rt"><span class="pill" id="pillCount">GATE DA 2027</span><a class="btn p" id="navIn" href="#auth" style="padding:9px 18px">Sign in</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </header>
@@ -579,7 +622,17 @@ footer{margin-top:56px;padding-top:96px}
 
   </aside>
 </div>
-<footer class="ft">© Gate Zone · Built for GATE DA aspirants · Not affiliated with the organising institute of GATE</footer>
+<button type="button" id="totop" aria-label="Back to top" title="Back to top">↑</button>
+<div id="mcta"><span>Ready to practise?</span><a class="btn p" href="#auth">Sign in / Register</a></div>
+<footer class="ft">
+  <div class="fgrid">
+    <div><div class="fbrand"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#gz-logo"/></svg><span>gate <em>zone</em></span></div><p>A focused practice studio for GATE Data Science &amp; AI. Built to make every study hour count.</p></div>
+    <div><b>Explore</b><a href="#preview">Live demo</a><a href="#features">Features</a><a href="#subjects">Syllabus</a></div>
+    <div><b>Prepare</b><a href="#papers">Past papers</a><a href="#pattern">Exam pattern</a><a href="#faq">FAQ</a></div>
+    <div><b>Account</b><a href="#auth" data-m="in">Sign in</a><a href="#auth" data-m="up">Create account</a></div>
+  </div>
+  <div class="fbase"><span>© Gate Zone · Made for GATE DA aspirants</span><span>Not affiliated with the organising institute of GATE.</span></div>
+</footer>
 
 <script src="Config.js"></script>
 <script>
@@ -718,6 +771,12 @@ document.querySelectorAll('.bn b,.stat b').forEach(b=>/^[\d,]+$/.test(b.textCont
 /* past papers */
 document.querySelectorAll('.pp:not(.bank)').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');const y=p.querySelector('b').textContent,f=()=>{go('in');say('Sign in to practise GATE '+y+'.',true)};p.onclick=f;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 document.querySelectorAll('.pq button').forEach(b=>b.onclick=()=>{go('in');say('Sign in to practise GATE '+b.dataset.y+'.',true)});
+(()=>{const p=$('prog'),t=$('totop'),m=$('mcta'),c=$('card');
+ const f=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;p.style.transform='scaleX('+(mx>0?scrollY/mx:0)+')';t.classList.toggle('on',scrollY>900);
+  if(c){const r=c.getBoundingClientRect();m.classList.toggle('on',innerWidth<=1020&&(r.bottom<0||r.top>innerHeight)&&scrollY>300)}};
+ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+ t.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ document.querySelectorAll('.ft [data-m]').forEach(a=>a.addEventListener('click',()=>{try{go(a.dataset.m)}catch(e){}}));})();
 /* live demo */
 (()=>{const Q=[
 {t:'MCQ',mk:1,sub:'Artificial Intelligence',top:'Uninformed search',q:'Which data structure is the most suited for implementing Uniform Cost Search?',o:['Queue','Skip lists','Min heap','Max heap'],a:[2],h:['UCS always expands the cheapest frontier node next.','You need a structure that hands back the minimum cost quickly.'],e:'UCS repeatedly picks the frontier node with the lowest path cost. A min heap (priority queue) returns it in O(log n). A plain queue gives BFS order and a max heap returns the costliest node.'},
@@ -754,4 +813,3 @@ setInterval(()=>{if(!fin)$('dt').textContent='◷ '+tm()},1000);R()})();
 </script>
 </body>
 </html>
-
