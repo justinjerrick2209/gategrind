@@ -55,7 +55,7 @@
   }
 
   /* ---------------- PAUSE ---------------- */
-  function pause() {
+  function pause(auto) {
     if (!isPractice() || !questions || !questions.length) return;
     var item = snapshot();
     var list = load(); list.unshift(item);
@@ -64,7 +64,7 @@
     endLiveSession();
     if (o && window.gzGo) window.gzGo(o); else show('home');
     render();
-    toast('Practice paused because you left the tab. Continue it any time from \u201CPaused\u201D in the sidebar.');
+    toast((auto === true ? 'Practice paused because you left the tab. ' : 'Practice paused. ') + 'Continue it any time from \u201CPaused\u201D in the sidebar.');
     flash(item.id);
   }
 
@@ -137,10 +137,11 @@
     var b = document.createElement('button'); b.type = 'button'; b.id = 'gxe-pause'; b.className = 'gxe-btn';
     b.title = 'Pause this practice set. Continue it later from the sidebar.';
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause';
-    b.addEventListener('click', pause);
+    b.addEventListener('click', function () { pause(); });
     ex.parentNode.insertBefore(b, ex); return true;
   }
   function sync() {
+    mountBtn();
     document.body.classList.toggle('gz-practicing', inSession() && isPractice());
   }
   var origRender = window.renderQuestion;
@@ -148,13 +149,17 @@
   setInterval(sync, 400);
   /* leaving this browser tab (or minimising the window) pauses a running practice set automatically */
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden && inSession() && isPractice() && questions && questions.length) pause();
+    if (document.hidden && inSession() && isPractice() && questions && questions.length) pause(true);
   });
 
   /* ---------------- styles ---------------- */
   var css = document.createElement('style');
   css.textContent =
     '#active-session-banner,#nav-resume,.resume-nav{display:none !important}' +
+    '#gxe-pause{display:none}' +
+    'body.gz-practicing #gxe-pause{display:inline-flex;border-color:rgba(96,165,250,.55);color:#cfe3ff;background:rgba(59,130,246,.12)}' +
+    'body.gz-practicing #gxe-pause:hover{background:rgba(59,130,246,.24)}' +
+    'body.gz-practicing #gxe-pause svg{width:14px;height:14px;margin-right:6px}' +
     '#gzpz-list{display:flex;flex-direction:column;gap:6px;margin:0 0 6px}' +
     '#gzpz-list[hidden],#gzpz-title[hidden]{display:none !important}' +
     '.gzpz-item{position:relative;display:flex;align-items:stretch;border:1px solid rgba(96,165,250,.32);background:rgba(59,130,246,.07);border-radius:12px;transition:border-color .2s,background .2s,box-shadow .4s}' +
