@@ -72,6 +72,14 @@
     '.gz-wk-bars span{font-size:11.5px;color:var(--muted)}',
     '.gz-wk-bars .now span{color:#93c5fd;font-weight:600}',
 
+    /* ---- generate button: never squeezed or clipped, whatever the zoom / window size ---- */
+    'html:root body .builder .launch{flex-wrap:wrap !important;align-items:center !important;gap:14px 18px !important}',
+    'html:root body .builder .launch>div{flex:1 1 280px;min-width:0}',
+    'html:root body .builder #start{flex:0 0 auto !important;width:auto !important;min-width:max-content;max-width:100%;white-space:nowrap !important;overflow:hidden !important;padding:14px 28px !important}',
+    'html:root body .builder #start::before{display:none !important;content:none !important}',
+    'html:root body .builder #start::after{flex:0 0 auto}',
+    '@media(max-width:700px){html:root body .builder .launch{flex-direction:column !important;align-items:stretch !important}html:root body .builder #start{width:100% !important;justify-content:center}}',
+
     /* ---- "Your practice set" rows ---- */
     'html:root body .gzw-row{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:6px 14px;text-align:left !important}',
     'html:root body .gzw-row .nm{text-align:left !important;min-width:0}',
