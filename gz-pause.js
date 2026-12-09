@@ -140,8 +140,24 @@
     b.addEventListener('click', function () { pause(); });
     ex.parentNode.insertBefore(b, ex); return true;
   }
+  /* "End practice" moves from the question-number strip into the header (where Exit was); Exit is hidden in practice sets.
+     The original button stays in place (hidden) and the header copy simply clicks it, so its behaviour is unchanged. */
+  function findEnd() {
+    var all = document.querySelectorAll('#session button, .session button, button');
+    for (var i = 0; i < all.length; i++) { if (all[i].id !== 'gxe-endproxy' && /^\s*end practice\s*$/i.test(all[i].textContent)) return all[i]; }
+    return null;
+  }
+  function mountEnd() {
+    var ex = $('gxe-exit'); if (!ex || !inSession() || !isPractice()) return;
+    var end = findEnd(); if (end) end.classList.add('gz-endhide');
+    if ($('gxe-endproxy')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'gxe-endproxy'; b.className = 'gxe-btn';
+    b.textContent = 'End practice'; b.title = 'End this practice set';
+    b.addEventListener('click', function () { var e = findEnd(); if (e) e.click(); });
+    ex.parentNode.insertBefore(b, ex);
+  }
   function sync() {
-    mountBtn();
+    mountBtn(); mountEnd();
     document.body.classList.toggle('gz-practicing', inSession() && isPractice());
   }
   var origRender = window.renderQuestion;
@@ -156,7 +172,10 @@
   var css = document.createElement('style');
   css.textContent =
     '#active-session-banner,#nav-resume,.resume-nav{display:none !important}' +
-    '#gxe-pause{display:none}' +
+    '#gxe-pause,#gxe-endproxy{display:none}' +
+    'body.gz-practicing #gxe-exit,body.gz-practicing .gz-endhide{display:none !important}' +
+    'body.gz-practicing #gxe-endproxy{display:inline-flex;align-items:center;border-color:rgba(96,165,250,.7);color:#fff;background:linear-gradient(135deg,#60a5fa,#3b82f6);font-weight:600}' +
+    'body.gz-practicing #gxe-endproxy:hover{filter:brightness(1.1)}' +
     'body.gz-practicing #gxe-pause{display:inline-flex;border-color:rgba(96,165,250,.55);color:#cfe3ff;background:rgba(59,130,246,.12)}' +
     'body.gz-practicing #gxe-pause:hover{background:rgba(59,130,246,.24)}' +
     'body.gz-practicing #gxe-pause svg{width:14px;height:14px;margin-right:6px}' +
