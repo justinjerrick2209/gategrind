@@ -64,7 +64,7 @@
     endLiveSession();
     if (o && window.gzGo) window.gzGo(o); else show('home');
     render();
-    toast('Practice paused. Continue it any time from \u201CPaused\u201D in the sidebar.');
+    toast('Practice paused. Continue it any time from the \u201CPaused\u201D menu at the top.');
     flash(item.id);
   }
 
@@ -135,7 +135,7 @@
   function mountBtn() {
     var ex = $('gxe-exit'); if (!ex || $('gxe-pause')) return !!$('gxe-pause');
     var b = document.createElement('button'); b.type = 'button'; b.id = 'gxe-pause'; b.className = 'gxe-btn';
-    b.title = 'Pause this practice set. Continue it later from the sidebar.';
+    b.title = 'Pause this practice set. Continue it later from the Paused menu at the top.';
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause';
     b.addEventListener('click', function () { pause(); });
     ex.parentNode.insertBefore(b, ex); return true;
