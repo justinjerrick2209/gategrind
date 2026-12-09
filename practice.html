@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%230b1220%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218.8%22 fill=%22none%22 stroke=%22%233b82f6%22 stroke-width=%222.4%22/%3E%3Cg stroke=%22%2360a5fa%22 stroke-opacity=%22.8%22 stroke-width=%221.8%22%3E%3Cpath d=%22M10 13L20 20M10 27L20 20M10 13L20 28M10 27L20 12M20 12L30 20M20 28L30 20%22/%3E%3C/g%3E%3Cg fill=%22%2360a5fa%22%3E%3Ccircle cx=%2210%22 cy=%2213%22 r=%223.4%22/%3E%3Ccircle cx=%2210%22 cy=%2227%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2228%22 r=%223.4%22/%3E%3C/g%3E%3Ccircle cx=%2230%22 cy=%2220%22 r=%224.2%22 fill=%22%23fff%22/%3E%3C/svg%3E">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#000000">
@@ -6386,10 +6388,56 @@
                 transform: rotate(var(--r))
             }
         }
+    
+        /* Gate Zone logo (same mark as the landing page) */
+        .brand .logo, .gate-brand .logo {
+            flex: none;
+            display: block;
+            filter: drop-shadow(0 4px 14px rgba(59, 130, 246, .5));
+            transition: transform .35s cubic-bezier(.3, 1.4, .5, 1)
+        }
+
+        .brand:hover .logo {
+            transform: rotate(-7deg) scale(1.07)
+        }
+
+        .gate-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+    
+        /* Gate Zone wordmark: cream "gate" + italic blue-gradient "zone" (same as landing page) */
+        html:root body .brand .wm,
+        html:root body .gate-brand .wm {
+            font: 500 23px/1 'Fraunces', Georgia, serif !important;
+            letter-spacing: -.025em !important;
+            color: #f1ece1 !important;
+            -webkit-text-fill-color: #f1ece1 !important;
+            white-space: nowrap;
+            text-shadow: none !important
+        }
+
+        html:root body .brand .wm em,
+        html:root body .gate-brand .wm em {
+            font-style: italic !important;
+            font-weight: 500 !important;
+            padding-right: 2px;
+            background: linear-gradient(120deg, #93c5fd, #3b82f6) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important
+        }
+
+        .brand {
+            white-space: nowrap
+        }
     </style>
 </head>
 
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gzg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gzg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="gz-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0b1220"/><circle cx="20" cy="20" r="19.2" fill="none" stroke="#3b82f6" stroke-width="1.6"/><g stroke="#60a5fa" stroke-opacity=".6" stroke-width="1.2"><path d="M10 12L20 15M10 12L20 25M10 20L20 15M10 20L20 25M10 28L20 15M10 28L20 25M20 15L30 20M20 25L30 20"/></g><g fill="#60a5fa"><circle cx="10" cy="12" r="2.6"/><circle cx="10" cy="20" r="2.6"/><circle cx="10" cy="28" r="2.6"/><circle cx="20" cy="15" r="2.6"/><circle cx="20" cy="25" r="2.6"/></g><circle cx="30" cy="20" r="3.2" fill="#fff"/></symbol></defs></svg>
     <div id="splash" aria-hidden="true">
         <div class="sp"><b>g</b><span>gate<i>zone</i></span></div>
         <div class="ld"></div>
@@ -6401,7 +6449,7 @@
     <canvas id="bg-anim" aria-hidden="true"></canvas>
     <div class="app">
         <aside class="sidebar">
-            <div class="brand"><span class="brand-mark">g</span>gate<span>zone</span></div>
+            <div class="brand"><svg class="logo" width="36" height="36" aria-hidden="true"><use href="#gz-logo"/></svg><div class="wm">gate <em>zone</em></div></div>
             <div class="side-title">STUDY</div>
             <div class="nav"><button id="nav-home" class="active">Practice studio</button><button id="nav-tests">Test studio</button><button
                     id="nav-library">Question library</button><button id="nav-saved">Saved questions</button><button
@@ -7044,7 +7092,7 @@
             const gate = gateNeeded();
             m.classList.toggle('gate', gate);
             let h = '<div class="modal-card">' + (gate ?
-                '<div class="gate-brand"><span class="brand-mark">g</span><b>gate<i>zone</i></b></div>' :
+                '<div class="gate-brand"><svg class="logo" width="40" height="40" aria-hidden="true"><use href="#gz-logo"/></svg><div class="wm">gate <em>zone</em></div></div>' :
                 '<button class="chat-x modal-x" onclick="acctClose()">Close</button>');
             if (gate && !window.__authReady) h +=
                 '<h3>Welcome back</h3><p class="gem-load">Checking your session…</p>';
