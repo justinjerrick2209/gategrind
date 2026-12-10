@@ -20,63 +20,63 @@
   css.id = 'gz-pf-css';
   css.textContent =
     /* 1. top bar in front of everything on the page (cards are z-index 30, library filter bar 60); solid enough that content never shows through */
-    ':root body header.topbar,:root.dark body header.topbar,:root:not(.dark) body header.topbar{position:sticky;top:0;z-index:62 !important;padding-right:72px !important;background:rgba(7,12,26,.9) !important}' +
+    ':root body header.topbar,:root.dark body header.topbar,:root:not(.dark) body header.topbar{position:sticky;top:0;z-index:62 !important;padding-right:72px !important;background:rgba(15,15,16,.9) !important}' +
     ':root:not(.dark) body header.topbar{background:rgba(244,248,255,.93) !important}' +
     /* sidebar + top bar share one fill and one edge line, so they read as a single frame */
-    ':root:root body aside.sidebar{background:rgba(7,12,26,.9) !important;box-shadow:inset -1px 0 0 rgba(59,130,246,.2) !important}' +
+    ':root:root body aside.sidebar{background:rgba(15,15,16,.9) !important;box-shadow:inset -1px 0 0 rgba(253,224,71,.2) !important}' +
     ':root:root:not(.dark) body aside.sidebar{background:rgba(244,248,255,.93) !important}' +
-    ':root:root body header.topbar{box-shadow:inset 0 -1px 0 rgba(59,130,246,.2) !important}' +
+    ':root:root body header.topbar{box-shadow:inset 0 -1px 0 rgba(253,224,71,.2) !important}' +
     /* 2. round profile icon, top-right corner */
     '.gz-hide{display:none !important}' +
     ':root body button.gz-pfab{position:fixed;top:8px;right:18px;z-index:66;width:42px;height:42px;min-width:0;padding:0;display:grid;place-items:center;cursor:pointer;overflow:visible;' +
-      'border:2px solid transparent;border-radius:15px 15px 15px 4px;font:800 17px "Bricolage Grotesque","IBM Plex Sans",sans-serif;color:#60a5fa;text-shadow:0 0 12px rgba(59,130,246,.6);' +
-      'background:linear-gradient(145deg,#0a1226,#070707) padding-box,linear-gradient(135deg,#93c5fd,#60a5fa 45%,#1d4ed8) border-box !important;' +
-      'box-shadow:0 0 0 1px rgba(0,0,0,.6),0 8px 22px -6px rgba(59,130,246,.55),inset 0 0 14px rgba(59,130,246,.18) !important;transition:box-shadow .2s,color .2s,border-radius .25s}' +
-    ':root body button.gz-pfab::after{content:"";position:absolute;right:-4px;bottom:-4px;width:11px;height:11px;border-radius:50%;background:#60a5fa;border:2px solid #050505;box-shadow:0 0 8px #60a5fa}' +
-    ':root body button.gz-pfab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(147,197,253,.3) 50%,transparent 65%);background-size:250% 100%;background-position:130% 0;transition:background-position .6s}' +
-    ':root body button.gz-pfab:hover{color:#fff;border-radius:15px 4px 15px 15px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 28px -4px rgba(59,130,246,.85),inset 0 0 16px rgba(59,130,246,.3) !important}' +
+      'border:2px solid transparent;border-radius:15px 15px 15px 4px;font:800 17px "Bricolage Grotesque","Poppins",sans-serif;color:#fde047;text-shadow:0 0 12px rgba(253,224,71,.6);' +
+      'background:linear-gradient(145deg,#161618,#070707) padding-box,linear-gradient(135deg,#fde047,#fde047 45%,#fde047) border-box !important;' +
+      'box-shadow:0 0 0 1px rgba(0,0,0,.6),0 8px 22px -6px rgba(253,224,71,.55),inset 0 0 14px rgba(253,224,71,.18) !important;transition:box-shadow .2s,color .2s,border-radius .25s}' +
+    ':root body button.gz-pfab::after{content:"";position:absolute;right:-4px;bottom:-4px;width:11px;height:11px;border-radius:50%;background:#fde047;border:2px solid #050505;box-shadow:0 0 8px #fde047}' +
+    ':root body button.gz-pfab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(253,224,71,.3) 50%,transparent 65%);background-size:250% 100%;background-position:130% 0;transition:background-position .6s}' +
+    ':root body button.gz-pfab:hover{color:#fff;border-radius:15px 4px 15px 15px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 28px -4px rgba(253,224,71,.85),inset 0 0 16px rgba(253,224,71,.3) !important}' +
     ':root body button.gz-pfab:hover::before{background-position:-30% 0}' +
-    ':root body button.gz-pfab.on{box-shadow:0 0 0 2px #60a5fa,0 0 22px rgba(59,130,246,.6),inset 0 0 14px rgba(59,130,246,.25) !important}' +
+    ':root body button.gz-pfab.on{box-shadow:0 0 0 2px #fde047,0 0 22px rgba(253,224,71,.6),inset 0 0 14px rgba(253,224,71,.25) !important}' +
     '@media(max-width:620px){:root body button.gz-pfab{right:10px}}' +
     /* 3. profile page: reserve space so swapping content never makes the page jump */
     '#progress-body{min-height:70vh}' +
     /* 4. guided builder */
     '.gzw{margin:16px 0 20px}' +
-    '.gzw h3{margin:0 0 4px;font:700 19px "Bricolage Grotesque","IBM Plex Sans",sans-serif;color:var(--ink)}' +
+    '.gzw h3{margin:0 0 4px;font:700 19px "Bricolage Grotesque","Poppins",sans-serif;color:var(--ink)}' +
     '.gzw .gzw-sub{margin:0 0 14px;color:var(--muted);font-size:14px}' +
     '.gzw-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}' +
-    '.gzw-step{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;border:1px solid rgba(59,130,246,.25);background:rgba(5,7,15,.4);color:var(--muted);font:600 12.5px "IBM Plex Sans",sans-serif}' +
-    '.gzw-step b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(59,130,246,.18);color:#93c5fd;font-size:11.5px}' +
-    '.gzw-step.on{color:#fff;border-color:#60a5fa;background:rgba(59,130,246,.24)}' +
-    '.gzw-step.done{color:#93c5fd}' +
+    '.gzw-step{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;border:1px solid rgba(253,224,71,.25);background:rgba(5,7,15,.4);color:var(--muted);font:600 12.5px "Poppins",sans-serif}' +
+    '.gzw-step b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(253,224,71,.18);color:#fde047;font-size:11.5px}' +
+    '.gzw-step.on{color:#fff;border-color:#fde047;background:rgba(253,224,71,.24)}' +
+    '.gzw-step.done{color:#fde047}' +
     '.gzw-topics{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}' +
-    '.gzw-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;border:1px solid rgba(59,130,246,.3);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:500 13.5px "IBM Plex Sans",sans-serif}' +
-    '.gzw-chip small{color:var(--muted);font:500 11.5px "IBM Plex Mono",monospace}' +
-    ':root body .gzw-chip.on{border-color:#60a5fa !important;color:#fff;background:rgba(59,130,246,.28) !important}' +
-    '.gzw-chip.on::before{content:"\\2713";color:#93c5fd;font-weight:700}' +
+    '.gzw-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;border:1px solid rgba(253,224,71,.3);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:500 13.5px "Poppins",sans-serif}' +
+    '.gzw-chip small{color:var(--muted);font:500 11.5px "DM Mono",monospace}' +
+    ':root body .gzw-chip.on{border-color:#fde047 !important;color:#fff;background:rgba(253,224,71,.28) !important}' +
+    '.gzw-chip.on::before{content:"\\2713";color:#fde047;font-weight:700}' +
     '.gzw-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}' +
     '.gzw-nav .gzw-hint{color:var(--muted);font-size:13px}' +
     '.gzw-mini{padding:8px 13px !important;font-size:13px !important}' +
     '.gzw-bigrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:10px 0 8px}' +
-    '.gzw-big{font:800 46px/1 "Bricolage Grotesque","IBM Plex Sans",sans-serif;color:#fff;min-width:2ch}' +
-    '.gzw-range{flex:1;min-width:200px;accent-color:#60a5fa;height:28px}' +
-    '.gzw-num{width:84px;padding:10px;border-radius:10px;border:1px solid rgba(59,130,246,.35);background:rgba(5,7,15,.55);color:var(--ink);text-align:center;font:600 16px "IBM Plex Mono",monospace}' +
+    '.gzw-big{font:800 46px/1 "Bricolage Grotesque","Poppins",sans-serif;color:#fff;min-width:2ch}' +
+    '.gzw-range{flex:1;min-width:200px;accent-color:#fde047;height:28px}' +
+    '.gzw-num{width:84px;padding:10px;border-radius:10px;border:1px solid rgba(253,224,71,.35);background:rgba(5,7,15,.55);color:var(--ink);text-align:center;font:600 16px "DM Mono",monospace}' +
     '.gzw-presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}' +
-    '.gzw-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;margin-bottom:10px;border-radius:14px;border:1px solid rgba(59,130,246,.25);background:rgba(5,7,15,.45)}' +
-    '.gzw-row .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(59,130,246,.18);color:#93c5fd}' +
+    '.gzw-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;margin-bottom:10px;border-radius:14px;border:1px solid rgba(253,224,71,.25);background:rgba(5,7,15,.45)}' +
+    '.gzw-row .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(253,224,71,.18);color:#fde047}' +
     '.gzw-row .nm{flex:1;min-width:170px}.gzw-row .nm strong{display:block;color:var(--ink);font-weight:600}.gzw-row .nm small{color:var(--muted);font-size:12.5px}' +
-    '.gzw-row .q{font:600 15px "IBM Plex Mono",monospace;color:#93c5fd;white-space:nowrap}' +
-    '.gzw-total{margin:12px 0 2px;color:var(--muted);font-size:14px}.gzw-total b{color:#fff;font:700 22px "Bricolage Grotesque","IBM Plex Sans",sans-serif;margin-right:4px}' +
+    '.gzw-row .q{font:600 15px "DM Mono",monospace;color:#fde047;white-space:nowrap}' +
+    '.gzw-total{margin:12px 0 2px;color:var(--muted);font-size:14px}.gzw-total b{color:#fff;font:700 22px "Bricolage Grotesque","Poppins",sans-serif;margin-right:4px}' +
     '#start:disabled{opacity:.45;cursor:not-allowed}' +
     '.builder-head .tag{display:none !important}' +
     /* exit test */
-    ':root body button.gzx-exit{color:#ff9a9a;background:rgba(255,107,107,.1) !important;border:1px solid rgba(255,107,107,.45) !important;border-radius:10px;padding:9px 14px;font:600 13.5px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}' +
+    ':root body button.gzx-exit{color:#ff9a9a;background:rgba(255,107,107,.1) !important;border:1px solid rgba(255,107,107,.45) !important;border-radius:10px;padding:9px 14px;font:600 13.5px "Poppins",system-ui,sans-serif;cursor:pointer}' +
     ':root body button.gzx-exit:hover{background:rgba(255,107,107,.2) !important}' +
     '.gzx-wrap{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px;background:rgba(3,6,14,.72)}' +
-    '.gzx{width:min(440px,100%);padding:26px;border-radius:18px;background:rgba(5,7,15,.98);border:1px solid rgba(59,130,246,.3);box-shadow:0 30px 90px rgba(0,0,0,.6);color:var(--ink,#eef4ff);font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif}' +
-    '.gzx h3{margin:0 0 8px;font:800 21px "Bricolage Grotesque","IBM Plex Sans",sans-serif;color:#fff}.gzx p{margin:0 0 6px;color:#c3d3f5}' +
+    '.gzx{width:min(440px,100%);padding:26px;border-radius:18px;background:rgba(5,7,15,.98);border:1px solid rgba(253,224,71,.3);box-shadow:0 30px 90px rgba(0,0,0,.6);color:var(--ink,#f5f2ea);font:400 15px/1.55 "Poppins",system-ui,sans-serif}' +
+    '.gzx h3{margin:0 0 8px;font:800 21px "Bricolage Grotesque","Poppins",sans-serif;color:#fff}.gzx p{margin:0 0 6px;color:#f5f2ea}' +
     '.gzx-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.gzx-row button{flex:1;min-width:130px}' +
-    ':root body button.gzx-go{color:#fff;background:linear-gradient(135deg,#ff6b6b,#d63a4a) !important;border:0 !important;border-radius:11px;padding:12px;font:600 14.5px "IBM Plex Sans",sans-serif;cursor:pointer}';
+    ':root body button.gzx-go{color:#fff;background:linear-gradient(135deg,#ff6b6b,#d63a4a) !important;border:0 !important;border-radius:11px;padding:12px;font:600 14.5px "Poppins",sans-serif;cursor:pointer}';
   document.head.appendChild(css);
 
   /* ------------------------------------------- 2. profile out of the sidebar */
@@ -179,8 +179,8 @@
       '.gz-reset button.gz-reset-btn:hover{background:rgba(255,107,107,.2)}' +
       '.gzr-box ul{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.6}' +
       '.gzr-box label.gzr-opt{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:14px;cursor:pointer}' +
-      '.gzr-box input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:#60a5fa}' +
-      '.gzr-box input.gzr-type{width:100%;box-sizing:border-box;margin:4px 0 16px;padding:11px 12px;border-radius:10px;border:1px solid rgba(59,130,246,.35);background:rgba(255,255,255,.05);color:inherit;font:500 15px \"IBM Plex Mono\",monospace;letter-spacing:.08em}' +
+      '.gzr-box input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:#fde047}' +
+      '.gzr-box input.gzr-type{width:100%;box-sizing:border-box;margin:4px 0 16px;padding:11px 12px;border-radius:10px;border:1px solid rgba(253,224,71,.35);background:rgba(255,255,255,.05);color:inherit;font:500 15px \"IBM Plex Mono\",monospace;letter-spacing:.08em}' +
       '.gzr-box .gzx-go[disabled]{opacity:.4;cursor:not-allowed}' +
       '.gzr-msg{margin:0 0 12px;color:#ff8a8a;font-size:13.5px}';
     document.head.appendChild(st);
@@ -222,7 +222,7 @@
       try { if (typeof renderSubjects === 'function') renderSubjects(); } catch (e) {}
       var t = document.createElement('div');
       t.textContent = 'All your profile data has been reset.';
-      t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100000;padding:12px 20px;border-radius:12px;background:#0b1a33;color:#fff;border:1px solid rgba(96,165,250,.5);box-shadow:0 12px 40px rgba(0,0,0,.5);font:500 14px \"IBM Plex Sans\",sans-serif';
+      t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100000;padding:12px 20px;border-radius:12px;background:#1c1c1f;color:#fff;border:1px solid rgba(253,224,71,.5);box-shadow:0 12px 40px rgba(0,0,0,.5);font:500 14px \"IBM Plex Sans\",sans-serif';
       document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
     }
 

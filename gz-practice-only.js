@@ -73,7 +73,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#gzp-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483001;max-width:min(520px,92vw);padding:12px 18px;border-radius:14px;border:1px solid rgba(96,165,250,.5);background:rgba(7,12,26,.96);color:#eef4ff;font:500 14px/1.45 "IBM Plex Sans",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}' +
+    '#gzp-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483001;max-width:min(520px,92vw);padding:12px 18px;border-radius:14px;border:1px solid rgba(253,224,71,.5);background:rgba(15,15,16,.96);color:#f5f2ea;font:500 14px/1.45 "Poppins",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}' +
     '#gzp-toast.out{opacity:0;transform:translate(-50%,10px)}' +
     '.answer-box .opt.right{border-color:#34d399 !important}' +
     '@media (prefers-reduced-motion:reduce){#gzp-toast{transition:none}}';

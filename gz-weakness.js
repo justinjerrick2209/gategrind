@@ -33,33 +33,33 @@
   /* ---------- styles (same blue glass look as pyq.js) ---------- */
   var css = document.createElement('style');
   css.textContent =
-    '.gzw{margin:0 0 18px;padding:18px 20px;border-radius:18px;border:1px solid rgba(59,130,246,.35);background:rgba(5,7,15,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink,#eef4ff);font:400 14.5px/1.5 "IBM Plex Sans",system-ui,sans-serif}' +
+    '.gzw{margin:0 0 18px;padding:18px 20px;border-radius:18px;border:1px solid rgba(253,224,71,.35);background:rgba(5,7,15,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink,#f5f2ea);font:400 14.5px/1.5 "Poppins",system-ui,sans-serif}' +
     '.gzw-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}' +
-    '.gzw-h h3{margin:0;font:700 18px "Bricolage Grotesque","IBM Plex Sans",sans-serif;color:inherit}' +
-    '.gzw-tag{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5;border:1px solid rgba(248,113,113,.45);border-radius:999px;padding:3px 9px}' +
+    '.gzw-h h3{margin:0;font:700 18px "Bricolage Grotesque","Poppins",sans-serif;color:inherit}' +
+    '.gzw-tag{font:600 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5;border:1px solid rgba(248,113,113,.45);border-radius:999px;padding:3px 9px}' +
     '.gzw-sp{flex:1}' +
-    '.gzw-sub{color:var(--muted,#9fb0d0);margin:0 0 12px;font-size:13.5px}' +
+    '.gzw-sub{color:var(--muted,#a19e96);margin:0 0 12px;font-size:13.5px}' +
     '.gzw-list{display:grid;gap:10px;margin:0 0 14px}' +
-    '.gzw-row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(59,130,246,.18)}' +
-    '.gzw-t{font-weight:600}.gzw-s{color:var(--muted,#9fb0d0);font-size:12.5px}' +
-    '.gzw-acc{font:600 15px "IBM Plex Mono",monospace;color:#fca5a5;text-align:right}' +
+    '.gzw-row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(253,224,71,.18)}' +
+    '.gzw-t{font-weight:600}.gzw-s{color:var(--muted,#a19e96);font-size:12.5px}' +
+    '.gzw-acc{font:600 15px "DM Mono",monospace;color:#fca5a5;text-align:right}' +
     '.gzw-bar{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}' +
     '.gzw-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f87171,#fbbf24)}' +
-    '.gzw-meta{grid-column:1/-1;color:var(--muted,#9fb0d0);font-size:12.5px}' +
-    '.gzw-btn{padding:11px 18px;border-radius:12px;border:1px solid rgba(147,197,253,.45);background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font:600 14.5px "IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:0 10px 26px -12px rgba(37,99,235,.8)}' +
+    '.gzw-meta{grid-column:1/-1;color:var(--muted,#a19e96);font-size:12.5px}' +
+    '.gzw-btn{padding:11px 18px;border-radius:12px;border:1px solid rgba(253,224,71,.45);background:linear-gradient(135deg,#fde047,#fde047);color:#fff;font:600 14.5px "Poppins",sans-serif;cursor:pointer;box-shadow:0 10px 26px -12px rgba(253,224,71,.8)}' +
     '.gzw-btn:disabled{opacity:.4;cursor:not-allowed}' +
-    '.gzw-ghost{padding:9px 14px;border-radius:10px;border:1px solid rgba(59,130,246,.35);background:rgba(255,255,255,.04);color:inherit;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}' +
+    '.gzw-ghost{padding:9px 14px;border-radius:10px;border:1px solid rgba(253,224,71,.35);background:rgba(255,255,255,.04);color:inherit;font:500 13px "Poppins",sans-serif;cursor:pointer}' +
     '.gzw-good{color:#6be0a0}' +
     '.gzw-wrap{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;background:rgba(3,6,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:16px}' +
-    '.gzw-card{width:min(520px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:20px;background:rgba(5,7,15,.96);border:1px solid rgba(59,130,246,.35);box-shadow:0 30px 90px rgba(0,0,0,.6);color:#eef4ff;font:400 14.5px/1.5 "IBM Plex Sans",system-ui,sans-serif}' +
-    '.gzw-card h3{margin:0 0 4px;font:800 21px "Bricolage Grotesque","IBM Plex Sans",sans-serif}' +
-    '.gzw-lbl{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#9fb0d0;margin:16px 0 8px}' +
+    '.gzw-card{width:min(520px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:20px;background:rgba(5,7,15,.96);border:1px solid rgba(253,224,71,.35);box-shadow:0 30px 90px rgba(0,0,0,.6);color:#f5f2ea;font:400 14.5px/1.5 "Poppins",system-ui,sans-serif}' +
+    '.gzw-card h3{margin:0 0 4px;font:800 21px "Bricolage Grotesque","Poppins",sans-serif}' +
+    '.gzw-lbl{font:600 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#a19e96;margin:16px 0 8px}' +
     '.gzw-opt{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px;cursor:pointer}' +
-    '.gzw-opt:hover{background:rgba(147,197,253,.12)}.gzw-opt input{accent-color:#60a5fa;width:16px;height:16px}' +
-    '.gzw-opt span{flex:1}.gzw-opt small{color:#9fb0d0;font:500 12px "IBM Plex Mono",monospace}' +
+    '.gzw-opt:hover{background:rgba(253,224,71,.12)}.gzw-opt input{accent-color:#fde047;width:16px;height:16px}' +
+    '.gzw-opt span{flex:1}.gzw-opt small{color:#a19e96;font:500 12px "DM Mono",monospace}' +
     '.gzw-chips{display:flex;flex-wrap:wrap;gap:6px}' +
-    '.gzw-chip{padding:8px 14px;border-radius:10px;border:1px solid rgba(59,130,246,.3);background:rgba(255,255,255,.05);color:#eef4ff;cursor:pointer;font:500 13px "IBM Plex Sans",sans-serif}' +
-    '.gzw-chip.on{border-color:#60a5fa;background:rgba(59,130,246,.3)}' +
+    '.gzw-chip{padding:8px 14px;border-radius:10px;border:1px solid rgba(253,224,71,.3);background:rgba(255,255,255,.05);color:#f5f2ea;cursor:pointer;font:500 13px "Poppins",sans-serif}' +
+    '.gzw-chip.on{border-color:#fde047;background:rgba(253,224,71,.3)}' +
     '.gzw-foot{display:flex;gap:10px;margin-top:18px}.gzw-foot .gzw-btn{flex:1}' +
     '.gzw-note{color:#fca5a5;font-size:13px;margin-top:10px}';
   document.head.appendChild(css);

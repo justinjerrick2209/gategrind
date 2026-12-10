@@ -6,7 +6,7 @@ addEventListener('load', function () {
   var esc = GZ.esc, cur = 0, pg = 0, shown = 15, info = null, sets = [], sel = {}, cnt = 5;
 
   var page = document.createElement('section'); page.id = 'grind'; page.className = 'page hide';
-  page.innerHTML = '<h1>Grind</h1><p class="gr-sub">Only the questions you tagged. Tag a question while practising and it lands here; untag it and it leaves.</p><div id="gr-main"></div>';
+  page.innerHTML = '<div class="eyebrow">FIX YOUR WEAK SPOTS &nbsp;·&nbsp; GATE DA</div><h1>Grind</h1><p class="gr-sub">Only the questions you tagged. Tag a question while practising and it lands here; untag it and it leaves.</p><div id="gr-main"></div>';
   home.parentNode.appendChild(page);
   var slot = $('gz-home-slot') || document.createElement('div'); slot.id = 'gz-home-slot'; page.appendChild(slot);
   var nav = document.createElement('button'); nav.id = 'nav-grind'; nav.textContent = 'Grind';
@@ -131,20 +131,20 @@ addEventListener('load', function () {
     '#nav-grind{--ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M13 2 4 14h7l-1 8 9-12h-7z%27/%3E%3C/svg%3E")}',
     '#gz-home-slot{display:none !important}.gr-go button:disabled{opacity:.4}',
     '#home section.gzw,#review section.gzw{display:none !important}',
-    '#grind{color:var(--ink)}#grind h1{font:700 40px "Fraunces",Georgia,serif;margin:0 0 4px}#grind h2{font-size:19px;margin:30px 0 12px}',
+    '#grind{color:var(--ink)}#grind h1{font:700 40px "Poppins",Georgia,serif;margin:0 0 4px}#grind h2{font-size:19px;margin:30px 0 12px}',
     '.gr-sub,.gr-detail p{color:var(--muted);margin:0 0 18px}',
     'html:root body[data-gz-page="grind"] .content{max-width:none !important}html:root body #grind{width:100%;max-width:none !important}',
     '.gr-stats,.gr-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}',
-    '.gr-stats div{padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(37,99,235,.1)}.gr-stats b{display:block;font:700 30px "Fraunces",Georgia,serif}.gr-stats span,.gr-list span,.gr-detail small{display:block;color:var(--muted);font-size:13px}',
-    '.gr-list button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.gr-list button[aria-pressed=true]{border-color:#60a5fa;background:rgba(37,99,235,.25)}',
+    '.gr-stats div{padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(253,224,71,.1)}.gr-stats b{display:block;font:700 30px "Poppins",Georgia,serif}.gr-stats span,.gr-list span,.gr-detail small{display:block;color:var(--muted);font-size:13px}',
+    '.gr-list button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.gr-list button[aria-pressed=true]{border-color:#fde047;background:rgba(253,224,71,.25)}',
     '.gr-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px}.gr-side{display:flex;flex-direction:column;gap:14px}.gr-side>:last-child{flex:1}',
     '.gr-detail{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(127,127,127,.07)}.gr-detail h3,.gr-detail h4{margin:0 0 10px}',
     '.gr-detail table{width:100%;border-collapse:collapse}.gr-detail th,.gr-detail td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}.gr-detail th:first-child,.gr-detail td:first-child{text-align:left}',
-    '.gr-bar{margin-bottom:10px}.gr-bar p{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;color:var(--ink);font-size:13.5px}.gr-bar em{font-style:normal}.gr-bar i{display:block;height:6px;border-radius:4px;background:#60a5fa}',
-    '.gr-detail th.gr-ck,.gr-detail td.gr-ck{width:34px;text-align:center}.gr-ck input{width:17px;height:17px;cursor:pointer;accent-color:#2563eb}',
+    '.gr-bar{margin-bottom:10px}.gr-bar p{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;color:var(--ink);font-size:13.5px}.gr-bar em{font-style:normal}.gr-bar i{display:block;height:6px;border-radius:4px;background:#fde047}',
+    '.gr-detail th.gr-ck,.gr-detail td.gr-ck{width:34px;text-align:center}.gr-ck input{width:17px;height:17px;cursor:pointer;accent-color:#fde047}',
     '.gr-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}.gr-go .gz-btn{flex:1 0 100%}',
     '.gr-qs{margin-top:14px}.gr-q{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start}.gr-q:first-of-type{border-top:0}',
-    '.gr-qm{grid-column:1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;font-size:13px;color:var(--muted)}.gr-qm em{font-style:normal;padding:2px 10px;border-radius:99px;border:1px solid rgba(96,165,250,.45);color:var(--ink);font-size:12px}',
+    '.gr-qm{grid-column:1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;font-size:13px;color:var(--muted)}.gr-qm em{font-style:normal;padding:2px 10px;border-radius:99px;border:1px solid rgba(253,224,71,.45);color:var(--ink);font-size:12px}',
     '.gr-q p{grid-column:1;margin:0;color:var(--ink);font-size:14px;line-height:1.5}.gr-q button{grid-column:2;grid-row:1/span 2;align-self:center}',
     '@media(max-width:900px){.gr-grid{grid-template-columns:1fr}}',
     /* studio: full-width builder, side cards in a row below it, tidy set rows */
@@ -188,7 +188,7 @@ addEventListener('load', function () {
   place();
   var css = document.createElement('style');
   css.textContent =
-    '#gz-fullbtn{display:none;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 14px "IBM Plex Sans",sans-serif;white-space:nowrap}' +
+    '#gz-fullbtn{display:none;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 14px "Poppins",sans-serif;white-space:nowrap}' +
     'body.in-session #gz-fullbtn{display:inline-block}' +
     /* no profile button while practising or testing */
     'html:root body.in-session button.gz-pfab{display:none !important}html:root body.in-session #gxe-head{padding-right:18px}' +

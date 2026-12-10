@@ -26,20 +26,20 @@
   /* ---------- styles ---------- */
   var st = document.createElement('style');
   st.textContent =
-    'html body button.gzm-chip.on{background:#2563eb !important;border-color:#93c5fd !important;color:#fff !important}button.gzm-chip.on::before{content:"\\2713  "}' +
+    'html body button.gzm-chip.on{background:#fde047 !important;border-color:#fde047 !important;color:#fff !important}button.gzm-chip.on::before{content:"\\2713  "}' +
     '.gzm-tags{max-width:100%;min-width:0}.gzm-l{flex:1 0 100%}' +
-    '.gzm-sum{margin:0 0 18px;padding:16px 18px;border:1px solid rgba(96,165,250,.35);border-radius:16px;color:var(--ink,#fff)}.gzm-sum h3{margin:0 0 8px}.gzm-sum p{margin:0 0 6px}' +
+    '.gzm-sum{margin:0 0 18px;padding:16px 18px;border:1px solid rgba(253,224,71,.35);border-radius:16px;color:var(--ink,#fff)}.gzm-sum h3{margin:0 0 8px}.gzm-sum p{margin:0 0 6px}' +
     'html body .gxe-right{overflow-y:auto !important;box-sizing:border-box}' +
     '.gzm-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}' +
-    '.gzm-l{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9fb4e0);margin-right:4px}' +
-    '.gzm-chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(96,165,250,.4);background:rgba(127,127,127,.08);color:var(--ink,#fff);cursor:pointer;font:500 12.5px "IBM Plex Sans",system-ui,sans-serif;transition:background .15s,border-color .15s}' +
-    '.gzm-chip:hover{border-color:#60a5fa}.gzm-chip.on{background:rgba(37,99,235,.35);border-color:#60a5fa;font-weight:600}' +
+    '.gzm-l{font:600 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a19e96);margin-right:4px}' +
+    '.gzm-chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(253,224,71,.4);background:rgba(127,127,127,.08);color:var(--ink,#fff);cursor:pointer;font:500 12.5px "Poppins",system-ui,sans-serif;transition:background .15s,border-color .15s}' +
+    '.gzm-chip:hover{border-color:#fde047}.gzm-chip.on{background:rgba(253,224,71,.35);border-color:#fde047;font-weight:600}' +
     '.gzm-card .gzm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:10px}' +
-    '.gzm-card h4{margin:0 0 8px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9fb4e0)}' +
+    '.gzm-card h4{margin:0 0 8px;font:600 12px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a19e96)}' +
     '.gzm-row{margin:0 0 11px}.gzm-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink,#fff)}' +
-    '.gzm-top small{color:var(--muted,#9fb4e0);white-space:nowrap}' +
-    '.gzm-bar{height:6px;margin-top:5px;border-radius:4px;background:rgba(127,127,127,.22);overflow:hidden}.gzm-bar i{display:block;height:100%;border-radius:4px;background:#60a5fa}' +
-    '.gzm-note{font-size:12.5px;color:var(--muted,#9fb4e0);margin:10px 0 0}' +
+    '.gzm-top small{color:var(--muted,#a19e96);white-space:nowrap}' +
+    '.gzm-bar{height:6px;margin-top:5px;border-radius:4px;background:rgba(127,127,127,.22);overflow:hidden}.gzm-bar i{display:block;height:100%;border-radius:4px;background:#fde047}' +
+    '.gzm-note{font-size:12.5px;color:var(--muted,#a19e96);margin:10px 0 0}' +
     '@media (prefers-reduced-motion:reduce){.gzm-chip{transition:none}}' +
     '@media (max-width:420px){.gzm-chip{padding:7px 9px;font-size:12px}}';
   document.head.appendChild(st);
@@ -96,7 +96,7 @@
     });
     var keys = Object.keys(groups); if (!keys.length) return;
     var c = document.createElement('section'); c.className = 'gzm-sum';
-    c.innerHTML = '<h3>Wrong and skipped, by tag</h3>' + keys.map(function (k) { return '<p><b>' + esc(k) + ':</b> ' + groups[k].join(', ') + '</p>'; }).join('') +
+    c.innerHTML = '<h3>Wrong and skipped, by tag</h3>' + keys.map(function (k) { return '<details style="margin:0 0 8px"><summary style="cursor:pointer"><b>' + esc(k) + '</b> (' + groups[k].length + ')</summary><p>' + groups[k].join(', ') + '</p></details>'; }).join('') +
       '<button type="button" class="gzm-chip" onclick="document.getElementById(\'nav-grind\').click()">Practise these in Grind</button>';
     list.insertBefore(c, list.firstChild);
   }

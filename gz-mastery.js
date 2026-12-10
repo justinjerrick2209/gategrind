@@ -50,11 +50,11 @@
       return '<div class="gzms-sub"><h4>' + esc(s.name) + '<small>' + (n ? Math.round(100 * ok / n) + '% · ' + n + ' attempts' : 'not started') + '</small></h4><div class="gzms-grid">' +
         s.order.map(function (k) {
           var t = s.topics[k], i = cells.push(t) - 1;
-          return '<button type="button" class="gzms-cell' + (t.n ? '' : ' none') + '" data-gzms="' + i + '" style="' + style(t) + '" title="' + esc(tip(t)) + '" aria-label="' + esc(tip(t) + '. Start a practice set') + '"><span>' + esc(t.topic) + '</span><small>' + (t.n ? Math.round(100 * t.ok / t.n) + '% · ' + t.n : '–') + '</small></button>';
+          return '<button type="button" class="gzms-cell' + (t.n ? '' : ' none') + '" data-gzms="' + i + '" style="' + style(t) + '" title="' + esc(tip(t)) + '" aria-label="' + esc(tip(t) + '. Start a practice set') + '"><span>' + esc(t.topic) + '</span><small>' + (t.n ? Math.round(100 * t.ok / t.n) + '% · ' + t.n : t.total + ' questions') + '</small></button>';
         }).join('') + '</div></div>';
     }).join('');
     var c = document.createElement('div'); c.className = 'pg-card gzms-card';
-    c.innerHTML = '<h3>Topic mastery</h3><p>Colour shows accuracy, fading shows how long since you practised, grey means not practised. Tap a topic to start a set.</p>' + body;
+    c.innerHTML = '<h3>Topic mastery</h3><p>Colour shows accuracy, fading shows how long since you practised, a plain tile means not practised yet. Tap a topic to start a set.</p>' + body;
     return c;
   }
   function ensure() {
@@ -80,12 +80,12 @@
 
   var st = document.createElement('style');
   st.textContent =
-    '.gzms-card h3{margin:0 0 4px}.gzms-card>p{margin:0 0 12px;color:var(--muted,#9fb4e0);font-size:13px}' +
-    '.gzms-sub{margin:0 0 14px}.gzms-sub h4{margin:0 0 8px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9fb4e0);display:flex;justify-content:space-between;gap:10px}.gzms-sub h4 small{font-weight:500;text-transform:none;letter-spacing:0}' +
+    '.gzms-card h3{margin:0 0 4px}.gzms-card>p{margin:0 0 12px;color:var(--muted,#a19e96);font-size:13px}' +
+    '.gzms-sub{margin:0 0 14px}.gzms-sub h4{margin:0 0 8px;font:600 12px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a19e96);display:flex;justify-content:space-between;gap:10px}.gzms-sub h4 small{font-weight:500;text-transform:none;letter-spacing:0}' +
     '.gzms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}' +
-    '.gzms-cell{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.35);color:var(--ink,#fff);cursor:pointer;font:500 12.5px/1.25 "IBM Plex Sans",system-ui,sans-serif;min-height:52px}' +
-    '.gzms-cell.none{background:rgba(127,127,127,.15)}.gzms-cell small{font:500 11px "IBM Plex Mono",monospace;color:var(--ink,#fff);opacity:.8}' +
-    '.gzms-cell:hover{outline:2px solid #60a5fa}.gzms-cell:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}' +
+    '.gzms-cell{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.35);color:var(--ink,#fff);cursor:pointer;font:500 12.5px/1.25 "Poppins",system-ui,sans-serif;min-height:52px}' +
+    '.gzms-cell.none{background:rgba(127,127,127,.15)}.gzms-cell small{font:500 11px "DM Mono",monospace;color:var(--ink,#fff);opacity:.8}' +
+    '.gzms-cell:hover{outline:2px solid #fde047}.gzms-cell:focus-visible{outline:2px solid #fde047;outline-offset:2px}' +
     '@media (max-width:420px){.gzms-grid{grid-template-columns:repeat(2,1fr)}}';
   document.head.appendChild(st);
 

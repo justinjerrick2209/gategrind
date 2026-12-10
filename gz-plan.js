@@ -66,7 +66,7 @@
   document.addEventListener('gz-weak-cleared', refresh);
 
   var st = document.createElement('style');
-  st.textContent = '.gzp-bar{height:8px;border-radius:5px;background:rgba(127,127,127,.25);overflow:hidden}.gzp-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2563eb,#60a5fa)}';
+  st.textContent = '.gzp-bar{height:8px;border-radius:5px;background:rgba(127,127,127,.25);overflow:hidden}.gzp-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#fde047,#fde047)}';
   document.head.appendChild(st);
   refresh();
 })();

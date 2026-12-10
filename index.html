@@ -3,655 +3,1323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gate Zone · GATE DA Practice Studio</title>
-<meta name="description" content="Gate Zone is a focused practice studio for GATE Data Science &amp; AI: 1,400+ questions, GATE 2024–26 past papers, full mock tests, hints and explanations.">
-<meta name="theme-color" content="#0b0b0b">
-<meta property="og:title" content="Gate Zone · GATE DA Practice Studio">
+<title>Gate Zone · GATE DA 2027 Practice Studio</title>
+<meta name="description" content="Gate Zone is a focused practice studio for GATE Data Science &amp; AI: 1,415+ questions, GATE 2024–26 past papers, full mock tests, hints and explanations.">
+<meta name="theme-color" content="#070709">
+<meta property="og:title" content="Gate Zone · GATE DA 2027 Practice Studio">
 <meta property="og:description" content="Equal-split practice sets, past papers, mock tests and explanations for GATE Data Science &amp; AI.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%230b1220%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218.8%22 fill=%22none%22 stroke=%22%233b82f6%22 stroke-width=%222.4%22/%3E%3Cg stroke=%22%2360a5fa%22 stroke-opacity=%22.8%22 stroke-width=%221.8%22%3E%3Cpath d=%22M10 13L20 20M10 27L20 20M10 13L20 28M10 27L20 12M20 12L30 20M20 28L30 20%22/%3E%3C/g%3E%3Cg fill=%22%2360a5fa%22%3E%3Ccircle cx=%2210%22 cy=%2213%22 r=%223.4%22/%3E%3Ccircle cx=%2210%22 cy=%2227%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%223.4%22/%3E%3Ccircle cx=%2220%22 cy=%2228%22 r=%223.4%22/%3E%3C/g%3E%3Ccircle cx=%2230%22 cy=%2220%22 r=%224.2%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2037%2037%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2234%22%20height%3D%2234%22%20fill%3D%22%23F5F2EA%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%23F5F2EA%22%20stroke-width%3D%222%22/%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M19.3%2014.85Q18.99%2014.35%2018.46%2014.07Q17.93%2013.8%2017.21%2013.8Q15.88%2013.8%2015.11%2014.67Q14.35%2015.53%2014.35%2016.99Q14.35%2018.63%2015.16%2019.48Q15.98%2020.34%2017.55%2020.34Q19.4%2020.34%2020.2%2018.66H16.65V16.13H23.24V19.55Q22.82%2020.55%2022.02%2021.44Q21.22%2022.32%2020%2022.89Q18.77%2023.45%2017.21%2023.45Q15.3%2023.45%2013.83%2022.63Q12.37%2021.82%2011.56%2020.35Q10.76%2018.88%2010.76%2016.99Q10.76%2015.12%2011.56%2013.65Q12.37%2012.19%2013.82%2011.37Q15.28%2010.55%2017.19%2010.55Q19.58%2010.55%2021.15%2011.7Q22.71%2012.85%2023.09%2014.85Z%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--pen:#60a5fa;--bg:#0b0b0b;--pn:#121212;--ink:#f1ece1;--mut:#a09f9a;--line:rgba(241,236,225,.14);--grid:rgba(241,236,225,.045);--ac:#60a5fa;--mint:#93c5fd;--bad:#ff9a85;
---serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
-#bg,.warp,.vig{display:none}
+:root{
+  --bg-black:#000000;
+  --bg-charcoal:#060608;
+  --bg-card:#0B0B0F;
+  --bg-card-2:#121218;
+  --ink:#F5F2EA;
+  --ink-dim:#B8B5AD;
+  --ink-soft:#8B8880;
+  --ink-dark:#111111;
+  --border:#F5F2EA;
+  --border-dim:rgba(245,242,234,.20);
+  --yellow:#FDE047;
+  --yellow-2:#FFE14D;
+  --pink:#F9A8D4;
+  --sky:#7DD3FC;
+  --lilac:#C4B5FD;
+  --lime:#BEF264;
+  --orange:#FDBA74;
+  --purple:#8B5CF6;
+  --purple-deep:#6B4BFF;
+  --red:#E5372C;
+  --green:#16A34A;
+  --bad:#FF7B72;
+  --ok:#4ADE80;
+  --font-display:'Poppins',ui-sans-serif,system-ui,sans-serif;
+  --font-body:'Poppins',ui-sans-serif,system-ui,sans-serif;
+  --font-nav:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --font-mono:'DM Mono',ui-monospace,Menlo,monospace;
+  --section-pad:92px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  background:var(--bg-black);
+  color:var(--ink);
+  font:400 16px/1.55 var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 [hidden]{display:none!important}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-::selection{background:var(--ac);color:#140a06}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--yellow);color:var(--ink-dark)}
 
-/* top bar */
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 40px;background:rgba(12,14,19,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font:500 22px var(--serif);letter-spacing:-.02em}
-.brand i{display:grid;place-items:center;width:30px;height:30px;background:var(--ac);color:#140a06;font:italic 600 20px var(--serif);border-radius:3px}
-.brand b{font-weight:500;font-style:italic;color:var(--ac)}
-.pill{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.skip{position:fixed;left:14px;top:-80px;z-index:200;background:var(--yellow);color:var(--ink-dark);border:3px solid var(--border);padding:10px 18px;font:700 13px var(--font-body);box-shadow:4px 4px 0 var(--border);transition:top .18s}
+.skip:focus{top:14px}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14.5px var(--sans);padding:13px 22px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
-.btn.p{background:var(--ac);color:#140a06}
-.btn.p:hover{transform:translateY(-1px);box-shadow:0 10px 26px -12px var(--ac)}
-.btn.g{background:transparent;color:var(--ink);border-color:rgba(241,236,225,.3)}
-.btn.g:hover{border-color:var(--ac);color:var(--ac)}
-.btn.sm{padding:8px 14px;font-size:13px}
-.btn:disabled{opacity:.5;cursor:wait}
-.go{width:100%;margin-top:12px}
-.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.container{max-width:1280px;margin:0 auto;padding:0 max(32px,24px)}
+.band{position:relative;border-bottom:3px solid var(--border)}
+.band-black{background:var(--bg-black)}
+.band-charcoal{background:var(--bg-charcoal)}
+.section{padding:var(--section-pad) 0}
 
-/* layout */
-.wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;max-width:1280px;margin:0 auto;padding:0 40px}
-main{counter-reset:s;min-width:0}
-section{padding-top:112px}
-.hero{padding-top:150px}
-.auth{position:sticky;top:92px;align-self:start;padding:0 0 24px;z-index:2}
-.auth .card{max-height:calc(100vh - 116px);overflow-y:auto;scrollbar-width:none}.auth .card::-webkit-scrollbar{display:none}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+/* highlighter em */
+em.hl,.hl-box{
+  display:inline-block;
+  font-style:normal;
+  font-weight:700;
+  background:var(--yellow);
+  color:var(--ink-dark);
+  padding:0 .16em;
+  line-height:1.08;
+  box-shadow:4px 4px 0 var(--border);
+}
+.tag-mono{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:500 12px/1 var(--font-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:6px 11px;
+  background:var(--ink-dark);
+  color:var(--yellow);
+  border:2px solid var(--border);
+}
+.tag-mono.light{background:var(--yellow);color:var(--ink-dark);border-color:var(--ink-dark)}
+
+/* Neo-Brutalist Buttons */
+.btn-nb{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 22px;
+  font:700 15px/1.2 var(--font-body);
+  border:3px solid var(--border);
+  border-radius:0;
+  cursor:pointer;
+  background:var(--bg-card);
+  color:var(--ink);
+  box-shadow:4px 4px 0 var(--border);
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease;
+  white-space:nowrap;
+}
+.btn-nb:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--border)}
+.btn-nb:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--border)}
+.btn-nb:disabled{opacity:.45;cursor:not-allowed}
+.btn-nb.primary{background:var(--yellow);color:var(--ink-dark);border-color:var(--border);box-shadow:4px 4px 0 var(--border)}
+.btn-nb.primary:hover:not(:disabled){background:#FEF08A;box-shadow:6px 6px 0 var(--border)}
+.btn-nb.dark{background:var(--ink-dark);color:var(--yellow);border-color:var(--ink-dark);box-shadow:4px 4px 0 var(--yellow)}
+.btn-nb.dark-ink{background:var(--ink-dark);color:var(--yellow);border-color:var(--ink-dark);box-shadow:4px 4px 0 #111}
+.btn-nb.dark-ink:hover:not(:disabled){background:#222;box-shadow:6px 6px 0 #111}
+.btn-nb.white-ink{background:#fff;color:var(--ink-dark);border-color:var(--ink-dark);box-shadow:4px 4px 0 #111}
+.btn-nb.white-ink:hover:not(:disabled){box-shadow:6px 6px 0 #111}
+.btn-nb.sm{padding:9px 15px;font-size:13.5px;border-width:2.5px;box-shadow:3px 3px 0 var(--border)}
+.btn-nb.sm:hover:not(:disabled){box-shadow:5px 5px 0 var(--border)}
+.btn-nb .arr{display:inline-block;transition:transform .15s ease}
+.btn-nb:hover .arr{transform:translateX(3px)}
+
+/* ===== Hybrid Glassmorphic Dark Navbar ===== */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:66px;
+  z-index:50;
+  background:rgba(4,4,6,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+body.nav-autohidden .nav{transform:translateY(-100%)}
+.nav-inner{
+  max-width:1280px;height:100%;margin:0 auto;padding:0 max(32px,24px);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{
+  position:relative;
+  display:inline-flex;align-items:center;gap:10px;flex:none;
+  font:700 21px/1 var(--font-display);letter-spacing:-.03em;color:#fff;
+}
+.brand-mark{
+  width:34px;height:34px;display:grid;place-items:center;
+  background:var(--yellow);color:#111;border:2px solid var(--border);
+  box-shadow:3px 3px 0 var(--border);font:800 18px var(--font-display);
+  transition:transform .2s;
+}
+.brand:hover .brand-mark{transform:rotate(-5deg) scale(1.05)}
+.brand .wm b{color:var(--yellow);font-weight:700}
+.brand-home{
+  position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%) translateY(-4px);
+  padding:4px 9px;background:#111;color:var(--yellow);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;font:600 10px/1 var(--font-nav);letter-spacing:.08em;
+  opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;
+}
+.brand:hover .brand-home{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.nav-links{
+  position:relative;
+  display:flex;align-items:center;gap:4px;
+  padding:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+.nav-pill{
+  position:absolute;top:4px;bottom:4px;left:4px;width:0;
+  border-radius:999px;
+  background:linear-gradient(120deg,rgba(253,224,71,.22),rgba(125,211,252,.18));
+  border:1px solid rgba(253,224,71,.35);
+  pointer-events:none;opacity:0;
+  transition:transform .26s cubic-bezier(.4,0,.2,1),width .26s cubic-bezier(.4,0,.2,1),opacity .18s;
+}
+.nav-item{position:relative}
+.nav-link{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:9px 14px;border-radius:999px;
+  font:600 12.5px/1 var(--font-nav);letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(245,242,234,.78);transition:color .15s;white-space:nowrap;
+}
+.nav-link:hover,.nav-link.on{color:#FFFFFF}
+.nav-link.on{color:var(--yellow)}
+.nav-caret{font-size:9px;opacity:.7;transition:transform .18s}
+.nav-item:hover .nav-caret{transform:rotate(180deg)}
+
+/* Glass Dropdown */
+.nav-dd{
+  position:absolute;top:calc(100% + 10px);left:0;min-width:236px;
+  padding:8px;border-radius:14px;
+  background:rgba(16,16,22,.96);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 22px 50px rgba(0,0,0,.75);
+  opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .18s,transform .18s,visibility .18s;
+}
+.nav-item:hover .nav-dd,.nav-item:focus-within .nav-dd{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dd a{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;
+  font:600 11.5px/1.2 var(--font-nav);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-dim);transition:background .14s,color .14s;
+}
+.nav-dd a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--purple);flex:none}
+.nav-dd a:nth-child(2)::before{background:var(--sky)}
+.nav-dd a:nth-child(3)::before{background:var(--pink)}
+.nav-dd a:nth-child(4)::before{background:var(--yellow)}
+.nav-dd a:hover{background:rgba(255,255,255,.08);color:#fff}
+
+.nav-right{display:flex;align-items:center;gap:10px;flex:none}
+.nav-count{
+  font:500 11.5px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;
+  padding:8px 13px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--ink-dim);
+  white-space:nowrap;
+}
+.pill-in{
+  padding:9px 18px;border-radius:999px;
+  background:rgba(255,255,255,.95);color:#111;
+  font:600 13px/1 var(--font-nav);
+  box-shadow:0 6px 18px rgba(139,92,246,.18);
+  transition:transform .14s,background .14s;
+}
+.pill-in:hover{transform:translateY(-1px);background:#fff}
+.pill-up{
+  padding:9px 18px;border-radius:999px;
+  background:var(--yellow);color:#111;
+  font:700 13px/1 var(--font-nav);
+  box-shadow:0 6px 20px rgba(253,224,71,.24);
+  transition:transform .14s,background .14s;
+}
+.pill-up:hover{transform:translateY(-1px);background:#FEF08A}
+
+.mb{
+  display:none;width:44px;height:44px;flex:none;
+  background:var(--bg-card);border:2px solid var(--border);box-shadow:3px 3px 0 var(--yellow);
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.mb span{width:18px;height:2px;background:var(--ink);transition:transform .2s}
+.nav.open .mb span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.nav.open .mb span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mob-drawer{
+  display:none;position:fixed;top:66px;left:0;right:0;z-index:49;
+  background:var(--bg-charcoal);border-bottom:3px solid var(--border);padding:16px 24px 22px;
+  box-shadow:0 24px 40px rgba(0,0,0,.9);
+}
+.nav.open + .mob-drawer{display:grid;gap:8px}
+.mob-drawer a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 16px;background:var(--bg-card);border:2px solid var(--border);box-shadow:3px 3px 0 var(--border);
+  font:600 14px var(--font-body);
+}
+
+/* ===== 3. Hero Section ===== */
+.hero{padding:112px 0 74px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .95fr;gap:48px;align-items:start}
+.hero h1{
+  font:600 clamp(44px,5.2vw,76px)/1.07 var(--font-display);
+  letter-spacing:-.035em;
+  margin-bottom:22px;
+}
+.hero-sub{max-width:52ch;font-size:18px;line-height:1.55;color:var(--ink-dim);margin-bottom:24px}
+.hero-checks{list-style:none;display:grid;gap:11px;margin-bottom:28px}
+.hero-checks li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;color:var(--ink)}
+.chk-sq{
+  flex:none;width:19px;height:19px;margin-top:3px;
+  display:grid;place-items:center;
+  background:var(--yellow);color:#111;border:2px solid var(--border);
+  font:800 12px/1 var(--font-body);
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.hero-guide{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:11px 16px;max-width:540px;
+  background:var(--bg-card);border:3px solid var(--border);box-shadow:4px 4px 0 var(--yellow);
+  transition:transform .12s,box-shadow .12s;
+}
+.hero-guide:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
+.hero-guide-l{display:flex;align-items:center;gap:12px;min-width:0}
+.hero-guide-ic{
+  flex:none;width:34px;height:34px;display:grid;place-items:center;
+  background:var(--yellow);color:#111;border:2px solid var(--ink-dark);font:700 15px var(--font-mono);
+}
+.hero-guide span{font:600 14px/1.35 var(--font-body);color:var(--ink)}
+.hero-guide b{font:500 13px var(--font-mono);color:var(--yellow)}
+.hero-foot{
+  margin-top:26px;padding-top:18px;
+  border-top:2px solid var(--border-dim);
+  display:flex;flex-wrap:wrap;gap:10px 22px;
+  font:500 13.5px var(--font-mono);color:var(--ink-dim);
+}
+.hero-foot span b{color:var(--yellow);font-weight:500}
+
+/* Right Column: Auth Card + Bento Stack */
+.hero-right{display:grid;gap:20px}
+.auth-box{
+  background:var(--bg-card);
+  border:3px solid var(--border);
+  box-shadow:7px 7px 0 var(--yellow);
+  padding:26px 26px 24px;
+  position:relative;
+}
+.auth-box.ping{animation:ping 1.2s ease-out}
+@keyframes ping{0%{box-shadow:7px 7px 0 var(--yellow)}35%{box-shadow:0 0 0 6px var(--yellow),10px 10px 0 var(--sky)}100%{box-shadow:7px 7px 0 var(--yellow)}}
+.auth-box.flip{animation:fl .3s}
+@keyframes fl{from{opacity:.55}to{opacity:1}}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.auth-head h2{font:700 26px/1.1 var(--font-display);letter-spacing:-.025em}
+.auth-sub{color:var(--ink-dim);font-size:14px;margin-bottom:16px}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:2.5px solid var(--border);background:var(--bg-black);margin-bottom:16px;
+}
+.tabs button{
+  padding:10px 12px;border:0;background:transparent;cursor:pointer;
+  font:700 13.5px var(--font-body);color:var(--ink-dim);transition:background .15s,color .15s;
+}
+.tabs button.on{background:var(--yellow);color:var(--ink-dark)}
+.auth-box label{
+  display:block;font:500 11.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-dim);margin:12px 0 6px;
+}
+.lr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lnk{background:none;border:0;padding:0;cursor:pointer;color:var(--sky);font:600 12px var(--font-body);text-decoration:underline}
+.auth-box input{
+  width:100%;padding:11px 13px;background:var(--bg-black);color:var(--ink);
+  border:2.5px solid var(--border);border-radius:0;font-size:14.5px;
+}
+.auth-box input::placeholder{color:#6F6D67}
+.auth-box input:focus{outline:0;border-color:var(--yellow);box-shadow:3px 3px 0 var(--yellow)}
+.auth-box .go{width:100%;margin-top:16px}
+.msg{min-height:0;margin-top:10px;font-size:13.5px;color:var(--bad)}
+.msg:empty{display:none}
+.msg.ok{color:var(--ok)}
+.av{
+  width:54px;height:54px;display:grid;place-items:center;margin-bottom:14px;
+  background:var(--yellow);color:var(--ink-dark);border:3px solid var(--border);
+  box-shadow:4px 4px 0 var(--border);font:800 24px var(--font-display);
+}
+.uid{font:500 14px var(--font-mono);color:var(--yellow);margin:4px 0 16px;word-break:break-all}
+.auth-row{display:flex;gap:10px;flex-wrap:wrap}
+
+.bento-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero-bento{
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  padding:20px;color:var(--ink-dark);
+  border:3px solid var(--border);box-shadow:5px 5px 0 var(--border);
+  transition:transform .14s,box-shadow .14s;
+}
+.hero-bento:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--border)}
+.hero-bento.pink{background:var(--pink)}
+.hero-bento.sky{background:var(--sky)}
+.hb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hb-tag{padding:4px 9px;background:#111;color:#fff;font:500 11px var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
+.hb-ic{width:28px;height:28px;display:grid;place-items:center;border:2px solid #111;background:rgba(255,255,255,.5);font:700 14px var(--font-mono)}
+.hb-stat{font:500 32px/1.05 var(--font-mono);letter-spacing:-.02em;color:#111}
+.hero-bento p{font-size:13px;line-height:1.4;color:#1f1f1f}
+.hb-btn{
+  display:inline-flex;align-items:center;gap:6px;width:max-content;
+  padding:7px 12px;background:#111;color:var(--yellow);
+  font:700 12.5px var(--font-body);
+}
+
+/* ===== 4. Hall of Topics / Papers Marquee Strip ===== */
+.marquee-strip{padding:64px 0 72px;overflow:hidden}
+.strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.strip-head h2,.sec-head h2{
+  font:600 clamp(32px,4vw,54px)/1.06 var(--font-display);letter-spacing:-.03em;
+}
+.sec-sub{color:var(--ink-dim);font-size:17px;max-width:58ch;margin-top:12px}
+.mq-wrap{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.mq-track{display:flex;gap:18px;width:max-content;padding:6px 0 12px;animation:mft-roll 42s linear infinite}
+.mq-wrap:hover .mq-track{animation-play-state:paused}
+.topic-card{
+  width:210px;flex:none;
+  border:3px solid var(--border);box-shadow:5px 5px 0 var(--border);
+  background:var(--bg-card);display:flex;flex-direction:column;
+  transition:transform .14s;
+}
+.topic-card:hover{transform:translateY(-3px)}
+.tc-art{
+  height:132px;display:grid;place-items:center;
+  background:radial-gradient(rgba(245,242,234,.14) 1px,transparent 1.2px) 0 0/14px 14px,#111116;
+  border-bottom:3px solid var(--border);
+  font:600 44px var(--font-mono);color:var(--ink);position:relative;
+}
+.tc-badge{
+  align-self:flex-start;margin:-18px 0 0 12px;position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;background:var(--yellow);color:#111;border:2.5px solid #111;
+  font:700 15px/1 var(--font-body);box-shadow:2px 2px 0 #111;
+}
+.tc-badge small{padding:2px 5px;background:#111;color:#fff;font:500 9.5px/1 var(--font-mono)}
+.tc-body{padding:14px 14px 16px;color:#111;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tc-body h3{font:700 15.5px/1.25 var(--font-display);color:#111}
+.tc-body p{font:500 12px var(--font-mono);color:#222}
+.tc-pill{display:inline-block;width:max-content;padding:3px 8px;background:#fff;border:2px solid #111;font:600 11px var(--font-body);color:#111}
+.c0{background:var(--pink)}.c1{background:var(--sky)}.c2{background:var(--lime)}.c3{background:var(--lilac)}.c4{background:var(--orange)}
+
+/* ===== 5. Live Studio Demo (#preview) ===== */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.demo-win{
+  background:var(--bg-card);
+  border:3px solid var(--border);
+  box-shadow:8px 8px 0 var(--sky);
+}
+.mk-top{
+  display:flex;align-items:center;gap:10px;padding:12px 18px;
+  background:var(--yellow);color:#111;border-bottom:3px solid var(--border);
+  font:500 13px var(--font-mono);
+}
+.mk-dot{width:11px;height:11px;border:2px solid #111;background:#fff}
+.mk-dot:first-child{background:var(--pink)}.mk-dot:nth-child(2){background:var(--sky)}.mk-dot:nth-child(3){background:var(--lime)}
+.mk-top b{margin-left:6px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.mk-top em{margin-left:auto;font-style:normal;padding:4px 10px;background:#111;color:var(--yellow);font-weight:500}
+.mk-body{display:grid;grid-template-columns:1fr 260px}
+.mk-q{padding:28px}
+.mk-side{padding:24px;border-left:3px solid var(--border);background:var(--bg-black)}
+.mk-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mk-meta i{
+  font:500 11.5px var(--font-mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;
+  padding:5px 10px;border:2px solid var(--border);background:var(--bg-black);color:var(--ink);
+}
+.mk-meta i:nth-child(3){background:var(--sky);color:#111;border-color:var(--sky);font-weight:700}
+.mk-q p{font:600 20px/1.42 var(--font-display);color:var(--ink);margin-bottom:16px}
+.mk-q .ns{display:block;font:500 12.5px var(--font-mono);color:var(--yellow);margin:-6px 0 12px}
+.mk-opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:12px 16px;margin-top:9px;
+  background:var(--bg-black);color:var(--ink);
+  border:2.5px solid var(--border-dim);box-shadow:3px 3px 0 rgba(245,242,234,.18);
+  font:500 15px var(--font-body);cursor:pointer;
+  transition:transform .1s,border-color .12s,background .12s,box-shadow .12s;
+}
+.mk-opt:hover{border-color:var(--yellow);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--yellow)}
+.mk-opt b{
+  width:26px;height:26px;display:grid;place-items:center;flex:none;
+  border:2px solid var(--border-dim);font:500 12.5px var(--font-mono);color:var(--ink-dim);
+}
+.mk-opt.on{background:var(--yellow);color:#111;border-color:var(--border);box-shadow:4px 4px 0 var(--border);font-weight:600}
+.mk-opt.on b{background:#111;color:var(--yellow);border-color:#111}
+.mk-opt.ok{background:var(--lime);color:#111;border-color:#111;box-shadow:4px 4px 0 var(--border);font-weight:600}
+.mk-opt.ok b{background:#111;color:var(--lime);border-color:#111}
+.mk-opt.no{background:var(--pink);color:#111;border-color:#111;box-shadow:4px 4px 0 var(--border)}
+.mk-opt.no b{background:#111;color:var(--pink);border-color:#111}
+.mk-q .nat{
+  max-width:260px;padding:11px 14px;background:var(--bg-black);color:var(--ink);
+  border:2.5px solid var(--border);font:500 16px var(--font-mono);
+}
+.mk-act{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:22px}
+.mk-act .sp{flex:1}
+.tip{
+  margin-top:16px;padding:14px 18px;background:var(--bg-black);
+  border:2.5px solid var(--sky);box-shadow:4px 4px 0 var(--sky);
+  font-size:14.5px;line-height:1.5;color:var(--ink);
+}
+.tip.g{border-color:var(--lime);box-shadow:4px 4px 0 var(--lime)}
+.tip.b{border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
+.tip small{display:block;font:500 11.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin-bottom:4px}
+.tip .btn-nb{margin-top:10px}
+.mk-side small{display:block;font:500 11.5px var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);margin-bottom:12px}
+.mk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.mk-grid button{
+  aspect-ratio:1;display:grid;place-items:center;cursor:pointer;
+  background:var(--bg-card);color:var(--ink);border:2px solid var(--border-dim);
+  font:500 13px var(--font-mono);
+}
+.mk-grid button.c{border-color:var(--yellow);box-shadow:3px 3px 0 var(--yellow);color:var(--yellow)}
+.mk-grid button.d{background:var(--lime);color:#111;border-color:#111;font-weight:700}
+.mk-grid button.x{background:var(--pink);color:#111;border-color:#111;font-weight:700}
+.mk-bar{height:8px;background:var(--bg-card);border:2px solid var(--border-dim);margin-bottom:12px}
+.mk-bar i{display:block;height:100%;background:var(--yellow);transition:width .35s}
+
+/* ===== 6. Built Differently Bento + Study Smarter Flow ===== */
+.bd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:28px}
+.bd-card{
+  padding:26px;color:#111;
+  border:3px solid var(--border);box-shadow:6px 6px 0 var(--border);
+  display:flex;flex-direction:column;gap:18px;
+}
+.bd-card.lilac{background:var(--lilac)}
+.bd-card.pink{background:var(--pink)}
+.bd-card.sky{background:var(--sky)}
+.bd-head{display:flex;align-items:center;gap:12px}
+.bd-ic{
+  width:38px;height:38px;flex:none;display:grid;place-items:center;
+  background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;font:700 17px var(--font-mono);
+}
+.bd-head h3{font:700 20px/1.15 var(--font-display);color:#111}
+.bd-card>p{font-size:14.5px;line-height:1.5;color:#1b1b1b}
+
+/* Tilted papers visual */
+.bd-papers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;align-items:center}
+.bd-paper{
+  background:#fff;border:2.5px solid #111;padding:12px;box-shadow:3px 3px 0 #111;
+  font-size:12.5px;color:#111;
+}
+.bd-paper.l{transform:rotate(-2.2deg)}
+.bd-paper.r{transform:rotate(1.6deg);background:#FFFDF5}
+.bd-paper b{display:block;font:500 11px var(--font-mono);text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid #111}
+.bd-paper li{list-style:none;display:flex;gap:6px;margin-top:6px;line-height:1.3}
+.bd-paper.l li::before{content:"×";color:#DC2626;font-weight:800}
+.bd-paper.r li::before{content:"✓";color:var(--green);font-weight:800}
+
+/* 2x2 Visual Concept Cards */
+.vc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.vc-item{background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;overflow:hidden}
+.vc-art{
+  height:66px;border-bottom:2.5px solid #111;display:grid;place-items:center;
+  background-image:radial-gradient(rgba(17,17,17,.16) 1px,transparent 1.1px);background-size:10px 10px;
+}
+.vc-art.y{background-color:var(--yellow)}.vc-art.s{background-color:var(--sky)}.vc-art.l{background-color:var(--lime)}.vc-art.p{background-color:var(--lilac)}
+.vc-item div:last-child{padding:8px 10px}
+.vc-item b{display:block;font:700 12.5px/1.2 var(--font-display);color:#111}
+.vc-item span{font-size:11px;color:#333;line-height:1.25;display:block;margin-top:2px}
+
+/* Proven/Features rows */
+.pr-list{display:grid;gap:9px;margin-top:auto}
+.pr-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;
+}
+.pr-row-l{display:flex;align-items:center;gap:10px}
+.pr-sq{width:28px;height:28px;display:grid;place-items:center;border:2px solid #111;font:700 13px var(--font-mono);color:#fff;flex:none}
+.pr-row b{display:block;font:700 13px/1.2 var(--font-display);color:#111}
+.pr-row small{font-size:11.5px;color:#444}
+.pr-ok{width:22px;height:22px;border-radius:50%;background:#DCFCE7;color:var(--green);display:grid;place-items:center;font:800 12px var(--font-body);flex:none}
+
+/* Full-width Yellow Study Smarter Card */
+.flow-card{
+  background:var(--yellow);color:#111;
+  border:3px solid var(--border);box-shadow:7px 7px 0 var(--border);
+  padding:32px;
+}
+.flow-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.flow-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flow-title h3{font:700 clamp(24px,2.8vw,34px)/1.1 var(--font-display);color:#111}
+.flow-title .inv{background:#111;color:var(--yellow);padding:4px 12px;font-weight:700}
+.flow-top p{max-width:60ch;font-size:15px;color:#1f1f1f;margin-top:10px}
+.flow-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.flow-pills span{background:#fff;border:2.5px solid #111;padding:6px 12px;font:600 13px var(--font-body);color:#111;box-shadow:3px 3px 0 #111}
+.flow-diagram{display:grid;grid-template-columns:280px 76px 1fr;align-items:center;gap:0}
+.flow-in{background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:20px}
+.flow-in small{display:block;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#333;margin-bottom:6px}
+.flow-in b{display:block;font:700 18px/1.25 var(--font-display);color:#111;margin-bottom:14px}
+.sub-pills{display:flex;flex-wrap:wrap;gap:8px}
+.sub-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 10px;
+  background:#fff;border:2px solid #111;font:600 12px var(--font-body);color:#111;
+}
+.sub-pill i{width:9px;height:9px;border:1.5px solid #111;display:inline-block}
+.flow-svg{width:100%;height:260px}
+.flow-outs{display:grid;gap:12px}
+.flow-out{
+  display:flex;align-items:center;gap:16px;padding:14px 18px;
+  border:3px solid #111;box-shadow:4px 4px 0 #111;color:#111;
+}
+.flow-out.pink{background:var(--pink)}.flow-out.sky{background:var(--sky)}.flow-out.lime{background:var(--lime)}
+.flow-out-ic{
+  flex:none;width:54px;height:48px;background:#fff;border:2.5px solid #111;
+  display:grid;place-items:center;font:700 18px var(--font-mono);position:relative;
+}
+.flow-out-ic sup{
+  position:absolute;top:-8px;right:-8px;background:var(--yellow);border:2px solid #111;
+  padding:1px 5px;font:700 10px var(--font-mono);
+}
+.flow-out h4{font:700 16.5px/1.2 var(--font-display)}
+.flow-out p{font-size:13px;color:#1c1c1c;margin:3px 0 7px}
+.uses{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.uses>span{font:500 10.5px var(--font-mono);letter-spacing:.06em;margin-right:2px}
+
+/* ===== 7. Interactive Master-Detail Syllabus Chooser (#subjects) ===== */
+.fit-box{
+  display:grid;grid-template-columns:minmax(250px,340px) 1fr;
+  border:3px solid var(--border);box-shadow:8px 8px 0 var(--yellow);
+  background:var(--bg-card);
+}
+.fit-tabs{display:flex;flex-direction:column;border-right:3px solid var(--border)}
+.fit-tab{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:17px 20px;text-align:left;cursor:pointer;
+  background:var(--bg-card);color:var(--ink);
+  border:0;border-bottom:2.5px solid var(--border-dim);
+  font:600 15px/1.3 var(--font-display);transition:background .15s,color .15s;
+}
+.fit-tab:last-child{border-bottom:0}
+.fit-tab:hover{background:var(--bg-card-2)}
+.fit-tab.on{background:var(--yellow);color:#111;font-weight:700;border-bottom-color:#111}
+.fit-tab .t-cnt{font:500 11.5px var(--font-mono);opacity:.75;white-space:nowrap}
+.fit-tab.on .t-cnt{opacity:1}
+.fit-panel{
+  padding:34px;color:#111;
+  display:grid;grid-template-columns:1.1fr .95fr;gap:28px;align-items:center;
+  transition:background .25s ease;
+}
+.fit-panel h3{font:700 clamp(26px,2.8vw,34px)/1.12 var(--font-display);color:#111;margin-bottom:12px}
+.fit-panel>div:first-child p{font-size:15.5px;line-height:1.55;color:#1b1b1b;margin-bottom:20px}
+.fit-card{
+  background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:20px;
+}
+.fit-card small{display:block;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#444;margin-bottom:12px}
+.fit-topics{display:grid;gap:8px}
+.fit-topics li{list-style:none;display:flex;align-items:flex-start;gap:9px;font:600 13.5px/1.35 var(--font-body);color:#111}
+.fit-topics li .chk-sq{width:17px;height:17px;margin-top:1px;border-color:#111;font-size:11px}
+
+/* ===== 8. Past Papers & Exam Pattern ===== */
+.papers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:44px}
+.pp{
+  padding:24px;color:#111;cursor:pointer;
+  border:3px solid var(--border);box-shadow:5px 5px 0 var(--border);
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .12s,box-shadow .12s;
+}
+.pp:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--border)}
+.pp small{font:500 11.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;background:#111;color:#fff;width:max-content}
+.pp b{font:600 40px/1 var(--font-mono);letter-spacing:-.03em;margin-top:6px}
+.pp span{font:700 14px var(--font-body)}
+.pp p{font-size:13.5px;color:#222;margin-top:4px}
+.pp-go{margin-top:auto;padding-top:10px;font:700 13px var(--font-mono);text-decoration:underline}
+
+.pat-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.tbl{
+  background:var(--bg-card);border:3px solid var(--border);box-shadow:6px 6px 0 var(--lilac);
+}
+.tr{display:grid;grid-template-columns:1fr 110px 100px;padding:16px 22px;border-bottom:2px solid var(--border-dim);align-items:center}
+.tr:last-child{border-bottom:0}
+.tr span:nth-child(n+2){text-align:right;font:500 15px var(--font-mono)}
+.tr.th{background:var(--bg-black);font:500 11.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.tr.tt{background:var(--yellow);color:#111;font-weight:700;border-top:3px solid var(--border)}
+.types{display:grid;gap:14px}
+.ty{
+  padding:18px 20px;background:var(--bg-card);
+  border:3px solid var(--border);box-shadow:4px 4px 0 var(--border);
+}
+.ty-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ty h3{font:700 24px var(--font-display)}
+.ty span{font:500 13px var(--font-mono);color:var(--yellow)}
+.ty .tb{height:8px;background:var(--bg-black);border:2px solid var(--border-dim);margin:10px 0}
+.ty .tb i{display:block;height:100%}
+.ty p{font-size:14px;color:var(--ink-dim)}
+
+/* ===== 9. How It Works (4-Step Bento) ===== */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step-card{
+  padding:24px;background:var(--bg-card);
+  border:3px solid var(--border);box-shadow:5px 5px 0 var(--border);
+  display:flex;flex-direction:column;gap:12px;
+}
+.step-num{
+  width:42px;height:42px;display:grid;place-items:center;
+  background:var(--yellow);color:#111;border:2.5px solid var(--border);
+  box-shadow:3px 3px 0 var(--border);font:600 15px var(--font-mono);
+}
+.step-card h3{font:700 19px/1.2 var(--font-display)}
+.step-card p{font-size:14px;color:var(--ink-dim);line-height:1.5}
+
+/* ===== 10. FAQ (1:2 Split with Yellow Open Accordion) ===== */
+.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start}
+.faq-left h2{font:600 clamp(34px,4vw,52px)/1.04 var(--font-display);letter-spacing:-.03em;margin-bottom:16px}
+.faq-left>p{color:var(--ink-dim);font-size:15.5px;margin-bottom:18px}
+.trust-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.trust-card{
+  padding:16px;background:var(--bg-card);border:3px solid var(--border);box-shadow:4px 4px 0 var(--border);
+}
+.trust-card b{display:flex;align-items:center;gap:8px;font:700 14px var(--font-display);margin-bottom:6px}
+.trust-card p{font-size:12.5px;color:var(--ink-dim);line-height:1.45}
+
+.faq-list{display:grid;gap:14px}
+.fq{
+  background:var(--bg-card);color:var(--ink);
+  border:3px solid var(--border);box-shadow:4px 4px 0 var(--border);
+  transition:background .2s,color .2s;
+}
+.fq[open]{background:var(--yellow);color:#111}
+.fq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;cursor:pointer;list-style:none;
+  font:600 17px/1.35 var(--font-display);
+}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{
+  content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;
+  border:2px solid var(--border);background:var(--bg-black);color:var(--ink);
+  font:500 20px/1 var(--font-mono);transition:transform .22s;
+}
+.fq[open] summary::after{
+  content:"+";background:#fff;color:#111;border-color:#111;
+  transform:rotate(45deg);
+}
+.fq p{padding:0 22px 20px;font-size:15px;line-height:1.55;color:inherit;opacity:.92}
+
+/* ===== 11. Final CTA + Footer + Floating Actions ===== */
+.fin-card{
+  padding:52px 40px;text-align:center;
+  background:var(--yellow);color:#111;
+  border:3px solid var(--border);box-shadow:8px 8px 0 var(--border);
+}
+.fin-card h2{font:700 clamp(32px,4vw,50px)/1.06 var(--font-display);letter-spacing:-.03em;color:#111;margin-bottom:12px}
+.fin-card p{max-width:46ch;margin:0 auto 24px;font-size:17px;color:#1e1e1e}
+
+.ft{
+  background:var(--bg-black);
+  border-top:1px solid rgba(255,255,255,.12);
+  padding:36px 0;
+}
+.ft-inner{
+  max-width:1280px;margin:0 auto;padding:0 max(32px,24px);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.ft-copy{font:400 13.5px var(--font-body);color:var(--ink-dim)}
+.ft-icons{display:flex;align-items:center;gap:12px}
+.ft-ico{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.12);color:var(--ink);
+  font:600 14px var(--font-mono);transition:transform .16s,background .16s,color .16s;
+}
+.ft-ico:hover{transform:translateY(-3px);background:var(--purple);color:#fff}
+.ft-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font:500 13.5px var(--font-body);color:var(--ink-dim)}
+.ft-links a:hover{color:var(--yellow)}
+
+/* Floating Stack */
+.fab-stack{
+  position:fixed;right:22px;bottom:22px;z-index:80;
+  display:flex;flex-direction:column;gap:10px;
+  transition:opacity .22s,transform .22s;
+}
+body.footer-in-view .fab-stack{opacity:0;pointer-events:none;transform:translateY(12px)}
+.fab{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid #fff;color:#fff;cursor:pointer;font:700 17px var(--font-body);
+  box-shadow:0 8px 24px rgba(0,0,0,.55);transition:transform .15s;
+}
+.fab:hover{transform:translateY(-2px)}
+.fab-mail{background:var(--purple-deep)}
+.fab-demo{background:#5865F2}
+.fab-top{background:linear-gradient(135deg,#0d9488,#0891b2);opacity:0;pointer-events:none}
+.fab-top.on{opacity:1;pointer-events:auto}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
-/* type */
-.eye{display:flex;align-items:center;gap:12px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);counter-increment:s}
-.eye::before{content:counter(s,decimal-leading-zero);color:var(--mut)}
-.eye::after{content:"";width:48px;height:1px;background:var(--line)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.02}
-h1{font-size:clamp(46px,6.2vw,92px);margin:26px 0 24px;letter-spacing:-.04em}
-h1 em,h2 em{font-style:italic;color:var(--ac);font-weight:400}
-h2{font-size:clamp(34px,4.2vw,58px);margin:18px 0 0}
-h3{font-size:22px;line-height:1.2}
-.lede{max-width:56ch;color:var(--mut);font-size:18px;margin-top:20px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.note{color:var(--mut);font-size:14px;margin-top:18px}
-
-/* hero figure + stats */
-.fig{margin-top:44px;border:1px solid var(--line);background:radial-gradient(var(--line) 1px,transparent 1.2px) 0 0/18px 18px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;padding:14px 20px}
-.fig svg{width:100%;height:auto;max-height:210px;grid-column:1/-1}
-.fig figcaption{font:italic 400 22px var(--serif);color:var(--ink)}
-.fig small{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.fig .path{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 3.4s .6s cubic-bezier(.5,0,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
-.stat{background:var(--bg);padding:20px 22px}
-.stat b{display:block;font:500 clamp(20px,2.3vw,32px) var(--serif);letter-spacing:-.02em;white-space:nowrap}
-.stat span,.bn span,.pp small,.cd small,.cdband small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.cd{display:flex;align-items:center;margin-top:20px;border:1px solid var(--line);border-left:3px solid var(--ac);padding:18px 22px}
-.cd b,.cdband b{display:block;font:500 clamp(26px,3vw,38px) var(--mono);letter-spacing:-.03em;margin-top:6px}
-.cd u,.cdband u{text-decoration:none;font-size:.45em;color:var(--mut);margin:0 .5em 0 .12em}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font:500 12.5px var(--mono);color:var(--mut)}
-.trust span:first-letter{color:var(--mint)}
-
-/* ruled grids: cells share hairlines */
-.grid3,.band,.papers,.steps,.types,.subs2{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
-.grid3,.types{grid-template-columns:repeat(3,1fr)}
-.band,.papers,.steps{grid-template-columns:repeat(4,1fr)}
-.subs2{grid-template-columns:repeat(2,1fr)}
-.f,.bn,.pp,.step,.ty,.sub2{background:var(--bg);padding:30px 28px;transition:background .2s}
-.f:hover,.pp:hover,.step:hover,.ty:hover,.sub2:hover{background:var(--pn)}
-.f p,.pp p,.step p,.ty p{color:var(--mut);font-size:15px;margin-top:10px}
-.ic{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:4px;color:var(--ac);font:500 18px var(--mono);margin-bottom:22px;flex:none}
-.bn b{display:block;font:500 clamp(38px,4.4vw,62px) var(--serif);letter-spacing:-.04em;line-height:1;margin-bottom:10px}
-.pp b{display:block;font:500 56px var(--serif);letter-spacing:-.04em;margin:8px 0 2px}
-.pp.bank b{color:var(--ac)}
-.pp span{font:500 13px var(--mono);color:var(--mint)}
-.step{counter-increment:st}
-.steps{counter-reset:st}
-.step::before{content:counter(st,decimal-leading-zero);display:block;font:500 12px var(--mono);color:var(--ac);letter-spacing:.14em;margin-bottom:34px}
-.sh{display:flex;align-items:center;gap:16px}
-.sh .ic{margin:0}
-.sh span{font:500 12px var(--mono);color:var(--mut);letter-spacing:.04em}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
-.chips i{font:500 12px var(--mono);font-style:normal;color:var(--mut);border:1px solid var(--line);padding:5px 10px;border-radius:4px;transition:.15s}
-.chips i:hover{color:var(--ac);border-color:var(--ac)}
-
-/* mock practice window */
-.mock{margin-top:44px;border:1px solid var(--line);background:var(--pn);box-shadow:14px 14px 0 -1px var(--bg),14px 14px 0 0 var(--line)}
-.mk-top{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);font:500 13px var(--mono)}
-.mk-top b{margin-left:10px;font-weight:500}.mk-top em{margin-left:auto;font-style:normal;color:var(--ac)}
-.mk-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--mut)}
-.mk-body{display:grid;grid-template-columns:1fr 230px}
-.mk-q{padding:26px}
-.mk-side{padding:24px;border-left:1px solid var(--line)}
-.mk-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.mk-meta i{font:500 11px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:4px 9px;border-radius:3px}
-.mk-q p{font:400 21px/1.4 var(--serif);margin-bottom:18px}
-.mk-opt{display:flex;gap:14px;border:1px solid var(--line);padding:11px 14px;margin-top:8px;border-radius:5px;font-size:15px}
-.mk-opt b{font:500 13px var(--mono);color:var(--mut)}
-.mk-opt.on{border-color:var(--ac);background:rgba(59,130,246,.09)}.mk-opt.on b{color:var(--ac)}
-.mk-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.mk-side small{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin:6px 0 14px}
-.mk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
-.mk-grid u{display:grid;place-items:center;aspect-ratio:1;text-decoration:none;font:500 11px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:3px}
-.mk-grid u.d{background:rgba(147,197,253,.14);color:var(--mint);border-color:transparent}
-.mk-grid u.x{background:rgba(255,143,128,.14);color:var(--bad);border-color:transparent}
-.mk-grid u.c{border-color:var(--ac);color:var(--ac)}
-.mk-bar{height:4px;background:var(--line);margin-bottom:12px}.mk-bar i{display:block;height:100%;background:var(--ac)}
-
-/* exam pattern */
-.tbl{margin-top:44px;border:1px solid var(--line)}
-.tr{display:grid;grid-template-columns:1fr 130px 130px;padding:17px 24px;border-bottom:1px solid var(--line)}
-.tr:last-child{border:0}
-.tr span:nth-child(n+2){text-align:right;font-family:var(--mono)}
-.th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.tt{background:var(--pn);font-weight:600;border-top:1px solid var(--ac)}
-.types{margin-top:20px}
-.ty .tb{height:4px;background:var(--line);margin:18px 0 10px}.ty .tb i{display:block;height:100%;background:var(--ac)}
-.ty>span{font:500 12px var(--mono);color:var(--mint)}
-.ty h3{font-size:34px;font-style:italic;font-weight:400}
-
-/* countdown band, faq, final */
-.cdband{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid var(--line);border-left:3px solid var(--ac);padding:30px 34px;background:var(--pn)}
-.cdband-s,.band-s{padding-top:96px}
-.faq{margin-top:40px;border-top:1px solid var(--line)}
-.fq{border-bottom:1px solid var(--line)}
-.fq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;padding:24px 4px;font:500 22px var(--serif);letter-spacing:-.015em}
-.fq summary::-webkit-details-marker{display:none}
-.fq summary::after{content:"+";font:300 28px var(--mono);color:var(--ac);transition:transform .25s}
-.fq[open] summary::after{transform:rotate(45deg)}
-.fq p{color:var(--mut);max-width:62ch;padding:0 4px 26px}
-.fin{padding:72px 40px;text-align:center;border:1px solid var(--line);background:radial-gradient(var(--line) 1px,transparent 1.2px) 0 0/20px 20px,var(--pn)}
-.fin h2{margin:0 auto}.fin p{color:var(--mut);margin:18px auto 24px;max-width:46ch}
-footer{margin:80px 0 0;padding:28px 0 44px;border-top:1px solid var(--line);font:500 12px var(--mono);color:var(--mut)}
-
-/* sign-in card */
-.card{background:var(--pn);border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:8px;padding:34px 30px;box-shadow:0 40px 80px -40px #000;transform:none!important}
-.card h2{font-size:36px;margin:0}
-.card .s{color:var(--mut);margin:8px 0 24px;font-size:15px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;padding:3px;margin-bottom:20px}
-.tabs button{font:600 14px var(--sans);color:var(--mut);background:none;border:0;border-radius:4px;padding:9px;cursor:pointer}
-.tabs button.on{background:var(--ink);color:#0f0f0f}
-label{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:16px 0 7px}
-input{width:100%;font:400 15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:13px 14px}
-input::placeholder{color:#6f6f6b}input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
-.msg{min-height:20px;margin-top:12px;font-size:14px;color:var(--bad)}.msg.ok{color:var(--mint)}
-.card .note{margin-top:14px}
-.av{display:grid;place-items:center;width:58px;height:58px;border-radius:4px;background:var(--ac);color:#140a06;font:italic 600 30px var(--serif);margin-bottom:18px}
-.uid{font:500 14px var(--mono);color:var(--ink);margin-top:4px;word-break:break-all}
-.card.flip{animation:fl .35s}@keyframes fl{from{opacity:.4}to{opacity:1}}
-.leave .wrap,.leave .top{opacity:0;transition:opacity .8s}
-
-@media(max-width:1020px){.wrap{grid-template-columns:1fr;gap:0}.auth{position:static;padding-top:80px}.auth .card{max-height:none;overflow:visible}.top{padding:12px 20px}.wrap{padding:0 20px}}
-@media(max-width:760px){.grid3,.types,.subs2,.band,.papers,.steps{grid-template-columns:1fr 1fr}.grid3,.types,.subs2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.mk-body{grid-template-columns:1fr}.mk-side{border-left:0;border-top:1px solid var(--line)}.tr{grid-template-columns:1fr 80px 80px;padding:14px}.pill{display:none}.hero{padding-top:120px}.fin{padding:48px 20px}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fig .path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
-
-/* ===== shape language: capsules, arches, circles, leaf + bubble corners, hexagons ===== */
-:root{--ac2:#3b82f6;--vio:#2563eb;--pn:#121212;--gr:linear-gradient(120deg,#60a5fa 0%,#3b82f6 58%,#2563eb 100%);--hex:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
-body::after{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;background:radial-gradient(520px 420px at 10% 6%,rgba(59,130,246,.17),transparent 70%),radial-gradient(640px 520px at 94% 28%,rgba(59,130,246,.2),transparent 70%),radial-gradient(560px 460px at 38% 100%,rgba(59,130,246,.1),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.07)}}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes tape{to{transform:translateX(-50%)}}
-
-.top{left:20px;right:20px;top:12px;max-width:1180px;margin:0 auto;border:1px solid var(--line);border-radius:999px;padding:9px 12px 9px 18px;background:rgba(15,15,15,.8)}
-.brand i{border-radius:50% 50% 50% 14%;background:var(--gr);box-shadow:0 0 24px -4px rgba(59,130,246,.7)}
-.pill{background:rgba(255,255,255,.04)}
-.btn{border-radius:999px}.btn.p{background:var(--gr);color:#00040f;box-shadow:0 12px 30px -14px var(--ac2)}
-.btn.g{background:rgba(255,255,255,.04)}
-.eye{width:max-content;padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04)}.eye::after{display:none}
-h1 em{background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:underline wavy rgba(59,130,246,.6) 2px;text-underline-offset:.13em}
-.trust span{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03)}
-.chips i{border-radius:99px}
-
-/* hero: orbit rings behind the headline, leaf-shaped figure, bubble stats, pill countdown */
-.hero{position:relative}
-.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:-1}
-.hero::before{right:-170px;top:70px;width:560px;height:560px;border:1px dashed rgba(255,255,255,.16);animation:spin 80s linear infinite}
-.hero::after{right:-90px;top:150px;width:400px;height:400px;border:1px solid rgba(59,130,246,.28);background:radial-gradient(circle at 30% 20%,rgba(59,130,246,.16),transparent 60%)}
-.fig{border:1px solid transparent;border-radius:60px 200px 60px 200px;padding:18px 46px 16px;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/18px 18px padding-box,linear-gradient(#121212,#121212) padding-box,var(--gr) border-box}
-.stats{gap:12px;background:none;border:0}
-.stat{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
-.stat:nth-child(1){border-radius:38px 38px 38px 8px}.stat:nth-child(2){border-radius:38px 8px 38px 38px}.stat:nth-child(3){border-radius:8px 38px 38px 38px}.stat:nth-child(4){border-radius:38px 38px 8px 38px}
-.cd{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:16px 38px;background:rgba(255,255,255,.04)}
-.cd b u,.cdband b u{color:var(--ac2)}
-
-/* scrolling topic tape */
-.tape{margin-top:80px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tk{display:flex;gap:12px;width:max-content;animation:tape 46s linear infinite}
-.tk span{display:inline-flex;align-items:center;gap:9px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font:500 13px var(--mono);white-space:nowrap}
-.tk span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#60a5fa)}
-.tk span:nth-child(3n+2){--c:#3b82f6}.tk span:nth-child(3n){--c:#60a5fa}
-section#preview{padding-top:56px}
-
-/* cards: no more ruled boxes, every tile has its own silhouette */
-.grid3,.band,.papers,.steps,.types,.subs2{gap:14px;background:none;border:0}
-.f,.bn,.pp,.step,.ty,.sub2{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015))}
-.f:hover,.pp:hover,.step:hover,.ty:hover,.sub2:hover{border-color:rgba(59,130,246,.65);transform:translateY(-4px)}
-.f:nth-child(3n+1){border-radius:46px 46px 46px 10px}.f:nth-child(3n+2){border-radius:10px 46px 46px 46px}.f:nth-child(3n){border-radius:46px 10px 46px 46px}
-#features .f:nth-child(1),#features .f:nth-child(4),#features .f:nth-child(5){grid-column:span 2}
-.ic{width:50px;height:50px;border:0;border-radius:50%;background:var(--gr);color:#00040f;font-weight:600}
-.f:nth-child(even) .ic,.sub2:nth-child(even) .ic{border-radius:0;clip-path:var(--hex)}
-.band{grid-template-columns:repeat(4,1fr)}
-.bn{aspect-ratio:1;display:grid;place-content:center;text-align:center;padding:10px;border:2px solid transparent;border-radius:50%;background:linear-gradient(#121212,#121212) padding-box,conic-gradient(from 200deg,#60a5fa,#3b82f6,#2563eb,#60a5fa,#60a5fa) border-box}
-.bn b{font-size:clamp(26px,3.2vw,44px)}
-.pp{border-radius:999px 999px 34px 34px;padding:64px 20px 30px;text-align:center}.pp b{font-size:46px}
-.subs2{grid-template-columns:repeat(2,1fr)}
-.sub2{border-radius:44px 44px 44px 10px}.sub2:nth-child(even){border-radius:10px 44px 44px 44px}
-.sub2:nth-child(8n+1){--c:#60a5fa}.sub2:nth-child(8n+2){--c:#3b82f6}.sub2:nth-child(8n+3){--c:#2563eb}.sub2:nth-child(8n+4){--c:#60a5fa}.sub2:nth-child(8n+5){--c:#7dd3fc}.sub2:nth-child(8n+6){--c:#60a5fa}.sub2:nth-child(8n+7){--c:#ff9a85}.sub2:nth-child(8n){--c:#9be564}
-.sub2 .ic{background:var(--c)}.sub2 .chips i:hover{color:var(--c);border-color:var(--c)}
-.steps{align-items:start}.step{border-radius:50px 12px 50px 12px}.step:nth-child(even){border-radius:12px 50px 12px 50px;margin-top:32px}
-.step::before{display:grid;place-items:center;width:54px;height:54px;clip-path:var(--hex);background:var(--gr);color:#00040f;font-weight:600;margin-bottom:26px}
-.tbl{border-radius:34px;overflow:hidden;background:rgba(255,255,255,.03)}
-.ty{border-radius:44px}.ty:nth-child(2){border-radius:44px 44px 44px 10px}.ty .tb,.ty .tb i{border-radius:99px}.ty .tb i{background:var(--gr)}
-.mock{border-radius:36px;overflow:hidden;box-shadow:0 50px 120px -50px rgba(59,130,246,.4)}
-.mk-dot:nth-child(1){background:#60a5fa;border:0}.mk-dot:nth-child(2){background:#7dd3fc;border:0}.mk-dot:nth-child(3){background:#60a5fa;border:0}
-.mk-meta i,.mk-opt{border-radius:99px}.mk-opt{padding:11px 20px}.mk-grid u{border-radius:50%}.mk-bar,.mk-bar i{border-radius:99px}.mk-bar i{background:var(--gr)}
-.cdband{border-radius:100px 30px 100px 30px;border-left:1px solid var(--line);padding:36px 64px}
-.faq{display:grid;gap:12px;border:0}.fq{border:1px solid var(--line);border-radius:32px;background:rgba(255,255,255,.03)}
-.fq:nth-child(even){border-radius:12px 32px 32px 32px}
-.fq summary{padding:20px 28px}.fq p{padding:0 28px 24px}
-.fq summary::after{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gr);color:#00040f;font:400 24px/1 var(--mono);flex:none}
-.fin{padding:96px 40px;border-radius:150px 48px 150px 48px;background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,.24),transparent 62%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/20px 20px,var(--pn)}
-footer{text-align:center}
-
-/* sign-in card: bubble with a gradient edge */
-.card{border:1px solid transparent;border-radius:48px 48px 48px 12px;background:linear-gradient(var(--pn),var(--pn)) padding-box,var(--gr) border-box;box-shadow:0 50px 100px -40px rgba(59,130,246,.35)}
-.tabs{border-radius:999px}.tabs button{border-radius:999px}.tabs button.on{background:var(--gr);color:#00040f}
-input{border-radius:18px;padding:14px 18px}.av{border-radius:50%;background:var(--gr)}
-
-@media(max-width:760px){#features .f:nth-child(n){grid-column:auto}.band,.papers{grid-template-columns:1fr 1fr}.step:nth-child(even){margin-top:0}.fin{border-radius:60px 24px;padding:60px 22px}.cdband{border-radius:40px 16px;padding:28px}.hero::before,.hero::after{display:none}.subs2{grid-template-columns:1fr}.pp{padding-top:44px}.top{left:10px;right:10px}}
-@media(prefers-reduced-motion:reduce){body::after,.tk,.hero::before{animation:none}}
-
-/* ===== round 2: motion + detail ===== */
-@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
-@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.top::after{content:"";position:absolute;left:34px;right:34px;bottom:-1px;height:2px;border-radius:2px;background:var(--gr);transform:scaleX(0);transform-origin:0 50%}
-@supports(animation-timeline:scroll()){.top::after{animation:prog linear both;animation-timeline:scroll(root)}}
-.glyphs i{position:absolute;z-index:-1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:rgba(14,14,14,.85);font:italic 500 26px var(--serif);color:#60a5fa;animation:bob 7s ease-in-out infinite;pointer-events:none}
-.glyphs i:nth-child(1){right:60px;top:84px}.glyphs i:nth-child(2){right:-34px;top:250px;color:#3b82f6;animation-delay:-2s}
-.glyphs i:nth-child(3){right:-64px;top:390px;color:#60a5fa;animation-delay:-4s}.glyphs i:nth-child(4){right:260px;top:78px;color:#2563eb;animation-delay:-1s}
-.btn.p{background-size:200% 100%;transition:background-position .5s,transform .18s,box-shadow .18s}.btn.p:hover{background-position:100% 0}
-.sub2,.f{position:relative;overflow:hidden}
-.sub2::after{content:"";position:absolute;right:22px;bottom:-14px;font:italic 400 110px/1 var(--serif);color:var(--c);opacity:.09;pointer-events:none}
-.sub2:nth-child(1)::after{content:"θ"}.sub2:nth-child(2)::after{content:"∫"}.sub2:nth-child(3)::after{content:"⋈"}.sub2:nth-child(4)::after{content:"{ }"}
-.sub2:nth-child(5)::after{content:"λ"}.sub2:nth-child(6)::after{content:"∇"}.sub2:nth-child(7)::after{content:"μ"}.sub2:nth-child(8)::after{content:"π"}
-#features .f:nth-child(1)::after{content:"∑";position:absolute;right:30px;bottom:-30px;font:italic 400 150px/1 var(--serif);color:#60a5fa;opacity:.08}
-footer{position:relative;overflow:hidden;padding-top:120px}
-footer::before{content:"gate zone";position:absolute;left:50%;top:6px;transform:translateX(-50%);font:italic 500 clamp(80px,17vw,230px)/1 var(--serif);white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.11);pointer-events:none}
-.band-s{position:relative}
-@media(max-width:1020px){.glyphs{display:none}}
-@media(prefers-reduced-motion:reduce){.glyphs i{animation:none}}
-
-/* solid background */
-body::before,body::after{display:none !important}
-
-
-.hero h1 .kw{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(10px);animation:kw .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes kw{to{opacity:1;transform:none;filter:none}}
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.card{background:linear-gradient(var(--pn),var(--pn)) padding-box,conic-gradient(from var(--a),#60a5fa,#3b82f6,#60a5fa,#60a5fa) border-box;animation:cs 7s linear infinite}
-@keyframes cs{to{--a:360deg}}
-@media(prefers-reduced-motion:reduce){.kw{animation:none;opacity:1;transform:none;filter:none}.card{animation:none}}
-
-/* ===== ML Background ===== */
-#ml-bg{--c1:#60a5fa;--c2:#3b82f6;--c3:#60a5fa;--c4:#f1ece1;--k:.36;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#ml-bg.pr{--k:.2}
-#ml-bg.pr.lt{--c1:#1d4ed8;--c2:#1d4ed8;--c3:#2563eb;--c4:#161616;--k:.15}
-#ml-bg .it{position:absolute;opacity:calc(var(--o)*var(--k));animation:mlf var(--d) ease-in-out infinite alternate;will-change:transform}
-#ml-bg .fm{font:italic 400 18px 'Fraunces',Georgia,serif;white-space:nowrap}
-#ml-bg .cp{font:500 11px 'IBM Plex Mono',monospace;border:1px solid currentColor;border-radius:999px;padding:3px 11px;white-space:nowrap}
-#ml-bg .gl{font:italic 400 64px 'Fraunces',Georgia,serif;line-height:1}
-@keyframes mlf{from{transform:translate(0,0) rotate(var(--r))}to{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) + var(--dr)))}}
-body.gated #ml-bg{visibility:hidden}
-@media(prefers-reduced-motion:reduce){#ml-bg .it{animation:none;transform:rotate(var(--r))}}
-.fig figcaption{grid-column:1/-1;text-align:right}
-
-
-/* ===== round 3: working nav, live demo, set builder ===== */
-html{scroll-padding-top:96px}
-.lk{display:flex;gap:2px}.lk a{font:500 14px var(--sans);color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:99px;transition:color .2s,background .2s}
-.lk a:hover{color:var(--ink)}.lk a.on{color:var(--ink);background:rgba(96,165,250,.16)}
-.rt{display:flex;align-items:center;gap:10px}.mb{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
-.mb span{width:16px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s}.top.open .mb span:first-child{transform:translateY(3.5px) rotate(45deg)}.top.open .mb span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
-@media(max-width:1180px){.pill{display:none}}
-@media(max-width:1020px){.mb{display:flex}.lk{display:none}.top.open .lk{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:10px;border:1px solid var(--line);border-radius:28px;background:rgba(15,15,15,.96)}.top.open .lk a{padding:13px 18px}}
-.auth.ping{animation:ping 1.3s ease-out}
-@keyframes ping{0%{filter:none}30%{filter:drop-shadow(0 0 38px rgba(96,165,250,.9))}100%{filter:none}}
-/* live demo */
-.mk-q button.mk-opt{width:100%;text-align:left;background:none;color:var(--ink);font:400 15px var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
-.mk-opt:hover{border-color:rgba(96,165,250,.6)}.mk-opt.ok{border-color:#86efac;background:rgba(134,239,172,.1)}.mk-opt.ok b{color:#86efac}.mk-opt.no{border-color:var(--bad);background:rgba(255,154,133,.1)}.mk-opt.no b{color:var(--bad)}
-.mk-q .nat{max-width:260px;margin-top:4px}.mk-q .ns{display:block;color:var(--mut);font-size:13px;margin:-8px 0 12px}
-.mk-act .sp{flex:1}.mk-act .btn:disabled{opacity:.4;cursor:not-allowed}
-.tip{margin-top:14px;padding:13px 20px;border-radius:22px;background:rgba(96,165,250,.09);border:1px solid rgba(96,165,250,.28);font-size:14.5px;line-height:1.55;animation:kw .4s both}
-.tip small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:3px}
-.tip.g{border-color:rgba(134,239,172,.45);background:rgba(134,239,172,.08)}.tip.b{border-color:rgba(255,154,133,.45);background:rgba(255,154,133,.08)}.tip .btn{margin-top:10px}
-.mk-grid button{display:grid;place-items:center;aspect-ratio:1;font:500 12px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;padding:0}
-.mk-grid button.d{background:rgba(147,197,253,.14);color:var(--mint);border-color:transparent}.mk-grid button.x{background:rgba(255,143,128,.14);color:var(--bad);border-color:transparent}.mk-grid button.c{border-color:var(--ac);color:var(--ac)}
-.mk-bar i{transition:width .5s}
-/* spotlight cards */
-.f:hover,.pp:hover,.step:hover,.ty:hover,.sub2:hover{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(96,165,250,.16),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
-.pp{cursor:pointer}.pp::after{content:"Practise this paper";display:block;margin-top:14px;font:500 12px var(--mono);color:var(--ac);opacity:0;transform:translateY(6px);transition:.25s}.pp:hover::after,.pp:focus-visible::after{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.tip,.auth.ping{animation:none}}
-
-/* ===== round 4: calmer, more professional look + auth card that fits every screen ===== */
-:root{--r:22px}
-section{padding-top:104px}
-.glyphs{display:none}
-.hero::before{animation:none;opacity:.45}
-h1 em{text-decoration:none}
-#ml-bg{--k:.24}
-.card,.fig,.mock,.tbl,.cdband,.stat:nth-child(n),.f:nth-child(n),.sub2:nth-child(n),.ty:nth-child(n),.step:nth-child(n),.fq:nth-child(n),.pp,.bn{border-radius:var(--r)}
-.fin{border-radius:32px;padding:80px 40px}
-.step:nth-child(n){margin-top:0}
-.ic{border-radius:14px;width:46px;height:46px}
-.f:nth-child(even) .ic,.sub2:nth-child(even) .ic{clip-path:none;border-radius:14px}
-.step::before{clip-path:none;border-radius:14px;width:46px;height:46px;margin-bottom:22px}
-.fq summary::after{border-radius:12px;width:34px;height:34px}
-.bn{aspect-ratio:auto;display:block;text-align:left;padding:28px 24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015))}
-.pp{padding:28px 24px;text-align:left}
-.cdband{padding:30px 36px}
-.cd{border-radius:18px;padding:16px 26px}
-.eye{border-radius:10px;padding:6px 14px}
-.tape{margin-top:64px}
-.sub2{cursor:default}
-.sub2 .chips i{cursor:default}
-.syl-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px 22px;border:1px dashed rgba(96,165,250,.4);border-radius:var(--r);background:rgba(96,165,250,.06)}
-.syl-cta p{color:var(--mut);font-size:14.5px;margin:0}
-
-/* sign-in card: scales with the window height so nothing is cut off at 100% zoom */
-.auth{top:clamp(76px,11vh,92px)}
-.auth .card{max-height:calc(100vh - clamp(92px,13vh,112px));overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(96,165,250,.35) transparent;padding:clamp(16px,3.2vh,32px) clamp(20px,2.2vw,30px);border-radius:var(--r);animation:none;
-  background:linear-gradient(var(--pn),var(--pn)) padding-box,linear-gradient(160deg,#60a5fa,rgba(96,165,250,.14) 55%,#2563eb) border-box;box-shadow:0 40px 90px -45px rgba(59,130,246,.45)}
-.auth .card::-webkit-scrollbar{display:block;width:6px}.auth .card::-webkit-scrollbar-thumb{background:rgba(96,165,250,.35);border-radius:6px}
-.auth .card h2{font-size:clamp(25px,4.6vh,34px)}
-.auth .card .s{margin:clamp(2px,.8vh,8px) 0 clamp(10px,2.2vh,20px);font-size:clamp(13px,1.9vh,15px)}
-.auth .tabs{margin-bottom:clamp(2px,1vh,10px)}
-.auth .tabs button{padding:clamp(6px,1.2vh,9px)}
-.auth label{margin:clamp(8px,1.8vh,16px) 0 clamp(4px,.8vh,7px)}
-.auth input{padding:clamp(9px,1.7vh,14px) 18px;border-radius:14px}
-.auth .go{margin-top:clamp(10px,1.8vh,16px);padding:clamp(10px,1.7vh,13px) 22px}
-.auth .msg{min-height:0;margin-top:10px;font-size:13.5px}.auth .msg:empty{display:none}
-.lr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.lnk{background:none;border:0;padding:0;cursor:pointer;color:var(--pen);font:500 12.5px var(--sans)}.lnk:hover{text-decoration:underline}
-@media(max-height:680px){.auth .card .s{display:none}.auth .card h2{margin-bottom:10px}}
-@media(max-width:1020px){.auth .card{max-height:none;overflow:visible}}
-@media(max-width:760px){.syl-cta{padding:14px 16px}.fin{padding:56px 22px;border-radius:26px}.bn{padding:22px 18px}}
-
-/* ===== round 5: use the full width, less scrolling, sign-in column with extras ===== */
-@media(min-width:1021px){
- .wrap{max-width:1440px;grid-template-columns:minmax(0,1fr) 380px;gap:44px}
- .auth{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - clamp(76px,11vh,92px) - 12px);overflow-y:auto;overflow-x:hidden;padding:2px 2px 4px;scrollbar-width:none}
- .auth::-webkit-scrollbar{display:none}
- .auth .card{max-height:none;overflow:visible;flex:none}
- .faq{grid-template-columns:1fr 1fr;align-items:start}
+/* Responsive */
+@media(max-width:1100px){
+  .nav-links,.nav-count{display:none}
+  .mb{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .bd-grid{grid-template-columns:1fr}
+  .flow-diagram{grid-template-columns:1fr;gap:16px}
+  .flow-svg{display:none}
+  .fit-box{grid-template-columns:1fr}
+  .fit-tabs{border-right:0;border-bottom:3px solid var(--border)}
+  .fit-panel{grid-template-columns:1fr}
+  .papers-grid,.steps-grid{grid-template-columns:1fr 1fr}
+  .pat-grid,.faq-grid{grid-template-columns:1fr;gap:32px}
 }
-.wd{flex:none;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));padding:14px 18px}
-.wd small{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.cdw b{display:block;font:500 26px var(--mono);letter-spacing:-.03em;margin-top:4px}
-.cdw b u{text-decoration:none;font-size:.45em;color:var(--ac2);margin:0 .5em 0 .12em}
-.tl ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;color:var(--ink);line-height:1.35}
-.tl li{display:flex;gap:7px}.tl li::before{content:"✓";color:var(--mint);flex:none}
-.pq>div{display:flex;gap:8px;margin-top:10px}
-.pq button{flex:1;font:600 12.5px var(--sans);color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px 6px;cursor:pointer;transition:.18s}
-.pq button:hover{border-color:var(--ac);color:var(--ac);background:rgba(96,165,250,.1)}
-@media(min-width:1021px) and (max-height:940px){.pq{display:none}}
-@media(min-width:1021px) and (max-height:780px){.tl{display:none}}
-@media(max-width:1020px){.auth{display:flex;flex-direction:column;gap:12px}}
-section{padding-top:76px}
-.hero{padding-top:124px}
-section#preview{padding-top:36px}
-.tape{margin-top:44px}
-h1{font-size:clamp(40px,5vw,70px);margin:20px 0 18px}
-h2{font-size:clamp(30px,3.3vw,46px);margin-top:14px}
-.lede{font-size:17px;margin-top:14px}
-.cta{margin-top:26px}
-.fig{margin-top:30px}
-.stats{margin-top:20px}.stat{padding:16px 20px}
-.grid3,.papers,.steps,.subs2,.tbl,.mock{margin-top:28px}
-.types{margin-top:14px}
-.faq{margin-top:26px}
-.f{padding:22px}.f h3{font-size:19px}.f p{font-size:14px;margin-top:6px}
-.ic{margin-bottom:14px}
-.sub2{padding:24px 24px 22px}.chips{margin-top:14px}
-.step{padding:22px 20px}.step::before{margin-bottom:16px}.step p{font-size:14px}
-.pp{padding:20px}.pp b{font-size:40px}
-.ty{padding:24px}.ty h3{font-size:30px}
-.tr{padding:14px 22px}
-.fq summary{font-size:18px;padding:16px 22px}.fq p{padding:0 22px 20px;font-size:14.5px}
-.fin{padding:60px 32px}
-footer{margin-top:56px;padding-top:96px}
-#features .f:nth-child(n){grid-column:auto}
-#features .f:nth-child(1)::after{font-size:110px;right:18px;bottom:-22px}
-@media(max-width:760px){.faq{grid-template-columns:1fr}}
-
-/* ===== round 6: one scroll for the whole page, content in both columns ===== */
-.card.ping{animation:ping 1.3s ease-out}
-@media(min-width:1021px){
- .wrap{grid-template-columns:minmax(0,1fr) 420px;gap:44px;align-items:start}
- .auth{position:static;display:block;max-height:none;overflow:visible;padding:0}
- .rcol{min-width:0}
+@media(max-width:720px){
+  :root{--section-pad:56px}
+  .hero{padding:96px 0 52px}
+  .bento-pair,.papers-grid,.steps-grid,.trust-pair{grid-template-columns:1fr}
+  .mk-body{grid-template-columns:1fr}
+  .mk-side{border-left:0;border-top:3px solid var(--border)}
+  .pill-in{display:none}
+  .tr{grid-template-columns:1fr 74px 70px;padding:13px 14px}
+  .fin-card{padding:36px 20px}
+  .ft-inner{flex-direction:column;align-items:flex-start}
+  .fab-mail,.fab-demo{display:none}
+  .fab-stack{right:14px;bottom:14px}
 }
-.rcol{padding-top:98px}
-.rcol section{padding-top:56px}
-.rcol .wd.cov{margin-top:14px}
-.rcol h2{font-size:30px;line-height:1.08}
-.rcol .papers{grid-template-columns:1fr 1fr}
-.rcol .types,.rcol .steps,.rcol .faq{grid-template-columns:1fr}
-.rcol .step:nth-child(n){margin-top:0}
-.rcol .tr{grid-template-columns:1fr 84px 58px;padding:12px 16px;font-size:14px}
-.rcol .ty h3{font-size:26px}.rcol .ty{padding:20px 22px}
-.rcol .fin{padding:36px 22px;border-radius:26px}.rcol .fin h2{font-size:28px}
-.rcol .fq summary{font-size:16.5px;padding:14px 18px}.rcol .fq p{padding:0 18px 18px}
-.rcol .pp b{font-size:34px}
-.cov ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
-.cov li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;position:relative}
-.cov li span{color:var(--ink)}.cov li b{font:500 12px var(--mono);color:var(--mint)}
-.cov li i{grid-column:1/-1;display:block;height:4px;border-radius:99px;background:var(--gr);opacity:.85}
-.cov li::after{content:"";grid-column:1/-1;grid-row:3;height:0}
-.rcol .th{font-size:10px;letter-spacing:.05em}.rcol .tr.th span{white-space:nowrap}.rcol .eye::before{display:none}
-.ft{max-width:1360px;width:calc(100% - 80px);margin:56px auto 0}
-@media(max-width:1020px){.rcol{padding-top:0}.rcol .auth{padding-top:80px}.ft{width:calc(100% - 40px)}}
-@media(max-width:760px){.rcol .papers{grid-template-columns:1fr 1fr}}
-
-/* ===== round 7: polish, accessibility, footer, mobile bar ===== */
-.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ac);color:#06101f;padding:10px 16px;border-radius:12px;font-weight:600;transition:top .2s}.skip:focus{top:12px}
-#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:150;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#60a5fa,#3b82f6);pointer-events:none}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-#totop{position:fixed;right:22px;bottom:22px;z-index:120;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(18,18,18,.9);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;backdrop-filter:blur(8px)}
-#totop.on{opacity:1;pointer-events:auto;transform:none}#totop:hover{border-color:var(--ac);color:var(--ac)}
-#mcta{display:none}
-@media(max-width:1020px){#mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:130;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(14,14,14,.94);backdrop-filter:blur(12px);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}#mcta.on{transform:none}#mcta span{font-size:14px;color:var(--mut)}#totop{bottom:86px}}
-.mk-body{grid-template-columns:1fr 200px}
-.mk-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn:active{transform:translateY(1px) scale(.985)}
-.rcol .pp,.rcol .ty,.rcol .fq,.rcol .step,.f,.sub2{transition:border-color .2s,transform .2s,background .2s}
-.rcol .pp:hover,.rcol .ty:hover,.rcol .step:hover,.f:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.5)}
-.sub2:hover{border-color:rgba(96,165,250,.4)}
-.ft{border-top:1px solid var(--line);padding:56px 0 30px;background:none}
-.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
-.fgrid p{color:var(--mut);font-size:14px;max-width:320px;margin-top:10px;line-height:1.55}
-.fgrid b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
-.fgrid a{display:block;color:var(--ink);font-size:14.5px;padding:5px 0;text-decoration:none;opacity:.85}.fgrid a:hover{color:var(--ac);opacity:1}
-.fbrand{font:500 28px var(--serif)}.fbrand em{color:var(--ac)}
-.fbase{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
-@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-footer.ft{text-align:left;font:400 14px var(--sans);padding-top:56px;overflow:visible}footer.ft::before,footer.ft::after{display:none!important}.fbase{padding-right:60px}
-@media(prefers-reduced-motion:reduce){#prog,#totop,#mcta{transition:none}}
-
-/* ===== round 8: new logo ===== */
-.brand{gap:10px;font-size:23px}
-.brand .logo{flex:none;filter:drop-shadow(0 4px 14px rgba(59,130,246,.5));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.brand:hover .logo{transform:rotate(-7deg) scale(1.07)}
-.brand .wm{font-weight:500;letter-spacing:-.025em}
-.brand .wm b{font-weight:500;font-style:italic;background:linear-gradient(120deg,#93c5fd,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
-.logo .lp{transform-box:fill-box;transform-origin:center;animation:lpulse 3.2s ease-in-out infinite}
-@keyframes lpulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.22);opacity:1}}
-.fbrand{display:flex;align-items:center;gap:10px}.fbrand .logo{filter:drop-shadow(0 6px 14px rgba(59,130,246,.35))}
-@media(prefers-reduced-motion:reduce){.logo .lp{animation:none}}
-
-/* keep the logo and Sign in on one line on narrow phones */
-.brand,.brand .wm{white-space:nowrap}.brand,.rt{flex:none}.btn{white-space:nowrap}
-@media(max-width:420px){.brand{gap:7px;font-size:20px}.brand .logo{width:30px;height:30px}.top{padding:8px 8px 8px 12px}#navIn{padding:8px 14px!important;font-size:13.5px}.mb{width:36px;height:36px}.rt{gap:6px}}
+@media(prefers-reduced-motion:reduce){
+  .mft-track,.mq-track,.mft-dot{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gzg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gzg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><symbol id="gz-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0b1220"/><circle cx="20" cy="20" r="19.2" fill="none" stroke="#3b82f6" stroke-width="1.6"/><g stroke="#60a5fa" stroke-opacity=".6" stroke-width="1.2"><path d="M10 12L20 15M10 12L20 25M10 20L20 15M10 20L20 25M10 28L20 15M10 28L20 25M20 15L30 20M20 25L30 20"/></g><g fill="#60a5fa"><circle cx="10" cy="12" r="2.6"/><circle cx="10" cy="20" r="2.6"/><circle cx="10" cy="28" r="2.6"/><circle cx="20" cy="15" r="2.6"/><circle cx="20" cy="25" r="2.6"/></g><circle cx="30" cy="20" r="3.2" fill="#fff"/></symbol></defs></svg><a class="skip" href="#auth">Skip to sign in</a><div id="prog" aria-hidden="true"></div>
-<canvas id="bg"></canvas><div class="warp"></div><div class="vig"></div>
+<body class="gz-land">
+<a class="skip" href="#auth">Skip to sign in</a>
 
-<header class="top" id="top">
-  <a class="brand" href="#top" style="text-decoration:none;color:inherit"><svg class="logo" width="36" height="36" aria-hidden="true"><use href="#gz-logo"/></svg><span class="wm">gate <b>zone</b></span></a>
-  <nav class="lk" aria-label="Sections"><a href="#preview">Try it</a><a href="#features">Features</a><a href="#subjects">Syllabus</a><a href="#papers">Papers</a><a href="#faq">FAQ</a></nav>
-  <div class="rt"><span class="pill" id="pillCount">GATE DA 2027</span><a class="btn p" id="navIn" href="#auth" style="padding:9px 18px">Sign in</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
-</header>
+<!-- Translucent Dark Glass Navbar -->
+<header class="nav" id="topNav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="wm">gate <b>zone</b></span>
+      <span class="brand-home">HOME</span>
+    </a>
 
-<div class="wrap">
-  <main>
-    <section class="hero"><div class="glyphs" aria-hidden="true"><i>∑</i><i>∇</i><i>∫</i><i>λ</i></div>
-      <span class="eye">GATE DA · Practice studio</span>
-      <h1>Train on the <em>math</em> behind the machines.</h1>
-      <p class="lede">A focused practice studio for GATE Data Science &amp; AI. Build equal-split sets across subjects and topics, drill past papers, and track every question you save.</p>
-      <div class="cta"><a class="btn p" href="#auth" id="ctaReg">Create free account</a><a class="btn g" href="#preview">See it in action</a></div>
-      <figure class="fig rv" role="img" aria-label="Gradient descent walking down a loss surface"><svg viewBox="0 0 560 200" fill="none" aria-hidden="true"><g stroke="rgba(241,236,225,.18)"><ellipse cx="410" cy="105" rx="150" ry="92"/><ellipse cx="410" cy="105" rx="108" ry="66"/><ellipse cx="410" cy="105" rx="68" ry="40"/><ellipse cx="410" cy="105" rx="30" ry="17"/></g><path class="path" d="M60 22C150 30 230 150 330 128S392 110 410 105" stroke="#60a5fa" stroke-width="2.5"/><g fill="#121212" stroke="#60a5fa" stroke-width="2"><circle cx="60" cy="22" r="5"/><circle cx="184" cy="82" r="4"/><circle cx="330" cy="128" r="4"/></g><circle cx="410" cy="105" r="7" fill="#60a5fa"/><text x="60" y="48" fill="#a09f9a" font-family="IBM Plex Mono" font-size="11">θ₀</text><text x="424" y="92" fill="#60a5fa" font-family="IBM Plex Mono" font-size="11">θ*</text></svg><figcaption>θ ← θ − η∇L(θ)</figcaption></figure><div class="stats">
-        <div class="glass stat"><b>1,415</b><span>Questions</span></div>
-        <div class="glass stat"><b>8</b><span>Subjects</span></div>
-        <div class="glass stat"><b>2024–26</b><span>Past papers</span></div>
-        <div class="glass stat"><b>MCQ·MSQ·NAT</b><span>All types</span></div>
-      </div>
-    </section>
-
-    <div class="tape" aria-hidden="true"><div class="tk"><span>Backpropagation</span><span>Self-attention</span><span>Eigenvalues</span><span>Bayes' theorem</span><span>Gradient descent</span><span>Transformers</span><span>CNN</span><span>LSTM</span><span>SVD</span><span>Softmax</span><span>NLP</span><span>KL divergence</span><span>Backpropagation</span><span>Self-attention</span><span>Eigenvalues</span><span>Bayes' theorem</span><span>Gradient descent</span><span>Transformers</span><span>CNN</span><span>LSTM</span><span>SVD</span><span>Softmax</span><span>NLP</span><span>KL divergence</span></div></div><section id="preview">
-      <span class="eye rv">Inside the studio</span>
-      <h2 class="rv" style="margin-top:16px">Practise like it’s<br>exam day.</h2>
-      <p class="lede rv">A clean question view with a timer, a question map, instant checking and a tutor one click away. This one is live, so try it.</p>
-      <div class="glass mock rv" id="demo">
-        <div class="mk-top"><span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span><b>Practice session · live demo</b><em id="dt">◷ 00:00</em></div>
-        <div class="mk-body">
-          <div class="mk-q" id="dq"></div>
-          <div class="mk-side"><small id="dsm">Question map</small><div class="mk-grid" id="dm"></div><div class="mk-bar"><i id="db" style="width:0"></i></div><small id="ds"></small></div>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+      <div class="nav-item"><a class="nav-link" href="#preview">Try It</a></div>
+      <div class="nav-item">
+        <a class="nav-link" href="#features">Studio <span class="nav-caret">▾</span></a>
+        <div class="nav-dd">
+          <a href="#features">Built Differently</a>
+          <a href="#preview">Interactive Demo</a>
+          <a href="#how">How It Works</a>
         </div>
       </div>
-      <div class="grid3">
-        <div class="glass f rv"><div class="ic">◷</div><h3>Practice or timed</h3><p>Learn at your pace, or race the clock the way the real paper does.</p></div>
-        <div class="glass f rv"><div class="ic">✦</div><h3>Hint ladder</h3><p>Hints get more specific one step at a time, so you stay in charge of the answer.</p></div>
-        <div class="glass f rv"><div class="ic">▤</div><h3>Full explanations</h3><p>Every option is explained, with the working and the trap it was built on.</p></div>
+      <div class="nav-item">
+        <a class="nav-link" href="#subjects">Syllabus <span class="nav-caret">▾</span></a>
+        <div class="nav-dd">
+          <a href="#subjects">8 Subjects &amp; 61 Topics</a>
+          <a href="#papers">GATE 2024–26 Papers</a>
+          <a href="#pattern">65-Q Exam Pattern</a>
+        </div>
       </div>
-    </section>
+      <div class="nav-item"><a class="nav-link" href="#papers">Papers</a></div>
+      <div class="nav-item"><a class="nav-link" href="#faq">FAQ</a></div>
+    </nav>
 
-    <section id="features">
-      <span class="eye rv">Built for the exam</span>
-      <h2 class="rv" style="margin-top:16px">Everything a GATE DA<br>aspirant needs.</h2>
-      <div class="grid3">
-        <div class="glass f rv"><div class="ic">▦</div><h3>Custom practice sets</h3><p>Pick subjects and topics, set a length, and every set is split equally across what you chose.</p></div>
-        <div class="glass f rv"><div class="ic">▤</div><h3>Question library</h3><p>Browse the full bank, including GATE 2024–2026 past papers, filtered by year, subject, topic and type.</p></div>
-        <div class="glass f rv"><div class="ic">◷</div><h3>Full mock paper</h3><p>Sit a complete GATE DA style paper in one go and see how you really stand.</p></div>
-        <div class="glass f rv"><div class="ic">∑</div><h3>MCQ, MSQ &amp; NAT</h3><p>Practise exactly the formats the real paper uses, with marks and negative marking in mind.</p></div>
-        <div class="glass f rv"><div class="ic">✦</div><h3>Hints &amp; explanations</h3><p>Stuck? Ask for a nudge or a full walkthrough without leaving the question.</p></div>
-        <div class="glass f rv"><div class="ic">⌘</div><h3>Saved questions</h3><p>Bookmark the tricky ones and come back to them before the exam.</p></div>
-        <div class="glass f rv"><div class="ic">◈</div><h3>Review your mistakes</h3><p>Go back through what you got wrong and see the solution next to your answer.</p></div>
-        <div class="glass f rv"><div class="ic">▲</div><h3>Progress tracking</h3><p>Sessions, scores and topic-wise accuracy are stored in your account so you can see what to fix.</p></div>
-        <div class="glass f rv"><div class="ic">◉</div><h3>Your own account</h3><p>Sign in with your email and a password so your sets and saves are yours.</p></div>
-      </div>
-    </section>
-
-    <section id="subjects">
-      <span class="eye rv">Syllabus</span>
-      <h2 class="rv" style="margin-top:16px">Eight subjects.<br>Sixty-one topics.</h2>
-      <p class="lede rv">The whole GATE DA syllabus, organised by subject and topic, with the number of questions available in each.</p>
-      <div class="subs2"><div class="glass sub2 rv"><div class="sh"><div class="ic">✦</div><div><h3>Artificial Intelligence</h3><span>191 questions · 6 topics</span></div></div><div class="chips"><i>Uninformed search</i><i>Informed search &amp; heuristics</i><i>Adversarial search</i><i>Propositional &amp; predicate logic</i><i>Reasoning under uncertainty</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">∫</div><div><h3>Calculus &amp; Optimization</h3><span>149 questions · 6 topics</span></div></div><div class="chips"><i>Limits &amp; continuity</i><i>Differentiability &amp; MVT</i><i>Taylor series</i><i>Maxima, minima &amp; convexity</i><i>Gradient methods</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">▤</div><div><h3>Database Management</h3><span>218 questions · 10 topics</span></div></div><div class="chips"><i>ER model</i><i>Relational model &amp; keys</i><i>Relational algebra</i><i>Tuple relational calculus</i><i>SQL</i><i>FDs &amp; normal forms</i><i>Indexing &amp; B-trees</i><i>Data transformation</i><i>Warehouse &amp; OLAP</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">⌘</div><div><h3>Programming, DS &amp; Algorithms</h3><span>207 questions · 9 topics</span></div></div><div class="chips"><i>Python objects &amp; mutability</i><i>Python functions &amp; scope</i><i>Complexity &amp; recurrences</i><i>Arrays, stacks &amp; lists</i><i>Trees, BSTs &amp; heaps</i><i>Hashing</i><i>Searching &amp; sorting</i><i>Graphs &amp; shortest paths</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">▦</div><div><h3>Linear Algebra</h3><span>201 questions · 8 topics</span></div></div><div class="chips"><i>Vector spaces</i><i>Matrices</i><i>Rank &amp; nullity</i><i>Determinants</i><i>Eigenvalues &amp; eigenvectors</i><i>Quadratic forms</i><i>Projections, LU &amp; SVD</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">◉</div><div><h3>Machine Learning</h3><span>185 questions · 9 topics</span></div></div><div class="chips"><i>Regression &amp; ridge</i><i>Logistic regression &amp; metrics</i><i>kNN, Naive Bayes, LDA</i><i>SVM</i><i>Trees &amp; ensembles</i><i>Bias–variance</i><i>Neural networks &amp; backprop</i><i>Clustering &amp; PCA</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">Σ</div><div><h3>Probability &amp; Statistics</h3><span>234 questions · 9 topics</span></div></div><div class="chips"><i>Counting</i><i>Conditional probability</i><i>Bayes theorem</i><i>Random variables</i><i>Discrete distributions</i><i>Continuous distributions</i><i>Joint distributions &amp; covariance</i><i>CLT &amp; inference</i><i>Mixed</i></div></div><div class="glass sub2 rv"><div class="sh"><div class="ic">A</div><div><h3>General Aptitude</h3><span>30 questions · 4 topics</span></div></div><div class="chips"><i>Verbal ability</i><i>Numerical ability</i><i>Spatial reasoning</i><i>Analytical reasoning</i></div></div></div>
-      <div class="syl-cta rv"><p>Practice sets are built inside the studio. Pick any subjects and topics once you are signed in.</p><a class="btn g sm" href="#auth">Sign in to practise</a></div>
-      </section>  </main>
-
-  <aside class="rcol">
-  <div class="auth" id="auth">
-    <div class="glass card" id="card">
-      <div id="vOut">
-        <h2>Welcome</h2>
-        <p class="s">Sign in or register to open the practice studio.</p>
-        <div class="tabs"><button id="tIn" class="on" type="button">Sign in</button><button id="tUp" type="button">Register</button></div>
-        <form id="f" autocomplete="on" novalidate>
-          <label for="uid">Email</label><input id="uid" type="email" autocomplete="email" placeholder="you@example.com">
-          <div class="lr"><label for="pw">Password</label><button type="button" id="forgot" class="lnk">Forgot password?</button></div><input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters">
-          <div id="pw2w" hidden><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat password"></div>
-          <button class="btn p go" id="sub" type="submit">Sign in</button>
-          <p class="msg" id="msg" role="status"></p>
-        </form>
-      </div>
-      <div id="vIn" hidden>
-        <div class="av" id="av">G</div>
-        <h2>You’re signed in</h2>
-        <p class="s">Signed in as</p><div class="uid" id="who"></div>
-        <div class="row"><a class="btn p" href="practice.html" style="text-align:center">Open practice studio →</a><button class="btn g" id="out" type="button">Sign out</button></div>
-        <p class="msg ok" id="msgIn"></p>
-      </div>
+    <div class="nav-right">
+      <span class="nav-count" id="pillCount">GATE DA 2027</span>
+      <a class="pill-in" href="#auth" data-m="in">Sign In</a>
+      <a class="pill-up" href="#auth" data-m="up" id="navIn">Sign Up</a>
+      <button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
-  <div class="wd cov rv"><small>Question bank · 1,415 questions</small><ul><li><span>Artificial Intelligence</span><b>191</b><i style="width:82%"></i></li><li><span>Calculus &amp; Optimization</span><b>149</b><i style="width:64%"></i></li><li><span>Database Management</span><b>218</b><i style="width:93%"></i></li><li><span>Programming, DS &amp; Algorithms</span><b>207</b><i style="width:88%"></i></li><li><span>Linear Algebra</span><b>201</b><i style="width:86%"></i></li><li><span>Machine Learning</span><b>185</b><i style="width:79%"></i></li><li><span>Probability &amp; Statistics</span><b>234</b><i style="width:100%"></i></li><li><span>General Aptitude</span><b>30</b><i style="width:13%"></i></li></ul></div>
-    <section id="papers">
-      <span class="eye rv">Past papers</span>
-      <h2 class="rv" style="margin-top:16px">The real papers,<br>ready to practise.</h2>
-      <div class="papers">
-        <div class="glass pp rv"><small>GATE</small><b>2024</b><span>65 questions</span><p>Official answers and source notes.</p></div>
-        <div class="glass pp rv"><small>GATE</small><b>2025</b><span>65 questions</span><p>Official answers and source notes.</p></div>
-        <div class="glass pp rv"><small>GATE</small><b>2026</b><span>65 questions</span><p>Official answers and source notes.</p></div>
-        <div class="glass pp bank rv"><small>PLUS</small><b>1,220</b><span>bank questions</span><p>Extra practice built topic by topic.</p></div>
-      </div>
-    </section>
-
-    <section id="pattern">
-      <span class="eye rv">Know the paper</span>
-      <h2 class="rv" style="margin-top:16px">GATE DA<br>at a glance.</h2>
-      <div class="glass tbl rv">
-        <div class="tr th"><span>Section</span><span>Questions</span><span>Marks</span></div>
-        <div class="tr"><span>General Aptitude</span><span>10</span><span>15</span></div>
-        <div class="tr"><span>Core subjects (DA)</span><span>55</span><span>85</span></div>
-        <div class="tr tt"><span>Total · 3 hours</span><span>65</span><span>100</span></div>
-      </div>
-      <div class="types">
-        <div class="glass ty rv"><h3>MCQ</h3><div class="tb"><i style="width:49%"></i></div><span>693 questions</span><p>One correct option. A wrong answer costs ⅓ mark on a 1-mark question and ⅔ on a 2-mark question.</p></div>
-        <div class="glass ty rv"><h3>MSQ</h3><div class="tb"><i style="width:21%"></i></div><span>295 questions</span><p>One or more correct options. No negative marking, and no partial credit.</p></div>
-        <div class="glass ty rv"><h3>NAT</h3><div class="tb"><i style="width:30%"></i></div><span>427 questions</span><p>Type the numerical answer yourself. No options and no negative marking.</p></div>
-      </div>
-      <p class="note rv">Always confirm dates and rules on the official GATE website.</p>
-    </section>
-
-    <section>
-      <span class="eye rv">How it works</span>
-      <h2 class="rv" style="margin-top:16px">From sign-up to<br>solving in a minute.</h2>
-      <div class="steps">
-        <div class="glass step rv"><h3>Create your account</h3><p>Register with your email and a password.</p></div>
-        <div class="glass step rv"><h3>Build your set</h3><p>Select subjects and topics, then choose how many questions, or start a full mock paper.</p></div>
-        <div class="glass step rv"><h3>Practise &amp; learn</h3><p>Solve, ask for a hint, check the explanation and save the hard ones.</p></div>
-        <div class="glass step rv"><h3>Review &amp; improve</h3><p>Look back at mistakes and your topic-wise progress, then go again on the weak spots.</p></div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <span class="eye rv">Questions</span>
-      <h2 class="rv" style="margin-top:16px">Good to know.</h2>
-      <div class="faq"><details class="glass fq rv"><summary>Is Gate Zone really free?</summary><p>Yes. Create an account with your email and a password and everything in the studio is open to you.</p></details><details class="glass fq rv"><summary>Which exam is it for?</summary><p>GATE Data Science &amp; Artificial Intelligence (DA). Every subject and topic follows the DA syllabus.</p></details><details class="glass fq rv"><summary>Are the past papers included?</summary><p>GATE 2024, 2025 and 2026 are in the library, 65 questions each, with the official answers and source notes.</p></details><details class="glass fq rv"><summary>Can I practise only what I am weak at?</summary><p>Yes. Pick any subjects and topics, set the length, and the set is split equally across your choice. You can also filter the library by year, type, subject and topic.</p></details><details class="glass fq rv"><summary>Is there negative marking?</summary><p>It follows the real paper: a wrong MCQ costs one third of the marks on a 1-mark question and two thirds on a 2-mark question. MSQ and NAT have no negative marking.</p></details><details class="glass fq rv"><summary>Do I need to install anything?</summary><p>No. It runs in your browser. Your saved questions, sessions and progress sit in your account.</p></details></div>
-    </section>
-
-    <section class="final">
-      <div class="glass fin rv"><h2>Your GATE DA prep,<br>in one place.</h2><p>Create a free account and build your first set in under a minute.</p><a class="btn p" href="#auth" style="margin-top:6px">Create free account</a></div>
-    </section>
-
-  </aside>
+</header>
+<div class="mob-drawer" id="mobDrawer" aria-label="Mobile menu">
+  <a href="#preview">Try live demo <span>→</span></a>
+  <a href="#features">Built differently <span>→</span></a>
+  <a href="#subjects">Syllabus (8 subjects) <span>→</span></a>
+  <a href="#papers">Past papers (2024–26) <span>→</span></a>
+  <a href="#faq">FAQ <span>→</span></a>
+  <a href="#auth" data-m="in">Sign in / Register <span>→</span></a>
 </div>
-<button type="button" id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<div id="mcta"><span>Ready to practise?</span><a class="btn p" href="#auth">Sign in / Register</a></div>
-<footer class="ft">
-  <div class="fgrid">
-    <div><div class="fbrand"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#gz-logo"/></svg><span>gate <em>zone</em></span></div><p>A focused practice studio for GATE Data Science &amp; AI. Built to make every study hour count.</p></div>
-    <div><b>Explore</b><a href="#preview">Live demo</a><a href="#features">Features</a><a href="#subjects">Syllabus</a></div>
-    <div><b>Prepare</b><a href="#papers">Past papers</a><a href="#pattern">Exam pattern</a><a href="#faq">FAQ</a></div>
-    <div><b>Account</b><a href="#auth" data-m="in">Sign in</a><a href="#auth" data-m="up">Create account</a></div>
+
+<main id="top">
+  <!-- 3. Hero Section -->
+  <section class="band band-black hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>GATE DA 2027.<br>Train on the <em class="hl">math.</em></h1>
+          <p class="hero-sub">A focused practice studio for GATE Data Science &amp; AI. Build equal-split sets across subjects and topics, drill past papers, and track every question you save.</p>
+          <ul class="hero-checks">
+            <li><span class="chk-sq" aria-hidden="true">✓</span><span>Built specifically for GATE DA — not repurposed CSE material</span></li>
+            <li><span class="chk-sq" aria-hidden="true">✓</span><span>Equal-split practice sets across 8 subjects &amp; 61 granular topics</span></li>
+            <li><span class="chk-sq" aria-hidden="true">✓</span><span>Official GATE 2024, 2025 &amp; 2026 papers + full 65-question mock exam</span></li>
+            <li><span class="chk-sq" aria-hidden="true">✓</span><span>Step-by-step hint ladder, full explanations &amp; mistake review</span></li>
+          </ul>
+          <div class="hero-ctas">
+            <a class="btn-nb primary" href="#auth" id="ctaReg">Create free account <span class="arr">→</span></a>
+            <a class="btn-nb" href="#preview">Try live demo</a>
+          </div>
+          <a class="hero-guide" href="#pattern">
+            <span class="hero-guide-l">
+              <span class="hero-guide-ic" aria-hidden="true">◷</span>
+              <span>GATE DA 2027 countdown: <b id="cd">--d --h --m --s</b></span>
+            </span>
+            <span class="arr">→</span>
+          </a>
+          <div class="hero-foot">
+            <span><b>1,415</b> Questions</span>
+            <span><b>8</b> Subjects</span>
+            <span><b>2024–26</b> Past papers</span>
+            <span><b>MCQ · MSQ · NAT</b> All formats</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- Sign-in / Register Card -->
+          <div class="auth-box" id="auth">
+            <div id="card">
+              <div id="vOut">
+                <div class="auth-head">
+                  <h2>Studio Access</h2>
+                  <span class="tag-mono light">Free</span>
+                </div>
+                <p class="auth-sub">Sign in or register to launch the full practice studio.</p>
+                <div class="tabs">
+                  <button id="tIn" class="on" type="button">Sign in</button>
+                  <button id="tUp" type="button">Register</button>
+                </div>
+                <form id="f" autocomplete="on" novalidate>
+                  <label for="uid">Email</label>
+                  <input id="uid" type="email" autocomplete="email" placeholder="you@example.com">
+                  <div class="lr">
+                    <label for="pw">Password</label>
+                    <button type="button" id="forgot" class="lnk">Forgot password?</button>
+                  </div>
+                  <input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+                  <div id="pw2w" hidden>
+                    <label for="pw2">Confirm password</label>
+                    <input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat password">
+                  </div>
+                  <button class="btn-nb primary go" id="sub" type="submit">Sign in <span class="arr">→</span></button>
+                  <p class="msg" id="msg" role="status"></p>
+                </form>
+              </div>
+              <div id="vIn" hidden>
+                <div class="av" id="av">G</div>
+                <h2>You’re signed in</h2>
+                <p class="auth-sub">Signed in as</p>
+                <div class="uid" id="who"></div>
+                <div class="auth-row">
+                  <a class="btn-nb primary" href="practice.html">Open practice studio <span class="arr">→</span></a>
+                  <button class="btn-nb sm" id="out" type="button">Sign out</button>
+                </div>
+                <p class="msg ok" id="msgIn"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Stacked/Paired Bento Promo Cards -->
+          <div class="bento-pair">
+            <a class="hero-bento pink" href="#preview">
+              <div class="hb-top"><span class="hb-tag">Practice Bank</span><span class="hb-ic">∑</span></div>
+              <div class="hb-stat">1,415+ Qs</div>
+              <p>Equal-split sets across all 8 subjects with hints &amp; full solutions.</p>
+              <span class="hb-btn">Try demo →</span>
+            </a>
+            <a class="hero-bento sky" href="#papers">
+              <div class="hb-top"><span class="hb-tag">Mock Engine</span><span class="hb-ic">◷</span></div>
+              <div class="hb-stat">2024–26</div>
+              <p>Official GATE DA papers plus full 65-Q, 100-mark timed exams.</p>
+              <span class="hb-btn">See papers →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Topics & Past Papers Marquee Strip -->
+  <section class="band band-black marquee-strip" aria-label="Syllabus bank highlights">
+    <div class="container">
+      <div class="strip-head rv">
+        <div>
+          <h2>Eight subjects. <em class="hl">Every topic.</em></h2>
+          <p class="sec-sub">Organised straight from the official GATE DA syllabus — drill one topic or mix the entire bank.</p>
+        </div>
+        <a class="btn-nb" href="#subjects">Explore syllabus <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="mq-wrap">
+      <div class="mq-track">
+        <div class="topic-card"><div class="tc-art">Σ</div><span class="tc-badge">234 Qs <small>DA</small></span><div class="tc-body c0"><div><h3>Probability &amp; Statistics</h3><p>9 topics · Bayes to CLT</p></div><span class="tc-pill">Highest Weightage</span></div></div>
+        <div class="topic-card"><div class="tc-art">⋈</div><span class="tc-badge">218 Qs <small>DA</small></span><div class="tc-body c1"><div><h3>Database Management</h3><p>10 topics · SQL to OLAP</p></div><span class="tc-pill">B-Trees &amp; FDs</span></div></div>
+        <div class="topic-card"><div class="tc-art">{ }</div><span class="tc-badge">207 Qs <small>DA</small></span><div class="tc-body c2"><div><h3>Programming &amp; DSA</h3><p>9 topics · Python &amp; Graphs</p></div><span class="tc-pill">Code Tracing</span></div></div>
+        <div class="topic-card"><div class="tc-art">λ</div><span class="tc-badge">201 Qs <small>DA</small></span><div class="tc-body c3"><div><h3>Linear Algebra</h3><p>8 topics · Eigen to SVD</p></div><span class="tc-pill">Matrix Proofs</span></div></div>
+        <div class="topic-card"><div class="tc-art">✦</div><span class="tc-badge">191 Qs <small>DA</small></span><div class="tc-body c4"><div><h3>Artificial Intelligence</h3><p>6 topics · Search &amp; Logic</p></div><span class="tc-pill">Adversarial</span></div></div>
+        <div class="topic-card"><div class="tc-art">∇</div><span class="tc-badge">185 Qs <small>DA</small></span><div class="tc-body c0"><div><h3>Machine Learning</h3><p>9 topics · Ridge to Backprop</p></div><span class="tc-pill">Core Theory</span></div></div>
+        <div class="topic-card"><div class="tc-art">∫</div><span class="tc-badge">149 Qs <small>DA</small></span><div class="tc-body c1"><div><h3>Calculus &amp; Optimization</h3><p>6 topics · Taylor to Gradients</p></div><span class="tc-pill">Convexity</span></div></div>
+        <div class="topic-card"><div class="tc-art">65</div><span class="tc-badge">2024–26 <small>PYQ</small></span><div class="tc-body c2"><div><h3>Official Past Papers</h3><p>3 complete GATE DA papers</p></div><span class="tc-pill">Official Keys</span></div></div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">Σ</div><span class="tc-badge">234 Qs <small>DA</small></span><div class="tc-body c0"><div><h3>Probability &amp; Statistics</h3><p>9 topics · Bayes to CLT</p></div><span class="tc-pill">Highest Weightage</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">⋈</div><span class="tc-badge">218 Qs <small>DA</small></span><div class="tc-body c1"><div><h3>Database Management</h3><p>10 topics · SQL to OLAP</p></div><span class="tc-pill">B-Trees &amp; FDs</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">{ }</div><span class="tc-badge">207 Qs <small>DA</small></span><div class="tc-body c2"><div><h3>Programming &amp; DSA</h3><p>9 topics · Python &amp; Graphs</p></div><span class="tc-pill">Code Tracing</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">λ</div><span class="tc-badge">201 Qs <small>DA</small></span><div class="tc-body c3"><div><h3>Linear Algebra</h3><p>8 topics · Eigen to SVD</p></div><span class="tc-pill">Matrix Proofs</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">✦</div><span class="tc-badge">191 Qs <small>DA</small></span><div class="tc-body c4"><div><h3>Artificial Intelligence</h3><p>6 topics · Search &amp; Logic</p></div><span class="tc-pill">Adversarial</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">∇</div><span class="tc-badge">185 Qs <small>DA</small></span><div class="tc-body c0"><div><h3>Machine Learning</h3><p>9 topics · Ridge to Backprop</p></div><span class="tc-pill">Core Theory</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">∫</div><span class="tc-badge">149 Qs <small>DA</small></span><div class="tc-body c1"><div><h3>Calculus &amp; Optimization</h3><p>6 topics · Taylor to Gradients</p></div><span class="tc-pill">Convexity</span></div></div>
+        <div class="topic-card" aria-hidden="true"><div class="tc-art">65</div><span class="tc-badge">2024–26 <small>PYQ</small></span><div class="tc-body c2"><div><h3>Official Past Papers</h3><p>3 complete GATE DA papers</p></div><span class="tc-pill">Official Keys</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Inside the Studio: Live Interactive Demo -->
+  <section class="band band-charcoal section" id="preview">
+    <div class="container">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag-mono" style="margin-bottom:14px">Inside the studio</span>
+          <h2>Practise like it’s <em class="hl">exam day.</em></h2>
+          <p class="sec-sub">A clean question workspace with a live timer, question map, hint ladder, and full explanations. Try these 4 sample questions right here.</p>
+        </div>
+        <a class="btn-nb primary" href="#auth" data-m="up">Open full studio <span class="arr">→</span></a>
+      </div>
+
+      <div class="demo-win rv" id="demo">
+        <div class="mk-top">
+          <span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span>
+          <b>Practice session · live demo</b>
+          <em id="dt">◷ 00:00</em>
+        </div>
+        <div class="mk-body">
+          <div class="mk-q" id="dq"></div>
+          <div class="mk-side">
+            <small id="dsm">Question map</small>
+            <div class="mk-grid" id="dm"></div>
+            <div class="mk-bar"><i id="db" style="width:0"></i></div>
+            <small id="ds"></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Built Differently. For GATE DA. + Study Smarter Flow -->
+  <section class="band band-black section" id="features">
+    <div class="container">
+      <div class="sec-head rv">
+        <div>
+          <h2>Built differently. <em class="hl">For GATE DA.</em></h2>
+          <p class="sec-sub">Every choice — from equal-split set generation to step-by-step hints — was engineered for how GATE DA actually tests.</p>
+        </div>
+      </div>
+
+      <div class="bd-grid">
+        <!-- Card 1: Lilac -->
+        <article class="bd-card lilac rv">
+          <div class="bd-head"><span class="bd-ic">◎</span><h3>GATE DA-Specific</h3></div>
+          <p>Not a generic quiz bank. Built ground-up around the 8 GATE DA subjects, official marking rules, and past papers.</p>
+          <div class="bd-papers">
+            <div class="bd-paper l">
+              <b>Generic Prep</b>
+              <ul>
+                <li>Random mixed difficulty</li>
+                <li>Only final answer key</li>
+                <li>No MSQ/NAT split</li>
+              </ul>
+            </div>
+            <div class="bd-paper r">
+              <b>Gate Zone DA</b>
+              <ul>
+                <li>Equal-split topic sets</li>
+                <li>2-step hint ladder</li>
+                <li>MCQ, MSQ &amp; NAT</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Pink -->
+        <article class="bd-card pink rv">
+          <div class="bd-head"><span class="bd-ic">◐</span><h3>Visual &amp; Conceptual</h3></div>
+          <p>Questions and walkthroughs grounded in geometric intuition and first principles, not blind memorisation.</p>
+          <div class="vc-grid">
+            <div class="vc-item">
+              <div class="vc-art y"><svg width="56" height="38" viewBox="0 0 56 38" fill="none"><path d="M8 32L46 10M8 32L32 18" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><path d="M40 9l7 1-2 6" stroke="#111" stroke-width="2" fill="none"/></svg></div>
+              <div><b>Eigenvectors</b><span>Directions scaled, not rotated</span></div>
+            </div>
+            <div class="vc-item">
+              <div class="vc-art s"><svg width="56" height="38" viewBox="0 0 56 38" fill="none"><circle cx="12" cy="19" r="3.5" fill="#111"/><circle cx="32" cy="10" r="3" fill="#111"/><circle cx="32" cy="28" r="3" fill="#111"/><path d="M15 17L29 11M15 21L29 27M35 10L47 7M35 28L47 31" stroke="#111" stroke-width="2"/></svg></div>
+              <div><b>Bayes’ theorem</b><span>Tree of updated beliefs</span></div>
+            </div>
+            <div class="vc-item">
+              <div class="vc-art l"><svg width="56" height="38" viewBox="0 0 56 38" fill="none"><path d="M8 8C16 32 40 32 48 8" stroke="#111" stroke-width="2.2"/><circle cx="28" cy="26" r="4" fill="#111"/></svg></div>
+              <div><b>Gradient descent</b><span>Stepping down loss</span></div>
+            </div>
+            <div class="vc-item">
+              <div class="vc-art p"><svg width="56" height="38" viewBox="0 0 56 38" fill="none"><ellipse cx="28" cy="19" rx="18" ry="8" transform="rotate(-22 28 19)" stroke="#111" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M12 26L44 12" stroke="#111" stroke-width="2.4"/></svg></div>
+              <div><b>PCA</b><span>Max-variance axes</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Sky Blue -->
+        <article class="bd-card sky rv">
+          <div class="bd-head"><span class="bd-ic">▤</span><h3>Complete Studio</h3></div>
+          <p>Everything you need from day-one drills to full 3-hour dress rehearsals in one dark workspace.</p>
+          <div class="pr-list">
+            <div class="pr-row"><div class="pr-row-l"><span class="pr-sq" style="background:#EA580C">▦</span><div><b>Custom Equal-Split Sets</b><small>Pick subjects, topics &amp; length</small></div></div><span class="pr-ok">✓</span></div>
+            <div class="pr-row"><div class="pr-row-l"><span class="pr-sq" style="background:#2563EB">◷</span><div><b>Full 65-Q Mock Paper</b><small>100 marks · 3 hours timed</small></div></div><span class="pr-ok">✓</span></div>
+            <div class="pr-row"><div class="pr-row-l"><span class="pr-sq" style="background:#7C3AED">◈</span><div><b>Mistakes &amp; Saved Bank</b><small>Bookmark &amp; fix weak areas</small></div></div><span class="pr-ok">✓</span></div>
+            <div class="pr-row"><div class="pr-row-l"><span class="pr-sq" style="background:#0D9488">▲</span><div><b>Synced Progress</b><small>Topic accuracy in your account</small></div></div><span class="pr-ok">✓</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full-width Yellow Study Smarter Card -->
+      <div class="flow-card rv">
+        <div class="flow-top">
+          <div>
+            <div class="flow-title">
+              <span class="bd-ic">▤</span>
+              <h3>Study once.</h3>
+              <span class="inv">Master every angle.</span>
+            </div>
+            <p>One focused practice flow inside Gate Zone feeds your custom drills, full mock tests, and targeted mistake revision automatically.</p>
+          </div>
+          <a class="btn-nb dark-ink" href="#auth" data-m="up">Start practising free <span class="arr">→</span></a>
+        </div>
+        <div class="flow-pills">
+          <span>1,415+ curated questions</span>
+          <span>8 GATE DA subjects</span>
+          <span>Synced to your account</span>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-in">
+            <small>Step 1 · Your Bank</small>
+            <b>Choose what you train on today</b>
+            <div class="sub-pills">
+              <span class="sub-pill"><i style="background:var(--lilac)"></i>Linear Algebra</span>
+              <span class="sub-pill"><i style="background:var(--pink)"></i>Prob &amp; Stats</span>
+              <span class="sub-pill"><i style="background:var(--orange)"></i>Calculus</span>
+              <span class="sub-pill"><i style="background:var(--sky)"></i>Python &amp; ML</span>
+            </div>
+          </div>
+          <svg class="flow-svg" viewBox="0 0 76 260" fill="none" aria-hidden="true">
+            <circle cx="8" cy="130" r="4" fill="#111"/>
+            <path d="M8 130C34 130 42 42 74 42" stroke="#111" stroke-width="2.5"/>
+            <path d="M8 130H74" stroke="#111" stroke-width="2.5"/>
+            <path d="M8 130C34 130 42 218 74 218" stroke="#111" stroke-width="2.5"/>
+          </svg>
+          <div class="flow-outs">
+            <div class="flow-out pink">
+              <div class="flow-out-ic">▦<sup>×N</sup></div>
+              <div>
+                <h4>Equal-Split Practice Sets</h4>
+                <p>Balanced representation across every topic you selected</p>
+                <div class="uses"><span>MODES</span><span class="sub-pill">Pure Practice</span><span class="sub-pill">Timed Drill</span></div>
+              </div>
+            </div>
+            <div class="flow-out sky">
+              <div class="flow-out-ic">✦<sup>2×</sup></div>
+              <div>
+                <h4>Hint Ladder &amp; Walkthroughs</h4>
+                <p>Two progressive nudges before revealing the full solution</p>
+                <div class="uses"><span>HELP</span><span class="sub-pill">Trap Notes</span><span class="sub-pill">Option Analysis</span></div>
+              </div>
+            </div>
+            <div class="flow-out lime">
+              <div class="flow-out-ic">◈<sup>∞</sup></div>
+              <div>
+                <h4>Mistake Review &amp; Spaced Grind</h4>
+                <p>Turn missed questions into saved drills until accuracy sticks</p>
+                <div class="uses"><span>TRACK</span><span class="sub-pill">Bookmarks</span><span class="sub-pill">Topic Accuracy</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Interactive Master-Detail Syllabus Chooser -->
+  <section class="band band-charcoal section" id="subjects">
+    <div class="container">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag-mono" style="margin-bottom:14px">Syllabus Explorer</span>
+          <h2>Eight subjects. <em class="hl">Sixty-one topics.</em></h2>
+          <p class="sec-sub">Pick any GATE DA subject below to inspect every topic and question count included in the studio.</p>
+        </div>
+      </div>
+
+      <div class="fit-box rv" id="syllabusChooser">
+        <div class="fit-tabs" role="tablist" aria-label="GATE DA Subjects">
+          <button type="button" class="fit-tab on" data-sub="0" role="tab" aria-selected="true"><span>Probability &amp; Statistics</span><span class="t-cnt">234 Qs →</span></button>
+          <button type="button" class="fit-tab" data-sub="1" role="tab" aria-selected="false"><span>Database Management</span><span class="t-cnt">218 Qs</span></button>
+          <button type="button" class="fit-tab" data-sub="2" role="tab" aria-selected="false"><span>Programming, DS &amp; Algo</span><span class="t-cnt">207 Qs</span></button>
+          <button type="button" class="fit-tab" data-sub="3" role="tab" aria-selected="false"><span>Linear Algebra</span><span class="t-cnt">201 Qs</span></button>
+          <button type="button" class="fit-tab" data-sub="4" role="tab" aria-selected="false"><span>Artificial Intelligence</span><span class="t-cnt">191 Qs</span></button>
+          <button type="button" class="fit-tab" data-sub="5" role="tab" aria-selected="false"><span>Machine Learning</span><span class="t-cnt">185 Qs</span></button>
+          <button type="button" class="fit-tab" data-sub="6" role="tab" aria-selected="false"><span>Calculus &amp; Optimization</span><span class="t-cnt">149 Qs</span></button>
+          <button type="button" class="fit-tab" data-sub="7" role="tab" aria-selected="false"><span>General Aptitude</span><span class="t-cnt">30 Qs</span></button>
+        </div>
+        <div class="fit-panel c1" id="fitPanel" role="tabpanel">
+          <div>
+            <span class="tag-mono light" id="fpTag" style="margin-bottom:14px">234 QUESTIONS · 9 TOPICS</span>
+            <h3 id="fpTitle">Probability &amp; Statistics</h3>
+            <p id="fpDesc">The highest-weightage mathematical pillar of GATE DA — from counting and conditional probability to discrete/continuous distributions, CLT, and statistical inference.</p>
+            <a class="btn-nb dark-ink" href="#auth" data-m="up">Practise this subject <span class="arr">→</span></a>
+          </div>
+          <div class="fit-card">
+            <small>Topics in this bank</small>
+            <ul class="fit-topics" id="fpTopics"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Past Papers & Exam Pattern -->
+  <section class="band band-black section" id="papers">
+    <div class="container">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag-mono" style="margin-bottom:14px">Official Papers</span>
+          <h2>The real papers, <em class="hl">ready to drill.</em></h2>
+          <p class="sec-sub">Click any past paper card to sign in and launch it directly inside the Practice Studio.</p>
+        </div>
+      </div>
+
+      <div class="papers-grid">
+        <div class="pp c0 rv" tabindex="0" role="button"><small>GATE</small><b>2024</b><span>65 questions</span><p>Inaugural GATE DA paper with official answers and working.</p><span class="pp-go">Practise 2024 →</span></div>
+        <div class="pp c1 rv" tabindex="0" role="button"><small>GATE</small><b>2025</b><span>65 questions</span><p>Complete 2025 set with detailed option breakdowns.</p><span class="pp-go">Practise 2025 →</span></div>
+        <div class="pp c2 rv" tabindex="0" role="button"><small>GATE</small><b>2026</b><span>65 questions</span><p>Latest GATE DA paper ready in exam or practice mode.</p><span class="pp-go">Practise 2026 →</span></div>
+        <div class="pp bank c3 rv"><small>PLUS</small><b>1,220</b><span>bank questions</span><p>Fresh topic-by-topic drills beyond past papers.</p><span class="pp-go" style="text-decoration:none">Included free</span></div>
+      </div>
+
+      <div class="pat-grid" id="pattern">
+        <div class="rv">
+          <h3 style="font:700 28px/1.15 var(--font-display);margin-bottom:16px">GATE DA at a glance</h3>
+          <div class="tbl">
+            <div class="tr th"><span>Section</span><span>Questions</span><span>Marks</span></div>
+            <div class="tr"><span>General Aptitude</span><span>10</span><span>15</span></div>
+            <div class="tr"><span>Core subjects (DA)</span><span>55</span><span>85</span></div>
+            <div class="tr tt"><span>Total · 3 hours</span><span>65</span><span>100</span></div>
+          </div>
+          <p class="sec-sub" style="font-size:13.5px;margin-top:12px">Always confirm official exam dates and rules on the organising institute website.</p>
+        </div>
+        <div class="types rv">
+          <div class="ty"><div class="ty-top"><h3>MCQ</h3><span>693 questions</span></div><div class="tb"><i style="width:49%;background:var(--yellow)"></i></div><p>One correct option. Wrong answers cost ⅓ mark on 1-mark and ⅔ on 2-mark questions.</p></div>
+          <div class="ty"><div class="ty-top"><h3>MSQ</h3><span>295 questions</span></div><div class="tb"><i style="width:21%;background:var(--pink)"></i></div><p>One or more correct options. No negative marking and no partial credit.</p></div>
+          <div class="ty"><div class="ty-top"><h3>NAT</h3><span>427 questions</span></div><div class="tb"><i style="width:30%;background:var(--sky)"></i></div><p>Type the numerical answer yourself. Zero negative marking.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. How It Works -->
+  <section class="band band-charcoal section" id="how">
+    <div class="container">
+      <div class="sec-head rv">
+        <div>
+          <span class="tag-mono" style="margin-bottom:14px">How it works</span>
+          <h2>From sign-up to <em class="hl">solving in 60s.</em></h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card rv"><span class="step-num">01</span><h3>Create your account</h3><p>Sign up free with your email and password so your sessions and saves stay yours.</p></div>
+        <div class="step-card rv"><span class="step-num">02</span><h3>Build your set</h3><p>Select subjects and topics, choose a question count, or sit a full 65-Q mock paper.</p></div>
+        <div class="step-card rv"><span class="step-num">03</span><h3>Practise &amp; learn</h3><p>Solve at your pace, step through hints, read full solutions, and bookmark tricky ones.</p></div>
+        <div class="step-card rv"><span class="step-num">04</span><h3>Review &amp; improve</h3><p>Inspect your mistakes and topic accuracy, then drill weak spots until you're exam-ready.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ (1:2 Split with Yellow Open State) -->
+  <section class="band band-black section" id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-left rv">
+          <h2>Frequently asked <em class="hl">questions.</em></h2>
+          <p>Everything you need to know about Gate Zone before creating your free practice account.</p>
+          <a class="btn-nb primary" href="#auth" data-m="up">Create free account <span class="arr">→</span></a>
+          <div class="trust-pair">
+            <div class="trust-card"><b><span class="chk-sq" aria-hidden="true">✓</span>100% Free Studio</b><p>Full access to all 1,415+ questions and mock exams.</p></div>
+            <div class="trust-card"><b><span class="chk-sq" aria-hidden="true">✓</span>Zero distractions</b><p>Pure dark focus workspace built for deep math practice.</p></div>
+          </div>
+        </div>
+        <div class="faq-list rv">
+          <details class="fq" open>
+            <summary>Is Gate Zone really free?</summary>
+            <p>Yes. Create an account with your email and a password and everything in the practice studio — custom sets, past papers, hints, explanations, and full mock tests — is open to you.</p>
+          </details>
+          <details class="fq">
+            <summary>Which exam is it built for?</summary>
+            <p>GATE Data Science &amp; Artificial Intelligence (DA). Every one of the 8 subjects and 61 topics follows the official GATE DA syllabus.</p>
+          </details>
+          <details class="fq">
+            <summary>Are the GATE 2024–2026 past papers included?</summary>
+            <p>Yes. All 65-question papers from GATE 2024, 2025, and 2026 are inside the studio with official answers, step-by-step explanations, and option trap notes.</p>
+          </details>
+          <details class="fq">
+            <summary>How do equal-split practice sets work?</summary>
+            <p>When you pick multiple subjects or topics and a target length (10 to 100 questions), Gate Zone distributes questions evenly across your selections so no single topic dominates your drill.</p>
+          </details>
+          <details class="fq">
+            <summary>Does it support MCQ, MSQ, and NAT marking rules?</summary>
+            <p>Yes. Mock exams apply exact GATE marking: −⅓ on 1-mark MCQs, −⅔ on 2-mark MCQs, and zero negative marking on MSQs and NATs.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Final CTA -->
+  <section class="band band-charcoal section">
+    <div class="container">
+      <div class="fin-card rv">
+        <h2>Your GATE DA prep, in one dark studio.</h2>
+        <p>Create a free account and build your first equal-split practice set in under a minute.</p>
+        <a class="btn-nb dark-ink" href="#auth" data-m="up">Create free account <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft" id="footer">
+  <div class="ft-inner">
+    <span class="ft-copy">© Gate Zone · Built for GATE DA aspirants</span>
+    <div class="ft-icons" aria-label="Quick section links">
+      <a class="ft-ico" href="#preview" title="Live Demo">▶</a>
+      <a class="ft-ico" href="#features" title="Features">✦</a>
+      <a class="ft-ico" href="#subjects" title="Syllabus">∑</a>
+      <a class="ft-ico" href="#papers" title="Past Papers">65</a>
+      <a class="ft-ico" href="#faq" title="FAQ">?</a>
+    </div>
+    <div class="ft-links">
+      <a href="#auth" data-m="in">Sign in</a>
+      <a href="#auth" data-m="up">Create account</a>
+      <span>Not affiliated with the organising institute of GATE.</span>
+    </div>
   </div>
-  <div class="fbase"><span>© Gate Zone · Made for GATE DA aspirants</span><span>Not affiliated with the organising institute of GATE.</span></div>
 </footer>
+
+<!-- Floating Bottom-Right Controls -->
+<div class="fab-stack">
+  <button class="fab fab-top" type="button" id="totop" aria-label="Back to top" title="Back to top">↑</button>
+</div>
 
 <script src="Config.js"></script>
 <script>
-/* ===== Auth (same Supabase project as index.html, keys come from Config.js) ===== */
+/* ===== Auth (Supabase via Config.js) ===== */
 const CFG=window.GATEGRIND_CONFIG||{}, SUPABASE_URL=CFG.SUPABASE_URL||'', SUPABASE_ANON_KEY=CFG.SUPABASE_ANON_KEY||'', SITE='practice.html';
 const $=id=>document.getElementById(id);
 let sb=null, mode='in';
 const ready=new Promise(r=>{if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return r();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=()=>{try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}r()};s.onerror=()=>r();document.head.appendChild(s)});
 const say=(t,ok)=>{$('msg').textContent=t||'';$('msg').className='msg'+(ok?' ok':'')};
-function setMode(m){mode=m;$('tIn').classList.toggle('on',m==='in');$('tUp').classList.toggle('on',m==='up');$('pw2w').hidden=m==='in';$('forgot').hidden=m!=='in';$('sub').textContent=m==='in'?'Sign in':'Create account';$('pw').autocomplete=m==='in'?'current-password':'new-password';say('')}
+function setMode(m){mode=m;$('tIn').classList.toggle('on',m==='in');$('tUp').classList.toggle('on',m==='up');$('pw2w').hidden=m==='in';$('forgot').hidden=m!=='in';$('sub').innerHTML=(m==='in'?'Sign in':'Create account')+' <span class="arr">→</span>';$('pw').autocomplete=m==='in'?'current-password':'new-password';say('')}
 $('tIn').onclick=()=>setMode('in');$('tUp').onclick=()=>setMode('up');
-$('ctaReg').addEventListener('click',()=>{setMode('up');setTimeout(()=>$('uid').focus(),500)});
+$('ctaReg').addEventListener('click',()=>{setMode('up');setTimeout(()=>$('uid').focus(),450)});
 function showIn(email,go){$('vOut').hidden=true;$('vIn').hidden=false;$('who').textContent=email;$('av').textContent=email[0].toUpperCase();
-  if(go){$('msgIn').textContent='Taking you to the studio…';document.body.classList.add('leave');setTimeout(()=>location.href=SITE,950)}}
+  if(go){$('msgIn').textContent='Taking you to the studio…';setTimeout(()=>location.href=SITE,850)}}
 function showOut(){$('vIn').hidden=true;$('vOut').hidden=false;setMode('in')}
 $('f').addEventListener('submit',async e=>{e.preventDefault();
   const email=$('uid').value.trim(),pw=$('pw').value;
@@ -676,113 +1344,76 @@ $('forgot').onclick=async()=>{const email=$('uid').value.trim();if(!email)return
 $('out').onclick=async()=>{await ready;try{sb&&await sb.auth.signOut()}catch(e){}sessionStorage.removeItem('gg-opened');showOut()};
 (async()=>{await ready;
   if(!sb)return say('Sign-in is not set up. Config.js with your Supabase keys must be in the same folder as this page.');
-  /* same rule as the studio: a fresh visit always asks for sign-in again */
   if(location.search.includes('logout')||!sessionStorage.getItem('gg-opened')){try{await sb.auth.signOut({scope:'local'})}catch(e){}return}
   try{const{data}=await sb.auth.getSession();if(data.session)showIn(data.session.user.email,false)}catch(e){}})();
 
 /* ===== Countdown ===== */
 const T=new Date('2027-02-06T09:30:00+05:30').getTime();
 function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;
-  const p=n=>String(n).padStart(2,'0');if($('cd'))$('cd').innerHTML=`${d}<u>d</u>${p(h)}<u>h</u>${p(m)}<u>m</u>${p(s)}<u>s</u>`;if($('cd')&&$('cd2'))$('cd2').innerHTML=$('cd').innerHTML;$('pillCount').textContent=d+' days to GATE DA'}
+  const p=n=>String(n).padStart(2,'0');if($('cd'))$('cd').textContent=`${d}d ${p(h)}h ${p(m)}m ${p(s)}s`;if($('pillCount'))$('pillCount').textContent=d+'d to GATE DA'}
 tick();setInterval(tick,1000);
 
-/* ===== Scroll reveal ===== */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+/* ===== Scroll reveal & Auto-hiding Nav + Floating Pill ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.02});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-/* 3D tilt on the auth card */
-(()=>{const c=$('card');addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform=`rotateY(${x*-6}deg) rotateX(${y*5}deg)`},{passive:true})})();
 
+const go=m=>{setMode(m);const a=$('auth');a.classList.remove('ping');void a.offsetWidth;a.classList.add('ping');a.scrollIntoView({behavior:'smooth',block:innerWidth>1020?'center':'start'});setTimeout(()=>$('uid').focus({preventScroll:true}),420)};
+document.querySelectorAll('a[href="#auth"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.m||(/create|start|up/i.test(a.textContent)?'up':'in'));$('topNav').classList.remove('open')}));
+['tIn','tUp'].forEach(id=>$(id).addEventListener('click',()=>{const c=$('auth');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')}));
 
+/* Nav mobile + glass pill + auto-hide on scroll down */
+const navEl=$('topNav'),mb=$('mb'),navLinks=$('navLinks'),navPill=$('navPill');
+mb.onclick=()=>mb.setAttribute('aria-expanded',navEl.classList.toggle('open'));
+document.querySelectorAll('#mobDrawer a').forEach(a=>a.addEventListener('click',()=>navEl.classList.remove('open')));
+const movePill=el=>{if(!el||!navPill||!navLinks)return;const lr=navLinks.getBoundingClientRect(),er=el.getBoundingClientRect();navPill.style.width=er.width+'px';navPill.style.transform=`translateX(${er.left-lr.left-4}px)`;navPill.style.opacity='1'};
+document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('mouseenter',()=>movePill(a)));
+if(navLinks)navLinks.addEventListener('mouseleave',()=>{const on=navLinks.querySelector('.nav-link.on');if(on)movePill(on);else navPill.style.opacity='0'});
 
-/* flip the card when switching Sign in / Register */
-['tIn','tUp'].forEach(id=>$(id).addEventListener('click',()=>{const c=$('card');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')}));
-</script>
-
-
-<script>
-(()=>{const h=document.querySelector('.hero h1');if(!h)return;let i=0;const w=n=>{const s=document.createElement('span');s.className='kw';s.style.animationDelay=(.1+i++*.09)+'s';s.appendChild(n);return s};
-[...h.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(x=>{if(x)f.appendChild(/^\s+$/.test(x)?document.createTextNode(' '):w(document.createTextNode(x)))});n.replaceWith(f)}else if(n.nodeType===1)n.replaceWith(w(n.cloneNode(true)))})})();
-</script>
-
-<script>
-/* ===== ML Background: formulas, networks, attention maps and plots scattered across the page ===== */
-(()=>{const root=document.documentElement,land=!!document.querySelector('.hero');
-const L=document.createElement('div');L.id='ml-bg';L.className=land?'':'pr';L.setAttribute('aria-hidden','true');document.body.prepend(L);
-const sync=()=>L.classList.toggle('lt',!land&&!root.classList.contains('dark'));sync();new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
-const F=['softmax(zᵢ) = eᶻⁱ / Σⱼ eᶻʲ','Attention(Q,K,V) = softmax(QKᵀ/√dₖ)V','θ ← θ − η∇L(θ)','P(A|B) = P(B|A)P(A) / P(B)','σ(x) = 1 / (1 + e⁻ˣ)','Av = λv','∫ e^(−x²) dx = √π','H(p) = −Σ p(x) log p(x)','D_KL(P‖Q) = Σ P log(P/Q)','∂L/∂w = ∂L/∂ŷ · ∂ŷ/∂w','E[X] = Σ x·p(x)','ŷ = Wx + b','ReLU(x) = max(0, x)','‖x‖₂ = √(Σ xᵢ²)','N(μ, σ²)','A = UΣVᵀ','m̂ / (√v̂ + ε)','Var(X) = E[X²] − E[X]²','LayerNorm(x) = γ(x−μ)/σ + β','∇ₓ f(x) = [∂f/∂x₁ … ∂f/∂xₙ]','tanh(x) = (eˣ − e⁻ˣ)/(eˣ + e⁻ˣ)','L = −Σ yᵢ log ŷᵢ','MSE = (1/n) Σ (yᵢ − ŷᵢ)²','w ← w − η ∂L/∂w','GELU(x) = x·Φ(x)','cos θ = a·b / ‖a‖‖b‖','Σᵢ pᵢ = 1','x̂ = (x − μ) / √(σ² + ε)','hₜ = tanh(Whₜ₋₁ + Uxₜ)','A ∈ ℝ^(m×n)','lim n→∞ (1 + 1/n)ⁿ = e','Precision = TP / (TP + FP)','PE(pos,2i) = sin(pos / 10000^(2i/d))','f(x) = Σ aₙ cos(nπx / L)','∇·F = ∂P/∂x + ∂Q/∂y'];const C=['Multi-Head Attention','Conv 3×3','ReLU','GELU','Dropout 0.1','Adam','batch = 32','epoch 12','[CLS]','[SEP]','LSTM','Softmax','BatchNorm','Embedding','lr = 3e-4','Linear(512, 512)','MaxPool 2×2','Residual','Backprop','Tokenizer'];
-const G=['∑','∇','∫','λ','π','∂','θ','σ','μ','Δ'];
-let seed=7;const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const ln=(a,b,c,d,w)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"${w?` stroke-width="${w}" opacity=".6"`:''}/>`;
-const net=ls=>{const P=ls.map((n,i)=>Array.from({length:n},(_,j)=>[12+i*96/(ls.length-1),60+(j-(n-1)/2)*Math.min(20,92/n)]));let s='';P.forEach((a,i)=>i&&P[i-1].forEach(p=>a.forEach(q=>s+=ln(p[0],p[1],q[0],q[1],.6))));P.flat().forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="currentColor" fill-opacity=".3"/>`);return s};
-const blk=(y,t)=>`<rect x="24" y="${y}" width="72" height="22" rx="6"/><text x="60" y="${y+14}" font-size="8.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace">${t}</text>`;
-const S=[
-()=>net([3,4,2]),()=>net([4,5,5,3]),()=>net([2,4,4,1]),
-()=>blk(10,'Feed Forward')+blk(44,'Add &amp; Norm')+blk(78,'Self-Attention')+'<path d="M60 78V66M60 44V32M60 100v10M60 10V3M12 89h12M108 89H96M12 89V21h12"/>',
-()=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<6;j++)s+=`<rect x="${14+j*16}" y="${14+i*16}" width="14" height="14" rx="2" fill="currentColor" fill-opacity="${(.08+R()*.8).toFixed(2)}" stroke="none"/>`;return s},
-()=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<6;j++)s+=`<rect x="${14+j*16}" y="${14+i*16}" width="16" height="16" opacity=".5"/>`;return s+'<rect x="46" y="30" width="48" height="48" stroke-width="2.2" fill="currentColor" fill-opacity=".22"/>'},
-()=>'<path d="M8 100H112M60 12V108" opacity=".5"/><path d="M10 96C42 96 48 70 60 60S82 24 110 24" stroke-width="2"/>',
-()=>'<path d="M8 100H112M60 12V108" opacity=".5"/><path d="M10 60H60L110 14" stroke-width="2"/>',
-()=>'<path d="M6 100H114" opacity=".5"/><path d="M8 100C30 100 40 96 50 70S58 18 60 18S70 40 80 70S90 100 112 100" stroke-width="2"/>',
-()=>{let s='<path d="M12 100L108 22" stroke-width="2"/>';for(let i=0;i<16;i++){const x=12+R()*96;s+=`<circle cx="${x}" cy="${100-(x-12)*.81+(R()-.5)*30}" r="2.6" fill="currentColor" fill-opacity=".4"/>`}return s},
-()=>ln(60,18,30,54)+ln(60,18,90,54)+ln(30,54,14,94)+ln(30,54,46,94)+ln(90,54,74,94)+ln(90,54,106,94)+[[60,18],[30,54],[90,54]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7"/>`).join('')+[14,46,74,106].map(x=>`<rect x="${x-6}" y="90" width="12" height="12" rx="3"/>`).join(''),
-()=>'<path d="M32 14H20V106H32M88 14H100V106H88"/>'+[['a','b','c'],['d','e','f'],['g','h','i']].map((r,i)=>r.map((t,j)=>`<text x="${40+j*20}" y="${42+i*24}" font-size="14" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace">${t}</text>`).join('')).join(''),
-()=>[70,52,34,16].map(r=>`<ellipse cx="74" cy="62" rx="${r}" ry="${r*.62}"/>`).join('')+'<path d="M14 18C34 22 48 62 72 62" stroke-width="2"/><circle cx="14" cy="18" r="4"/><circle cx="74" cy="62" r="4" fill="currentColor"/>',
-()=>'<path d="M10 100H110M10 100V10" opacity=".5"/>'+[[96,34],[70,22],[100,78]].map(p=>`<path d="M10 100L${p[0]} ${p[1]}" stroke-width="1.8"/><circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="currentColor"/>`).join(''),
-()=>{const p=[[20,30],[56,16],[96,34],[30,78],[70,64],[100,96]],e=[[0,1],[1,2],[0,3],[1,4],[2,4],[3,4],[4,5],[2,5]];return e.map(a=>ln(p[a[0]][0],p[a[0]][1],p[a[1]][0],p[a[1]][1],.8)).join('')+p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="currentColor" fill-opacity=".25"/>`).join('')}
-,
-()=>'<rect x="18" y="22" width="84" height="76" rx="10"/><circle cx="40" cy="48" r="10"/><circle cx="80" cy="48" r="10"/><path d="M32 78h56M60 22V8M60 98v12M6 60h12M102 60h12"/><text x="40" y="52" font-size="11" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif">σ</text><text x="80" y="51" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace">tanh</text><text x="60" y="82" font-size="12" text-anchor="middle" fill="currentColor" stroke="none">×</text>',
-()=>[0,1,2,3].map(i=>`<rect x="${10+i*14}" y="${42-i*7}" width="36" height="46" opacity="${1-i*.15}"/>`).join('')+'<path d="M74 60h22M90 54l6 6-6 6"/><rect x="98" y="50" width="14" height="20"/>',
-()=>{let s='<path d="M8 104H112" opacity=".5"/>';for(let i=0;i<7;i++){const h=18+R()*70;s+=`<rect x="${12+i*14}" y="${104-h}" width="11" height="${h}" fill="currentColor" fill-opacity=".28"/>`}return s},
-()=>'<path d="M8 100H112M16 108V12" opacity=".5"/><path d="M16 100L110 16" stroke-dasharray="3 4" opacity=".5"/><path d="M16 100C20 40 44 20 110 16" stroke-width="2"/>',
-()=>'<path d="M8 100H112M16 108V12" opacity=".5"/><path d="M16 60H112M8 28H112M8 92H112" stroke-dasharray="2 4" opacity=".35"/><path d="M12 92C44 92 52 76 62 60S82 28 112 28" stroke-width="2"/>',
-()=>'<rect x="14" y="14" width="46" height="46" fill="currentColor" fill-opacity=".38"/><rect x="60" y="14" width="46" height="46"/><rect x="14" y="60" width="46" height="46"/><rect x="60" y="60" width="46" height="46" fill="currentColor" fill-opacity=".38"/>'+[['94',37,40],['6',83,40],['3',37,86],['97',83,86]].map(a=>`<text x="${a[1]}" y="${a[2]+22}" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace">${a[0]}</text>`).join(''),
-()=>{let s='';[[32,34],[84,40],[56,88]].forEach(c=>{for(let i=0;i<9;i++)s+=`<circle cx="${c[0]+(R()-.5)*34}" cy="${c[1]+(R()-.5)*30}" r="2.3" fill="currentColor" fill-opacity=".45"/>`;s+=`<path d="M${c[0]-5} ${c[1]-5}l10 10M${c[0]+5} ${c[1]-5}l-10 10" stroke-width="2"/>`});return s},
-()=>'<rect x="38" y="16" width="44" height="24" rx="5"/><rect x="38" y="76" width="44" height="24" rx="5"/><path d="M60 40V76M60 4V16M60 100v14M38 28H18V88H38M18 58h-6M100 58H72M82 28h20V88H82"/><text x="60" y="62" font-size="14" text-anchor="middle" fill="currentColor" stroke="none">+</text>',
-()=>net([4,6,4]),()=>net([5,3,5]),
-()=>'<circle cx="46" cy="60" r="32"/><circle cx="76" cy="60" r="32"/><text x="61" y="64" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif">A∩B</text>',
-()=>'<path d="M8 60H112" opacity=".5"/><path d="M8 60C22 12 38 12 50 60S78 108 92 60S104 30 112 52" stroke-width="2"/>',
-()=>'<path d="M8 100H112M16 108V12" opacity=".5"/><path d="M18 22C30 76 52 92 110 98" stroke-width="2"/><circle cx="18" cy="22" r="3.4" fill="currentColor"/><circle cx="52" cy="90" r="3.4" fill="currentColor"/>',
-()=>{let s='';for(let i=0;i<5;i++){s+=`<rect x="${6+i*22}" y="12" width="18" height="14" rx="3"/><rect x="${6+i*22}" y="94" width="18" height="14" rx="3"/>`;for(let j=0;j<5;j++)if(R()<.6)s+=ln(15+i*22,26,15+j*22,94,.8)}return s},
-()=>{let s='';for(let i=0;i<4;i++)for(let j=0;j<4;j++)s+=`<rect x="${8+j*12}" y="${30+i*12}" width="12" height="12" opacity=".5"/>`;return s+'<rect x="8" y="30" width="24" height="24" stroke-width="2" fill="currentColor" fill-opacity=".2"/><path d="M66 60h18M78 54l6 6-6 6"/><rect x="92" y="48" width="12" height="12"/><rect x="104" y="48" width="12" height="12" fill="currentColor" fill-opacity=".3"/><rect x="92" y="60" width="12" height="12" fill="currentColor" fill-opacity=".3"/><rect x="104" y="60" width="12" height="12"/>'},
-()=>['0 1 1 0 1','1 0 1 1 0','0 0 1 0 1','1 1 0 1 0'].map((t,i)=>`<text x="12" y="${30+i*20}" font-size="12" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace" letter-spacing="3">${t}</text>`).join(''),
-()=>{let s='';for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=18+j*26,y=18+i*26,dx=60-x,dy=60-y,d=Math.hypot(dx,dy)||1;s+=`<path d="M${x} ${y}l${(dx/d*12).toFixed(1)} ${(dy/d*12).toFixed(1)}"/><circle cx="${x}" cy="${y}" r="1.6" fill="currentColor"/>`}return s}
-];
-function build(){seed=7;L.innerHTML='';const W=innerWidth,H=innerHeight,cw=W<700?125:168,ch=W<700?112:128,nc=Math.ceil(W/cw)+1,nr=Math.ceil(H/ch)+1,cl=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];let si=0,fi=0,gi=0,ci=0,h='';
-for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){const k=(r*2+c)%4,x=(c-.3)*cw+R()*cw*.45+(r%2)*cw*.4,y=(r-.2)*ch+R()*ch*.4,col=cl[(r+c*2)%4],
-st=`left:${x|0}px;top:${y|0}px;color:${col};--o:${(.55+R()*.45).toFixed(2)};--d:${(16+R()*18)|0}s;--dx:${(R()-.5)*30|0}px;--dy:${(R()-.5)*30|0}px;--r:${(R()-.5)*24|0}deg;--dr:${(R()-.5)*10|0}deg;animation-delay:-${(R()*20)|0}s`;
-if(k===1)h+=`<span class="it fm" style="${st};font-size:${13+R()*12|0}px">${F[fi++%F.length]}</span>`;
-else if(k===3)h+=`<span class="it cp" style="${st}">${C[ci++%C.length]}</span>`;
-else if(k===2&&R()<.5)h+=`<span class="it gl" style="${st};font-size:${42+R()*38|0}px">${G[gi++%G.length]}</span>`;
-else{const z=62+R()*38|0;h+=`<svg class="it" viewBox="0 0 120 120" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="${st}">${S[si++%S.length]()}</svg>`}}
-L.innerHTML=h}
-build();let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(build,250)});
-})();
-</script>
-<script>
-/* ===== round 3 behaviour ===== */
-const go=m=>{setMode(m);const a=$('card');a.classList.remove('ping');void a.offsetWidth;a.classList.add('ping');a.scrollIntoView({behavior:'smooth',block:innerWidth>1020?'center':'start'});setTimeout(()=>$('uid').focus({preventScroll:true}),450)};
-document.querySelectorAll('a[href="#auth"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(/create|start/i.test(a.textContent)?'up':'in');$('top').classList.remove('open')}));
-/* nav: menu + scroll-spy */
-const tp=$('top'),mb=$('mb');mb.onclick=()=>mb.setAttribute('aria-expanded',tp.classList.toggle('open'));
-document.querySelectorAll('.lk a').forEach(a=>a.addEventListener('click',()=>tp.classList.remove('open')));
-const lks=[...document.querySelectorAll('.lk a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+const lks=[...document.querySelectorAll('.nav-link')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lks.forEach(a=>{const m=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',m);if(m)movePill(a)})}}),{rootMargin:'-35% 0px -55% 0px'});
 lks.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&spy.observe(t)});
-/* spotlight */
-document.querySelectorAll('.f,.pp,.step,.ty,.sub2').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
-/* count-up */
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);const el=e.target,n=+el.textContent.replace(/,/g,''),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
-document.querySelectorAll('.bn b,.stat b').forEach(b=>/^[\d,]+$/.test(b.textContent.trim())&&cu.observe(b))}
-/* past papers */
-document.querySelectorAll('.pp:not(.bank)').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');const y=p.querySelector('b').textContent,f=()=>{go('in');say('Sign in to practise GATE '+y+'.',true)};p.onclick=f;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
-document.querySelectorAll('.pq button').forEach(b=>b.onclick=()=>{go('in');say('Sign in to practise GATE '+b.dataset.y+'.',true)});
-(()=>{const p=$('prog'),t=$('totop'),m=$('mcta'),c=$('card');
- const f=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;p.style.transform='scaleX('+(mx>0?scrollY/mx:0)+')';t.classList.toggle('on',scrollY>900);
-  if(c){const r=c.getBoundingClientRect();m.classList.toggle('on',innerWidth<=1020&&(r.bottom<0||r.top>innerHeight)&&scrollY>300)}};
- addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
- t.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
- document.querySelectorAll('.ft [data-m]').forEach(a=>a.addEventListener('click',()=>{try{go(a.dataset.m)}catch(e){}}));})();
-/* live demo */
+
+let lastY=scrollY;
+const totop=$('totop'),ft=$('footer');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  document.body.classList.toggle('nav-autohidden',y>140&&y>lastY&&!navEl.classList.contains('open'));
+  lastY=y;
+  totop.classList.toggle('on',y>600);
+},{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+if(ft)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('footer-in-view',e.isIntersecting)),{threshold:.1}).observe(ft);
+
+/* Past papers click */
+document.querySelectorAll('.pp:not(.bank)').forEach(p=>{const y=p.querySelector('b').textContent,f=()=>{go('in');say('Sign in to practise GATE '+y+'.',true)};p.onclick=f;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+
+/* ===== Interactive Syllabus Master-Detail Chooser ===== */
+(()=>{
+  const DATA=[
+    {c:'c1',tag:'234 QUESTIONS · 9 TOPICS',title:'Probability & Statistics',desc:'The highest-weightage mathematical pillar of GATE DA — from counting and conditional probability to distributions, CLT, and statistical inference.',topics:['Counting','Conditional probability','Bayes theorem','Random variables','Discrete distributions','Continuous distributions','Joint distributions & covariance','CLT & inference','Mixed']},
+    {c:'c0',tag:'218 QUESTIONS · 10 TOPICS',title:'Database Management',desc:'Master relational algebra, tuple calculus, SQL query traps, normalization, B-tree indexing, and data warehousing.',topics:['ER model','Relational model & keys','Relational algebra','Tuple relational calculus','SQL','FDs & normal forms','Indexing & B-trees','Data transformation','Warehouse & OLAP','Mixed']},
+    {c:'c2',tag:'207 QUESTIONS · 9 TOPICS',title:'Programming, DS & Algorithms',desc:'Python semantics, recursion, asymptotic analysis, trees, heaps, hashing, and graph algorithms tested in GATE DA.',topics:['Python objects & mutability','Python functions & scope','Complexity & recurrences','Arrays, stacks & lists','Trees, BSTs & heaps','Hashing','Searching & sorting','Graphs & shortest paths','Mixed']},
+    {c:'c3',tag:'201 QUESTIONS · 8 TOPICS',title:'Linear Algebra',desc:'Build geometric intuition for vector spaces, rank-nullity, eigenvalues, quadratic forms, projections, and SVD.',topics:['Vector spaces','Matrices','Rank & nullity','Determinants','Eigenvalues & eigenvectors','Quadratic forms','Projections, LU & SVD','Mixed']},
+    {c:'c4',tag:'191 QUESTIONS · 6 TOPICS',title:'Artificial Intelligence',desc:'Drill uninformed and informed search heuristics, adversarial game trees, logic, and uncertain reasoning.',topics:['Uninformed search','Informed search & heuristics','Adversarial search','Propositional & predicate logic','Reasoning under uncertainty','Mixed']},
+    {c:'c0',tag:'185 QUESTIONS · 9 TOPICS',title:'Machine Learning',desc:'From regression, SVM, and decision trees to bias–variance tradeoffs, neural backprop, clustering, and PCA.',topics:['Regression & ridge','Logistic regression & metrics','kNN, Naive Bayes, LDA','SVM','Trees & ensembles','Bias–variance','Neural networks & backprop','Clustering & PCA','Mixed']},
+    {c:'c1',tag:'149 QUESTIONS · 6 TOPICS',title:'Calculus & Optimization',desc:'Sharpen limits, differentiability, Taylor expansions, convexity, and gradient-based optimization.',topics:['Limits & continuity','Differentiability & MVT','Taylor series','Maxima, minima & convexity','Gradient methods','Mixed']},
+    {c:'c2',tag:'30 QUESTIONS · 4 TOPICS',title:'General Aptitude',desc:'Score fast on the 15-mark General Aptitude section across verbal, numerical, spatial, and analytical reasoning.',topics:['Verbal ability','Numerical ability','Spatial reasoning','Analytical reasoning']}
+  ];
+  const tabs=[...document.querySelectorAll('.fit-tab')],panel=$('fitPanel');
+  function render(idx){
+    const d=DATA[idx];
+    tabs.forEach((t,i)=>{t.classList.toggle('on',i===idx);t.setAttribute('aria-selected',i===idx);t.querySelector('.t-cnt').textContent=(d&&i===idx)?tabs[i].querySelector('.t-cnt').textContent.replace(/ →$/,'')+' →':tabs[i].querySelector('.t-cnt').textContent.replace(/ →$/,'')});
+    panel.className='fit-panel '+d.c;
+    $('fpTag').textContent=d.tag;
+    $('fpTitle').textContent=d.title;
+    $('fpDesc').textContent=d.desc;
+    $('fpTopics').innerHTML=d.topics.map(t=>`<li><span class="chk-sq" aria-hidden="true">✓</span><span>${t}</span></li>`).join('');
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>render(i)));
+  render(0);
+})();
+
+/* ===== Live Interactive Studio Demo ===== */
 (()=>{const Q=[
 {t:'MCQ',mk:1,sub:'Artificial Intelligence',top:'Uninformed search',q:'Which data structure is the most suited for implementing Uniform Cost Search?',o:['Queue','Skip lists','Min heap','Max heap'],a:[2],h:['UCS always expands the cheapest frontier node next.','You need a structure that hands back the minimum cost quickly.'],e:'UCS repeatedly picks the frontier node with the lowest path cost. A min heap (priority queue) returns it in O(log n). A plain queue gives BFS order and a max heap returns the costliest node.'},
 {t:'MSQ',mk:2,sub:'Machine Learning',top:'Neural networks',q:'Which of these activation functions are bounded?',o:['Sigmoid','tanh','ReLU','Softplus'],a:[0,1],h:['Check what each function does as x → +∞.','Sigmoid and tanh flatten out. ReLU and softplus keep growing.'],e:'Sigmoid stays in (0, 1) and tanh in (−1, 1). ReLU and softplus are unbounded above. MSQ has no negative marking and no partial credit, so select every correct option.'},
@@ -794,12 +1425,12 @@ function R(){const q=Q[i],s=S[i],lk=s.r!==null;
  let b=`<div class="mk-meta"><i>${q.sub}</i><i>${q.top}</i><i>${q.t}</i><i>${q.mk} mark${q.mk>1?'s':''}</i></div><p>${q.q}</p>`;
  if(q.t==='MSQ')b+='<small class="ns">Select all that apply.</small>';
  b+=q.t==='NAT'?`<input class="nat" id="dv" inputmode="decimal" placeholder="Type your answer" value="${s.v}" ${lk?'disabled':''}>`:q.o.map((o,k)=>`<button type="button" class="mk-opt${s.sel.includes(k)?' on':''}${lk&&q.a.includes(k)?' ok':lk&&s.sel.includes(k)?' no':''}" data-o="${k}"><b>${'ABCD'[k]}</b>${o}</button>`).join('');
- b+=`<div class="mk-act"><button class="btn p sm" data-a="chk" ${lk?'disabled':''}>Check answer</button><button class="btn g sm" data-a="hint" ${s.h>1?'disabled':''}>Hint ${s.h}/2</button><button class="btn g sm" data-a="exp">Explain</button><button class="btn g sm" data-a="sv">${s.s?'★ Saved':'☆ Save'}</button><span class="sp"></span><button class="btn g sm" data-a="prev" aria-label="Previous question" ${i?'':'disabled'}>‹</button><button class="btn g sm" data-a="next" aria-label="Next question" ${i<Q.length-1?'':'disabled'}>›</button></div>`;
+ b+=`<div class="mk-act"><button class="btn-nb primary sm" data-a="chk" ${lk?'disabled':''}>Check answer</button><button class="btn-nb sm" data-a="hint" ${s.h>1?'disabled':''}>Hint ${s.h}/2</button><button class="btn-nb sm" data-a="exp">Explain</button><button class="btn-nb sm" data-a="sv">${s.s?'★ Saved':'☆ Save'}</button><span class="sp"></span><button class="btn-nb sm" data-a="prev" aria-label="Previous question" ${i?'':'disabled'}>‹</button><button class="btn-nb sm" data-a="next" aria-label="Next question" ${i<Q.length-1?'':'disabled'}>›</button></div>`;
  if(s.w)b+=`<div class="tip b">${q.t==='NAT'?'Type a number first.':'Pick an answer first.'}</div>`;
  if(lk)b+=`<div class="tip ${s.r?'g':'b'}"><small>${s.r?'Correct':'Not quite'}</small>${s.r?'Nice. +'+q.mk+' in the real paper.':q.t==='NAT'?'The answer is '+q.a+'. No negative marking on NAT.':q.t==='MSQ'?'Check the correct options above. MSQ has no negative marking.':'Real paper: −'+(q.mk>1?'⅔':'⅓')+' for this one. The right option is marked above.'}</div>`;
  for(let k=0;k<s.h;k++)b+=`<div class="tip"><small>Hint ${k+1}</small>${q.h[k]}</div>`;
  if(s.x)b+=`<div class="tip"><small>Explanation</small>${q.e}</div>`;
- if(fin){const c=S.filter(x=>x.r).length;b+=`<div class="tip g"><small>Session complete</small>You solved ${c} of ${Q.length} in ${tm()}. The bank has 1,415 questions and a full mock paper. <br><button class="btn p sm" data-a="join">Create free account</button></div>`}
+ if(fin){const c=S.filter(x=>x.r).length;b+=`<div class="tip g"><small>Session complete</small>You solved ${c} of ${Q.length} in ${tm()}. The studio has 1,415 questions and a full mock paper. <br><button class="btn-nb primary sm" data-a="join">Create free account →</button></div>`}
  dq.innerHTML=b;
  $('dm').innerHTML=S.map((x,k)=>`<button type="button" class="${x.r===1?'d':x.r===0?'x':''}${k===i?' c':''}" data-k="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join('');
  const n=S.filter(x=>x.r!==null).length,c=S.filter(x=>x.r===1).length;$('dsm').textContent=`Question map · ${i+1} / ${Q.length}`;$('db').style.width=n/Q.length*100+'%';
@@ -816,5 +1447,6 @@ dq.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dv'){chk();
 $('dm').addEventListener('click',e=>{const k=e.target.closest('button');if(k){i=+k.dataset.k;R()}});
 setInterval(()=>{if(!fin)$('dt').textContent='◷ '+tm()},1000);R()})();
 </script>
+<script src="gz-unify.js"></script>
 </body>
 </html>

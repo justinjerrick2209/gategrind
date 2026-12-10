@@ -229,19 +229,19 @@
   var css = document.createElement('style');
   css.textContent =
     '#gz-home-slot{display:grid;gap:14px;margin:0 0 18px}#gz-home-slot:empty{display:none}' +
-    '.gz-card{padding:16px 18px;border-radius:18px;border:1px solid rgba(96,165,250,.35);background:rgba(127,127,127,.08);color:var(--ink,#eef4ff);font:400 14.5px/1.5 "IBM Plex Sans",system-ui,sans-serif}' +
-    '.gz-card h3{margin:0 0 4px;font:700 18px "Bricolage Grotesque","IBM Plex Sans",sans-serif;color:inherit}' +
-    '.gz-card p{margin:0 0 10px;color:var(--muted,#9fb4e0)}' +
+    '.gz-card{padding:16px 18px;border-radius:18px;border:1px solid rgba(253,224,71,.35);background:rgba(127,127,127,.08);color:var(--ink,#f5f2ea);font:400 14.5px/1.5 "Poppins",system-ui,sans-serif}' +
+    '.gz-card h3{margin:0 0 4px;font:700 18px "Bricolage Grotesque","Poppins",sans-serif;color:inherit}' +
+    '.gz-card p{margin:0 0 10px;color:var(--muted,#a19e96)}' +
     '.gz-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gz-sp{flex:1}' +
-    '.gz-btn{padding:10px 16px;border-radius:12px;border:1px solid #60a5fa;background:#2563eb;color:#fff;font:600 14px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}' +
-    '.gz-btn:hover{background:#1d4ed8}.gz-btn.alt{background:transparent;color:var(--ink,#eef4ff)}.gz-btn.alt:hover{background:rgba(96,165,250,.15)}.gz-btn:disabled{opacity:.5;cursor:default}' +
-    '.gz-btn:focus-visible,.gz-chip:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}' +
-    '.gz-chip{padding:7px 12px;border-radius:999px;border:1px solid rgba(96,165,250,.4);background:rgba(127,127,127,.08);color:var(--ink,#eef4ff);font:500 13px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}' +
-    '.gz-chip.on{background:rgba(37,99,235,.35);border-color:#60a5fa;font-weight:600}' +
+    '.gz-btn{padding:10px 16px;border-radius:12px;border:1px solid #fde047;background:#fde047;color:#fff;font:600 14px "Poppins",system-ui,sans-serif;cursor:pointer}' +
+    '.gz-btn:hover{background:#fde047}.gz-btn.alt{background:transparent;color:var(--ink,#f5f2ea)}.gz-btn.alt:hover{background:rgba(253,224,71,.15)}.gz-btn:disabled{opacity:.5;cursor:default}' +
+    '.gz-btn:focus-visible,.gz-chip:focus-visible{outline:2px solid #fde047;outline-offset:2px}' +
+    '.gz-chip{padding:7px 12px;border-radius:999px;border:1px solid rgba(253,224,71,.4);background:rgba(127,127,127,.08);color:var(--ink,#f5f2ea);font:500 13px "Poppins",system-ui,sans-serif;cursor:pointer}' +
+    '.gz-chip.on{background:rgba(253,224,71,.35);border-color:#fde047;font-weight:600}' +
     '.gz-wrap{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.6)}' +
-    '.gz-modal{width:min(560px,100%);max-height:88vh;overflow:auto;padding:20px;border-radius:18px;border:1px solid rgba(96,165,250,.4);background:var(--panel,#0b1220);color:var(--ink,#eef4ff);font:400 14.5px/1.5 "IBM Plex Sans",system-ui,sans-serif}' +
-    '.gz-modal h3{margin:0 0 10px;font:700 19px "Bricolage Grotesque","IBM Plex Sans",sans-serif}' +
-    '.gz-note{font-size:12.5px;color:var(--muted,#9fb4e0)}' +
+    '.gz-modal{width:min(560px,100%);max-height:88vh;overflow:auto;padding:20px;border-radius:18px;border:1px solid rgba(253,224,71,.4);background:var(--panel,#131315);color:var(--ink,#f5f2ea);font:400 14.5px/1.5 "Poppins",system-ui,sans-serif}' +
+    '.gz-modal h3{margin:0 0 10px;font:700 19px "Bricolage Grotesque","Poppins",sans-serif}' +
+    '.gz-note{font-size:12.5px;color:var(--muted,#a19e96)}' +
     '@media (prefers-reduced-motion:reduce){.gz-btn,.gz-chip{transition:none}}' +
     '@media (max-width:420px){.gz-card{padding:14px}.gz-btn{padding:10px 12px}}';
   document.head.appendChild(css);

@@ -38,7 +38,7 @@
     '#gz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 18px;border:1px solid var(--line);border-radius:26px 26px 26px 8px;background:rgba(5,7,15,.62);overflow:hidden}',
     '#gz-stats>div{padding:14px 20px 13px;border-left:1px solid var(--line);min-width:0}#gz-stats>div:first-child{border-left:0}',
     '#gz-stats small{display:block;font-size:12.5px;color:var(--muted)}',
-    '#gz-stats b{display:block;margin:2px 0 1px;font:700 30px/1.1 "Fraunces",Georgia,serif;color:var(--ink);letter-spacing:-.01em}',
+    '#gz-stats b{display:block;margin:2px 0 1px;font:700 30px/1.1 "Poppins",Georgia,serif;color:var(--ink);letter-spacing:-.01em}',
     '#gz-stats span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '@media(max-width:820px){#gz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#gz-stats>div:nth-child(3){border-left:0}#gz-stats>div:nth-child(n+3){border-top:1px solid var(--line)}}',
 
@@ -62,15 +62,15 @@
 
     /* ---- last 7 days ---- */
     '.gz-wk{padding:18px 20px 16px;border:1px solid var(--line);border-radius:26px 26px 26px 8px;background:rgba(5,7,15,.62)}',
-    '.gz-wk h3{margin:0 0 2px;font:700 18px "Fraunces",Georgia,serif;color:var(--ink)}',
+    '.gz-wk h3{margin:0 0 2px;font:700 18px "Poppins",Georgia,serif;color:var(--ink)}',
     '.gz-wk>p{margin:0 0 14px;font-size:13px;color:var(--muted)}',
     '.gz-wk-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:112px}',
     '.gz-wk-bars div{display:grid;grid-template-rows:1fr auto;gap:6px;height:100%;text-align:center;min-width:0}',
-    '.gz-wk-bars i{display:block;align-self:end;width:100%;min-height:3px;border-radius:8px 8px 3px 3px;background:rgba(127,147,196,.28);height:var(--h)}',
-    '.gz-wk-bars .on i{background:linear-gradient(180deg,#93c5fd,#2563eb)}',
-    '.gz-wk-bars .now i{box-shadow:0 0 0 1px #93c5fd,0 0 16px rgba(96,165,250,.55)}',
+    '.gz-wk-bars i{display:block;align-self:end;width:100%;min-height:3px;border-radius:8px 8px 3px 3px;background:rgba(253,224,71,.28);height:var(--h)}',
+    '.gz-wk-bars .on i{background:linear-gradient(180deg,#fde047,#fde047)}',
+    '.gz-wk-bars .now i{box-shadow:0 0 0 1px #fde047,0 0 16px rgba(253,224,71,.55)}',
     '.gz-wk-bars span{font-size:11.5px;color:var(--muted)}',
-    '.gz-wk-bars .now span{color:#93c5fd;font-weight:600}',
+    '.gz-wk-bars .now span{color:#fde047;font-weight:600}',
 
     /* ---- generate button: never squeezed or clipped, whatever the zoom / window size ---- */
     'html:root body .builder .launch{flex-wrap:wrap !important;align-items:center !important;gap:14px 18px !important}',

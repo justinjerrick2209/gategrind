@@ -101,8 +101,8 @@
   st.textContent =
     '.gzsp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}' +
     '.gzsp-list li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.2)}' +
-    '.gzsp-list small{display:block;color:var(--muted,#9fb4e0);font-size:12px;word-break:break-all}' +
-    '.gzsp-due{font:600 12px "IBM Plex Mono",monospace;color:var(--muted,#9fb4e0);white-space:nowrap}.gzsp-due.now{color:#60a5fa}' +
+    '.gzsp-list small{display:block;color:var(--muted,#a19e96);font-size:12px;word-break:break-all}' +
+    '.gzsp-due{font:600 12px "DM Mono",monospace;color:var(--muted,#a19e96);white-space:nowrap}.gzsp-due.now{color:#fde047}' +
     '@media (max-width:420px){.gzsp-list li{grid-template-columns:1fr auto}.gzsp-due{grid-column:1;grid-row:2}}';
   document.head.appendChild(st);
 
